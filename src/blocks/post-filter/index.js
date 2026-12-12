@@ -20,7 +20,7 @@ import {
 	resolveResponsiveAttrs,
 } from '../../components/responsive';
 import { BlockIcon } from '../../blockIcons';
-import { barVars } from './shared';
+import { barBoxVars, barVars } from './shared';
 import {
 	DisabledBlockMessage,
 	isBlockEnabled,
@@ -113,15 +113,17 @@ function SettingsPanel( { attributes, setAttributes } ) {
 		attributes;
 
 	const anchors = useSelect( ( select ) => {
-		const blocks = select( 'core/block-editor' ).getBlocks();
-		return ( blocks || [] )
+		const store = select( 'core/block-editor' );
+		return store
+			.getClientIdsWithDescendants()
 			.filter(
-				( b ) =>
-					b.name === 'axiom-blocks/post-grid' && b.attributes.anchor
+				( id ) => store.getBlockName( id ) === 'axiom-blocks/post-grid'
 			)
-			.map( ( b ) => ( {
-				label: __( 'Post Grid ', 'axiom-blocks' ) + b.attributes.anchor,
-				value: b.attributes.anchor,
+			.map( ( id ) => store.getBlockAttributes( id )?.anchor )
+			.filter( Boolean )
+			.map( ( anchor ) => ( {
+				label: __( 'Post Grid ', 'axiom-blocks' ) + anchor,
+				value: anchor,
 			} ) );
 	}, [] );
 
@@ -261,7 +263,7 @@ function PostFilterInner( props ) {
 
 	const blockProps = useBlockProps( {
 		className: 'ab-pf is-editor',
-		style: barVars( resolved ),
+		style: { ...barVars( resolved ), ...barBoxVars( attributes ) },
 	} );
 
 	const innerProps = useInnerBlocksProps(

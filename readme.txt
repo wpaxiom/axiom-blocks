@@ -1,15 +1,15 @@
 === Axiom Blocks - Page Builder Toolkit ===
 Contributors: wpaxiom
-Donate link: https://wpaxiom.com/donate
-Tags: gutenberg blocks, gutenberg, blocks, page builder, block editor
+Donate link: https://www.wpaxiom.com/donate
+Tags: gutenberg blocks, post grid, post filter, css grid, table of contents
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A collection of Gutenberg blocks: post grid, post filter, tabs, accordion, content slider, table of contents, counter, testimonials, pricing table.
+Post grid with filters, CSS grid with unequal columns, contact form, tabs, accordion, slider and table of contents blocks for the block editor.
 
 == Description ==
 
@@ -22,6 +22,22 @@ Axiom Blocks adds the blocks the WordPress editor leaves out. Use core blocks fo
 [More Axiom Blocks video tutorials](https://www.youtube.com/playlist?list=PLNsJLdrHnJGs)
 
 **[Documentation](https://www.wpaxiom.com/docs/axiom-blocks?utm_source=wporg&utm_medium=readme)** is on wpaxiom.com.
+
+= Build pages with AI agents (MCP) =
+
+Connect an AI agent to your site, such as Claude Code, Codex, ChatGPT or Antigravity, and ask it for a page. It builds a draft from Axiom blocks and the core Paragraph, Heading, List, Image, Spacer and Separator blocks, and you finish it in the editor like any other page.
+
+[youtube https://www.youtube.com/watch?v=HRFsL4K1rlc]
+
+* Turn it on under **Axiom Blocks → Dashboard → Settings → AI agents**. The switch is off by default, and while it is off there is no server for an agent to connect to.
+* The same card installs and activates the MCP Adapter plugin, shows the server URL to copy, and links to Application Passwords in your profile.
+* An agent signs in as a WordPress user with an application password and can only do what that user can. Revoke the password to disconnect it.
+* Pages are saved as drafts. An agent can publish only when you ask it to and the user it signs in as is allowed to publish.
+* The server gives agents a design guide based on your site's colors, fonts and page templates, and checks every page before saving it, so a page with an invalid block is refused instead of saved.
+* Agents can't build the Contact Form, Content Slider and Post Filter blocks yet. Ask the agent to leave room for them and add them in the editor.
+* Needs WordPress 6.9 or later and an AI client that supports MCP.
+
+**[AI agents setup guide](https://www.wpaxiom.com/docs/axiom-blocks/ai-agents?utm_source=wporg&utm_medium=readme)** - the steps for Claude Code, Codex, ChatGPT, Antigravity, the Claude desktop app, Cursor and other agents.
 
 = Layout Blocks =
 
@@ -47,6 +63,9 @@ Axiom Blocks adds the blocks the WordPress editor leaves out. Use core blocks fo
 * **Table of Contents** - Auto-built from your page headings, with numbered/bullet/none markers, nesting, smooth scroll, active-section highlight, a sticky sidebar with internal scroll, a collapsible panel, a reading-progress rail, copy-link, back-to-top, a mobile dock bar, and light or dark schemes.
 * **Countdown Timer** - Live countdown to a target date or time.
 * **Copy to Clipboard** - Button that copies text or code snippets to the visitor's clipboard.
+* **Team Members** - A grid of people with a photo or initials, role, short bio and links. A longer bio can open in a popup.
+* **Call to Action** - A message and buttons in one box, centered or side by side, that can stack on smaller screens. The whole box can be a link.
+* **Social Share** - Share buttons for social networks, with copy link, the device share sheet and an optional floating bar.
 * **Star Rating** - 5-star display block for reviews and testimonials.
 * **Before/After Slider** - Drag-to-compare slider for two images.
 * **Pricing Table** - Clean pricing plans with feature lists and call-to-action buttons.
@@ -118,6 +137,14 @@ No. Axiom Blocks is designed to work natively with the WordPress block editor (G
 
 Many hosts do not deliver mail sent by WordPress. Either install an SMTP plugin (the Contact Form block uses it automatically) or choose Resend under **Axiom Blocks → Dashboard → Email** and add your API key. Then press **Send test** on the same tab. Every submission is saved under **Axiom Blocks → Form entries** before the email goes out, so a message is never lost when an email fails.
 
+= Which AI agents can build pages? =
+
+Any AI client that can connect to an MCP server over HTTP and send an Authorization header. Claude Code, Codex CLI, the ChatGPT desktop app, the Claude desktop app (through mcp-remote) and Antigravity (CLI and desktop) have all built pages with it. Agents that run in their vendor's cloud, such as the claude.ai and ChatGPT web connectors, can't reach a site that only runs on your own computer. The [setup guide](https://www.wpaxiom.com/docs/axiom-blocks/ai-agents?utm_source=wporg&utm_medium=readme) has the steps for each agent.
+
+= Can an AI agent change or delete my existing pages? =
+
+No. Agents can read the block list and your site's design settings, upload images to the Media Library and create new pages or posts. They can't edit, delete or publish existing content.
+
 = Do I need WooCommerce installed? =
 
 No. Axiom Blocks works on any WordPress site. The Trust Badges and Free Shipping Progress blocks are only shown in the block inserter when WooCommerce is active - you can also turn the integration off from **Axiom Blocks → Dashboard → Settings**.
@@ -163,6 +190,8 @@ Axiom Blocks makes no external connections unless you turn one on, and stores no
 
 **Contact Form entries.** When a visitor submits a Contact Form block, the plugin saves what they entered, the page they sent it from and the time, as a private entry only administrators can see (Axiom Blocks > Form entries), and emails it to the addresses set on the form. No IP address is stored. Entries are included in WordPress's personal data export and erase tools (Tools > Export Personal Data and Erase Personal Data), and can be deleted automatically after a number of days you set under Axiom Blocks > Settings > Email, where saving entries can also be switched off. The plugin suggests matching text for your privacy policy under Settings > Privacy.
 
+**AI agents (MCP).** Off by default. When an administrator turns on AI agents under Axiom Blocks > Dashboard > Settings, the plugin adds an MCP server to your site's REST API. The plugin itself sends nothing to any AI service. The AI client you connect signs in with an application password you create, and it reads what that WordPress user is allowed to read: the block list, your site's colors, fonts and page templates, and the pages it creates. What the AI client then does with that information is covered by its own provider's terms and privacy policy. If an agent adds an image by its web address, your site downloads the image from that address. The "Install and activate" button installs the MCP Adapter plugin from WordPress.org, as Plugins > Add New does.
+
 The plugin includes two optional, opt-in connections to external services:
 
 **Resend (email delivery).** Off by default. Only if an administrator chooses Resend under Axiom Blocks > Dashboard > Email and adds a Resend API key does the plugin send Contact Form emails through the Resend API (api.resend.com) instead of the site's own mail. Each submission then sends Resend the recipient, Cc and Bcc addresses set on the form, the From name and address, the visitor's email address as Reply-To, the subject, and the message body, which contains everything the visitor entered and the page it was sent from. The "Send test email" button sends a short test message the same way. Resend is operated by Resend, Inc. Terms of service: https://resend.com/legal/terms-of-service - Privacy policy: https://resend.com/legal/privacy-policy
@@ -181,6 +210,30 @@ This service is operated by the plugin author. Privacy policy: https://wpaxiom.c
 Developers can redirect the feedback to their own server - or disable it entirely by returning an empty string - using the `axiom_blocks_feedback_endpoint` filter.
 
 == Changelog ==
+
+= 1.1.1 =
+* New block: Call to Action - a message and buttons in one box, centered or side by side. Choose when it stacks, which side the buttons are on and which part comes first. The whole box can be a link while its buttons keep their own links.
+* New block: Team Members - a grid of people with photos, roles, short bios and links, styled in one place. Put the photo on top, at the side or behind the text. Cards without a photo show initials, link icons are picked from the address, and a longer bio opens in a popup.
+* New: AI clients can build draft pages from Axiom blocks and a short list of core blocks over MCP. Turn it on under Axiom Blocks > Settings > AI agents, which also installs the MCP Adapter plugin it needs. The server gives agents a design guide, so pages come out styled. Requires WordPress 6.9 or later.
+* The Help tab now lists every video tutorial, including a new one on building pages with AI agents.
+* The Social Share block, added in 1.1.0, is now listed on the plugin page.
+* Table of Contents: new style settings for the rail color, the eyebrow's text color and typography, and link backgrounds (normal, hover and active).
+* Fixed Advanced Section showing no background on the published page when only a color was set.
+* Fixed sticky blocks not sticking inside an Advanced Section.
+* Fixed Advanced Button corner radius and border width missing on the published page for some older buttons, and its background color not always showing in the editor.
+* Fixed Contact Form being wider than its section on the published page, and its Max width not showing in the editor.
+* Fixed a centered or right-aligned Advanced Heading with a max width sitting on the left.
+* Fixed Notice being wider than the blocks around it inside a section.
+* Fixed Info Box hover lift resetting to 0 when the page was reopened in the editor.
+* Fixed the Background setting reading "None" when only a color was set.
+* Fixed Grid Item column spans set for tablet or mobile having no effect on the published page.
+* Fixed the Table of Contents "On this page" bar not appearing on phones, and its label ignoring the Title color.
+* Fixed Table of Contents link font size, weight and line height having no effect, and an outline appearing around the heading after a link was clicked.
+* Fixed Tabs showing each panel's label above its content on the published page.
+* Fixed Post Image height having no effect on the published page.
+* Fixed missing Typography settings on the Post Grid text blocks and pagination, the Post Filter blocks, the Contact Form submit button and Copy to Clipboard.
+* Fixed Post Filter not listing grids placed inside other blocks.
+* Fixed filter bar, category chip and Load more styles not showing in the editor.
 
 = 1.1.0 =
 * New Contact Form block with text, email, phone, message, select, choice, consent, date and hidden fields, plus field groups and a submit button. Forms support responsive layouts and field styling.
@@ -273,6 +326,9 @@ Developers can redirect the feedback to their own server - or disable it entirel
 * Full Site Editing (FSE) support.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Adds the Call to Action and Team Members blocks and page building from AI clients over MCP. Styles that showed only in the editor, such as section colors, button corners and Post Image heights, may now appear on the site. Contact Forms and Notices now fit their section.
 
 = 1.1.0 =
 Adds Contact Form, saved form entries, email delivery settings and a Help tab with first steps.

@@ -1,6 +1,6 @@
 <?php
 /**
- * Advanced Heading — frontend render.
+ * Advanced Heading: frontend render.
  *
  * @package AxiomBlocks
  * @var array    $attributes
@@ -38,7 +38,7 @@ $axiom_blocks_accent_enabled = ! empty( $axiom_blocks_a['accentEnabled'] );
 $axiom_blocks_accent_above   = 'above' === ( $axiom_blocks_a['accentPosition'] ?? 'below' );
 $axiom_blocks_accent_align   = sanitize_html_class( (string) ( $axiom_blocks_a['accentAlign'] ?? 'left' ) );
 
-/* ── Wrapper CSS custom properties (highlight, link, accent) + spacing ─────── */
+// ── Wrapper CSS custom properties (highlight, link, accent) + spacing ───────
 $axiom_blocks_var_map     = array(
 	'--ab-ah-hl-color'     => 'highlightColor',
 	'--ab-ah-hl-bg'        => 'highlightBg',
@@ -60,18 +60,28 @@ foreach ( $axiom_blocks_var_map as $axiom_blocks_css_var => $axiom_blocks_attr_k
 $axiom_blocks_wrapper_style = implode( '; ', $axiom_blocks_style_parts );
 $axiom_blocks_wrapper_style = Spacing::merge( $axiom_blocks_wrapper_style, $axiom_blocks_a );
 
-/* ── Per-element styles (color + typography) ─────────────────────────────── */
+// ── Per-element styles (color + typography) ───────────────────────────────
 $axiom_blocks_heading_style = ! empty( $axiom_blocks_a['headingColor'] )
 	? 'color: ' . $axiom_blocks_a['headingColor']
 	: '';
 $axiom_blocks_heading_style = Typography::merge( $axiom_blocks_heading_style, $axiom_blocks_a, 'heading' );
+
+// A heading with a max width sits where its text is aligned.
+$axiom_blocks_margins = array(
+	'center' => 'margin-left: auto; margin-right: auto',
+	'right'  => 'margin-left: auto',
+);
+$axiom_blocks_margin  = $axiom_blocks_margins[ $axiom_blocks_a['headingTextAlign'] ?? '' ] ?? '';
+if ( '' !== $axiom_blocks_margin ) {
+	$axiom_blocks_heading_style = trim( rtrim( trim( $axiom_blocks_heading_style ), ';' ) . '; ' . $axiom_blocks_margin, '; ' );
+}
 
 $axiom_blocks_sub_style = ! empty( $axiom_blocks_a['subColor'] )
 	? 'color: ' . $axiom_blocks_a['subColor']
 	: '';
 $axiom_blocks_sub_style = Typography::merge( $axiom_blocks_sub_style, $axiom_blocks_a, 'sub' );
 
-/* ── Wrapper attributes (class / style / id / align) ──────────────────────── */
+// ── Wrapper attributes (class / style / id / align) ────────────────────────
 $axiom_blocks_classes        = array( 'ab-ah' );
 $axiom_blocks_block_supports = WP_Block_Supports::get_instance()->apply_block_supports();
 

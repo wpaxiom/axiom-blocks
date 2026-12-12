@@ -1,6 +1,6 @@
 <?php
 /**
- * Free Shipping Progress — frontend render.
+ * Free Shipping Progress: frontend render.
  *
  * @package AxiomBlocks
  * @var array    $attributes Block attributes.
@@ -59,14 +59,14 @@ $axiom_blocks_style_parts = array(
 	'--ab-fsp-radius: ' . $axiom_blocks_border_radius . 'px',
 );
 
-/* Bar fill — flat color (legacy `barColor`, barBgType empty) is the fallback;
-   gradient (barBgType set) wins. Mirrors getFspVars() in index.js. */
+// Bar fill: flat color (legacy `barColor`, barBgType empty) is the fallback;
+// gradient (barBgType set) wins. Mirrors getFspVars() in index.js.
 $axiom_blocks_fill_bg = Background::value( $axiom_blocks_attrs, 'bar', 'barColor' );
 if ( '' !== $axiom_blocks_fill_bg ) {
 	$axiom_blocks_style_parts[] = '--ab-fsp-fill-bg: ' . $axiom_blocks_fill_bg;
 }
 
-/* Bar corner radius — per-corner falls back to the legacy single `borderRadius`. */
+// Bar corner radius: per-corner falls back to the legacy single `borderRadius`.
 $axiom_blocks_bar_radius_map = array(
 	'tl' => 'radiusTopLeft',
 	'tr' => 'radiusTopRight',
@@ -81,8 +81,8 @@ foreach ( $axiom_blocks_bar_radius_map as $axiom_blocks_corner => $axiom_blocks_
 	$axiom_blocks_style_parts[] = '--ab-fsp-radius-' . $axiom_blocks_corner . ': ' . $axiom_blocks_val;
 }
 
-/* Container box — per-side border widths, style + color, per-corner radius,
-   shadow, max-width. All additive; unset ⇒ zero output (shipped look). */
+// Container box: per-side border widths, style + color, per-corner radius,
+// shadow, max-width. All additive; unset ⇒ zero output (shipped look).
 $axiom_blocks_bw_map = array(
 	'top'    => 'borderTopWidth',
 	'right'  => 'borderRightWidth',
@@ -122,13 +122,13 @@ foreach ( $axiom_blocks_cont_radius_map as $axiom_blocks_corner => $axiom_blocks
 if ( ! empty( $axiom_blocks_attrs['containerShadow'] ) ) {
 	$axiom_blocks_style_parts[] = '--ab-fsp-shadow: ' . $axiom_blocks_attrs['containerShadow'];
 }
-/* Max width is inline-only (mirrors content-slider): unset ⇒ no output so the
-   block fills the content column; ResponsiveProps adds per-device media rules. */
+// Max width is inline-only (mirrors content-slider): unset ⇒ no output so the
+// block fills the content column; ResponsiveProps adds per-device media rules.
 if ( ! empty( $axiom_blocks_attrs['maxWidth'] ) ) {
 	$axiom_blocks_style_parts[] = 'max-width: ' . $axiom_blocks_attrs['maxWidth'];
 }
 
-/* Messages text — color + typography. */
+// Messages text: color + typography.
 if ( ! empty( $axiom_blocks_attrs['messageColor'] ) ) {
 	$axiom_blocks_style_parts[] = '--ab-fsp-msg-color: ' . $axiom_blocks_attrs['messageColor'];
 }

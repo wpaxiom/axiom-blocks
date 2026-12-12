@@ -33,16 +33,17 @@
 	// with `margin-inline: auto`. A flex column would break that, because there
 	// `width: auto` shrink-wraps and an auto cross-axis margin makes the item
 	// ignore alignment, so the cap is computed and never applied.
-	//
+
 	// Vertical alignment does not need flex: `align-content` distributes the
 	// block-axis free space in a block container (Baseline 2024).
-	display: block;
+	display: flow-root;
 	align-content: var(--axiom-blocks-section-justify, center);
 	text-align: var(--ab-sec-ta, inherit);
 	overflow: hidden;
+	overflow: clip;
 	box-sizing: border-box;
 
-	/* Background — the shared BackgroundControl emits one shorthand var. */
+	/* Background: the shared BackgroundControl emits one shorthand var. */
 	background: var(--ab-sec-bg, transparent);
 	background-attachment: var(--ab-sec-attach, scroll);
 
@@ -52,7 +53,8 @@
 	border-right-width: var(--ab-sec-bw-right, var(--ab-sec-bw, 0));
 	border-bottom-width: var(--ab-sec-bw-bottom, var(--ab-sec-bw, 0));
 	border-left-width: var(--ab-sec-bw-left, var(--ab-sec-bw, 0));
-	border-radius: var(--ab-sec-radius-tl, var(--ab-sec-radius, 0))
+	border-radius:
+		var(--ab-sec-radius-tl, var(--ab-sec-radius, 0))
 		var(--ab-sec-radius-tr, var(--ab-sec-radius, 0))
 		var(--ab-sec-radius-br, var(--ab-sec-radius, 0))
 		var(--ab-sec-radius-bl, var(--ab-sec-radius, 0));
@@ -91,7 +93,7 @@
 /* ── Parallax ──────────────────────────────────────────────────────────────
  * The image moves to a `::before` pseudo so it can be transformed without
  * disturbing inner-block layout (WP's constrained-layout selectors target
- * direct children — adding a real DOM child would break them). */
+ * direct children, and a real DOM child would break them). */
 .axiom-blocks-section.has-parallax {
 
 	/* The wrapper may have the bg-image inlined; the JS-driven layer takes over. */
@@ -157,7 +159,7 @@
 	margin-right: 0 !important;
 }
 
-/* ── Layout engine (L6) — additive. The base rule above is the 'constrained'
+/* ── Layout engine (L6), additive. The base rule above is the 'constrained'
  * mode (unchanged); these classes only appear when layoutType is flex/grid. */
 .axiom-blocks-section--layout-flex {
 	display: flex;

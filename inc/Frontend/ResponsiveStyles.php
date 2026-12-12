@@ -5,7 +5,7 @@
  * Dynamic blocks render during `the_content` (after wp_head), so per-instance
  * responsive CSS can't attach to a head stylesheet. We accumulate it during
  * render and print it once in the footer through the WordPress styles API
- * (wp_add_inline_style on a src-less handle) — never a raw echoed <style>, so
+ * (wp_add_inline_style on a src-less handle), never a raw echoed <style>, so
  * Plugin Check passes.
  *
  * @package AxiomBlocks\Frontend

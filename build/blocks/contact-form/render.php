@@ -102,6 +102,10 @@ if ( in_array( (string) ( $axiom_blocks_a['rowAlign'] ?? '' ), ContactFormRender
 if ( '' !== (string) ( $axiom_blocks_a['labelWidth'] ?? '' ) ) {
 	$axiom_blocks_decl[] = '--ab-cf-lw: ' . $axiom_blocks_a['labelWidth'];
 }
+// Inline-only, so a form with no max width keeps the width of its section.
+if ( '' !== (string) ( $axiom_blocks_a['formMaxWidth'] ?? '' ) ) {
+	$axiom_blocks_decl[] = 'max-width: ' . $axiom_blocks_a['formMaxWidth'];
+}
 
 $axiom_blocks_style = Spacing::merge( implode( '; ', $axiom_blocks_decl ), $axiom_blocks_a );
 

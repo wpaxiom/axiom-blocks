@@ -1,5 +1,5 @@
 /**
- * Counter — frontend behaviour.
+ * Counter: frontend behaviour.
  *
  * Counts each statistic up from its start value to its end value when the group
  * scrolls into view (once). With JS off, the final number is already rendered
@@ -121,6 +121,7 @@
 			return;
 		}
 
+		// eslint-disable-next-line no-var -- Hoisted on purpose; the callback refers to it.
 		var observer = new IntersectionObserver(
 			function ( entries ) {
 				entries.forEach( function ( entry ) {

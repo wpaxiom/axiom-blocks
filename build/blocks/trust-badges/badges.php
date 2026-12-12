@@ -1,6 +1,6 @@
 <?php
 /**
- * Trust Badge SVG library — PHP mirror of badges.js so frontend render
+ * Trust Badge SVG library: PHP mirror of badges.js so frontend render
  * doesn't depend on the JS bundle.
  *
  * @package AxiomBlocks\Blocks\TrustBadges
@@ -129,7 +129,7 @@ function get_badge_image_url( string $id, string $color_mode = 'color' ): string
 /**
  * Render an inline-stylized trust badge (security / service icons).
  *
- * Only badges defined with a `paths` field — file-based brand logos are
+ * Only badges defined with a `paths` field: file-based brand logos are
  * emitted as <img> by the render template using get_badge_image_url().
  *
  * @param string $id   Badge slug.

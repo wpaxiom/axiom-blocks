@@ -277,7 +277,10 @@ function CopyToClipboardEdit( { attributes, setAttributes } ) {
 				/>
 			</PanelBody>
 
-			<PanelBody title={ __( 'Icon', 'axiom-blocks' ) } initialOpen={ false }>
+			<PanelBody
+				title={ __( 'Icon', 'axiom-blocks' ) }
+				initialOpen={ false }
+			>
 				<ABToggleControl
 					label={ __( 'Show Icon', 'axiom-blocks' ) }
 					checked={ showIcon }

@@ -183,6 +183,9 @@ export function formVars( attrs ) {
 	if ( isSet( attrs.labelWidth ) ) {
 		out[ '--ab-cf-lw' ] = attrs.labelWidth;
 	}
+	if ( isSet( attrs.formMaxWidth ) ) {
+		out.maxWidth = attrs.formMaxWidth;
+	}
 	return out;
 }
 

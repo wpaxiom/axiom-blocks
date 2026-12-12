@@ -309,7 +309,11 @@ function SliderEdit( { attributes, setAttributes, clientId } ) {
 	const device = useDeviceType();
 	// Max width previews as a real inline declaration (not a CSS var) so an
 	// unset value inherits the layout width — mirroring render.php.
-	const maxWidthPreview = responsiveVarValue( attributes, 'maxWidth', device );
+	const maxWidthPreview = responsiveVarValue(
+		attributes,
+		'maxWidth',
+		device
+	);
 	const blockProps = useBlockProps( {
 		className: getSliderClasses( attributes ).join( ' ' ),
 		style: {
@@ -499,9 +503,7 @@ function SliderEdit( { attributes, setAttributes, clientId } ) {
 				<ABRangeControl
 					label={ __( 'Gap between slides', 'axiom-blocks' ) }
 					value={ fromPx( gap, 16 ) }
-					onChange={ ( v ) =>
-						setAttributes( { gap: toPx( v ) } )
-					}
+					onChange={ ( v ) => setAttributes( { gap: toPx( v ) } ) }
 					min={ 0 }
 					max={ 80 }
 					step={ 1 }
@@ -540,7 +542,7 @@ function SliderEdit( { attributes, setAttributes, clientId } ) {
 			</PanelBody>
 
 			<PanelBody
-				title={ __( 'Behaviour', 'axiom-blocks' ) }
+				title={ __( 'Behavior', 'axiom-blocks' ) }
 				initialOpen={ false }
 			>
 				<ABToggleControl
@@ -627,10 +629,7 @@ function SliderEdit( { attributes, setAttributes, clientId } ) {
 				/>
 				{ showArrows && (
 					<ABRangeControl
-						label={ __(
-							'Arrow side spacing',
-							'axiom-blocks'
-						) }
+						label={ __( 'Arrow side spacing', 'axiom-blocks' ) }
 						help={ __(
 							'Distance from the left/right edge.',
 							'axiom-blocks'
@@ -653,10 +652,7 @@ function SliderEdit( { attributes, setAttributes, clientId } ) {
 				{ showDots && (
 					<>
 						<ABSelectControl
-							label={ __(
-								'Pagination style',
-								'axiom-blocks'
-							) }
+							label={ __( 'Pagination style', 'axiom-blocks' ) }
 							value={ paginationType || 'bullets' }
 							options={ [
 								{
@@ -671,10 +667,7 @@ function SliderEdit( { attributes, setAttributes, clientId } ) {
 									value: 'fraction',
 								},
 								{
-									label: __(
-										'Progress bar',
-										'axiom-blocks'
-									),
+									label: __( 'Progress bar', 'axiom-blocks' ),
 									value: 'progress',
 								},
 							] }

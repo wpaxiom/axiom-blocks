@@ -1,6 +1,6 @@
 <?php
 /**
- * Table of Contents — frontend render.
+ * Table of Contents: frontend render.
  *
  * Emits the wrapper + an empty list placeholder. The actual list (and the
  * section-count text + heading `id` anchors) is built by the `the_content`
@@ -24,7 +24,7 @@ use AxiomBlocks\Blocks\Typography;
 
 $axiom_blocks_a = $attributes ?? array();
 
-/* ── Which heading levels feed the list ───────────────────────────────────── */
+// ── Which heading levels feed the list ─────────────────────────────────────
 $axiom_blocks_levels = array();
 foreach ( array( 1, 2, 3, 4, 5, 6 ) as $axiom_blocks_lvl ) {
 	if ( ! empty( $axiom_blocks_a[ 'levelH' . $axiom_blocks_lvl ] ) ) {
@@ -40,29 +40,29 @@ if ( ! in_array( $axiom_blocks_marker, array( 'numbered', 'bullet', 'none' ), tr
 	$axiom_blocks_marker = 'numbered';
 }
 
-$axiom_blocks_eyebrow      = (string) ( $axiom_blocks_a['eyebrow'] ?? 'On this page' );
-$axiom_blocks_show_title   = ! empty( $axiom_blocks_a['showTitle'] );
-$axiom_blocks_title        = (string) ( $axiom_blocks_a['title'] ?? '' );
-$axiom_blocks_collapsible  = ! empty( $axiom_blocks_a['collapsible'] );
+$axiom_blocks_eyebrow        = (string) ( $axiom_blocks_a['eyebrow'] ?? 'On this page' );
+$axiom_blocks_show_title     = ! empty( $axiom_blocks_a['showTitle'] );
+$axiom_blocks_title          = (string) ( $axiom_blocks_a['title'] ?? '' );
+$axiom_blocks_collapsible    = ! empty( $axiom_blocks_a['collapsible'] );
 $axiom_blocks_init_collapsed = $axiom_blocks_collapsible && ! empty( $axiom_blocks_a['initialCollapsed'] );
-$axiom_blocks_show_count   = ! isset( $axiom_blocks_a['showSectionCount'] ) || ! empty( $axiom_blocks_a['showSectionCount'] );
-$axiom_blocks_footer_top   = ! empty( $axiom_blocks_a['footerBackToTop'] );
-$axiom_blocks_sticky       = ! empty( $axiom_blocks_a['sticky'] );
-$axiom_blocks_hide_mobile  = $axiom_blocks_sticky && ! empty( $axiom_blocks_a['hideOnMobile'] );
-$axiom_blocks_dock         = $axiom_blocks_sticky && ! $axiom_blocks_hide_mobile
+$axiom_blocks_show_count     = ! isset( $axiom_blocks_a['showSectionCount'] ) || ! empty( $axiom_blocks_a['showSectionCount'] );
+$axiom_blocks_footer_top     = ! empty( $axiom_blocks_a['footerBackToTop'] );
+$axiom_blocks_sticky         = ! empty( $axiom_blocks_a['sticky'] );
+$axiom_blocks_hide_mobile    = $axiom_blocks_sticky && ! empty( $axiom_blocks_a['hideOnMobile'] );
+$axiom_blocks_dock           = $axiom_blocks_sticky && ! $axiom_blocks_hide_mobile
 	&& ( ! isset( $axiom_blocks_a['mobileDock'] ) || ! empty( $axiom_blocks_a['mobileDock'] ) );
-$axiom_blocks_dark         = 'dark' === (string) ( $axiom_blocks_a['colorScheme'] ?? 'light' );
+$axiom_blocks_dark           = 'dark' === (string) ( $axiom_blocks_a['colorScheme'] ?? 'light' );
 
 $axiom_blocks_title_tag = (string) ( $axiom_blocks_a['titleTag'] ?? 'h2' );
 if ( ! in_array( $axiom_blocks_title_tag, array( 'h2', 'h3', 'h4', 'h5', 'h6', 'div' ), true ) ) {
 	$axiom_blocks_title_tag = 'h2';
 }
 
-/* A close/collapse control is present when collapsible or when docking on mobile. */
+// A close/collapse control is present when collapsible or when docking on mobile.
 $axiom_blocks_has_toggle = $axiom_blocks_collapsible || $axiom_blocks_dock;
 
-/* ── Wrapper CSS custom properties + spacing ──────────────────────────────── */
-$axiom_blocks_var_map = array(
+// ── Wrapper CSS custom properties + spacing ────────────────────────────────
+$axiom_blocks_var_map     = array(
 	'--ab-toc-bg'            => 'bgColor',
 	'--ab-toc-link'          => 'textColor',
 	'--ab-toc-link-hover'    => 'linkHoverColor',
@@ -77,6 +77,11 @@ $axiom_blocks_var_map = array(
 	'--ab-toc-gap'           => 'itemGap',
 	'--ab-toc-shadow'        => 'tocShadow',
 	'--ab-toc-title-color'   => 'titleColor',
+	'--ab-toc-eyebrow'       => 'eyebrowColor',
+	'--ab-toc-rail'          => 'railColor',
+	'--ab-toc-link-bg'       => 'linkBgColor',
+	'--ab-toc-link-hover-bg' => 'linkHoverBgColor',
+	'--ab-toc-active-bg'     => 'activeBgColor',
 );
 $axiom_blocks_style_parts = array();
 foreach ( $axiom_blocks_var_map as $axiom_blocks_css_var => $axiom_blocks_attr_key ) {
@@ -85,7 +90,7 @@ foreach ( $axiom_blocks_var_map as $axiom_blocks_css_var => $axiom_blocks_attr_k
 	}
 }
 
-/* Border — per-side falls back to the legacy single `borderWidth`. */
+// Border: per-side falls back to the legacy single `borderWidth`.
 $axiom_blocks_border_map      = array(
 	'top'    => 'borderTopWidth',
 	'right'  => 'borderRightWidth',
@@ -103,7 +108,7 @@ foreach ( $axiom_blocks_border_map as $axiom_blocks_side => $axiom_blocks_attr_k
 	}
 }
 
-/* Radius — per-corner falls back to the legacy single `borderRadius`. */
+// Radius: per-corner falls back to the legacy single `borderRadius`.
 $axiom_blocks_radius_map      = array(
 	'tl' => 'radiusTopLeft',
 	'tr' => 'radiusTopRight',
@@ -121,8 +126,8 @@ foreach ( $axiom_blocks_radius_map as $axiom_blocks_corner => $axiom_blocks_attr
 	}
 }
 
-/* Max width — inline-only (content-slider / info-box pattern): unset ⇒ no output
-   so the ToC fills the content column; ResponsiveProps adds the media rules. */
+// Max width: inline-only (content-slider / info-box pattern): unset ⇒ no output
+// so the ToC fills the content column; ResponsiveProps adds the media rules.
 if ( ! empty( $axiom_blocks_a['maxWidth'] ) ) {
 	$axiom_blocks_style_parts[] = 'max-width: ' . $axiom_blocks_a['maxWidth'];
 }
@@ -133,7 +138,7 @@ if ( $axiom_blocks_sticky ) {
 $axiom_blocks_wrapper_style = implode( '; ', $axiom_blocks_style_parts );
 $axiom_blocks_wrapper_style = Spacing::merge( $axiom_blocks_wrapper_style, $axiom_blocks_a );
 
-/* ── Wrapper classes ──────────────────────────────────────────────────────── */
+// ── Wrapper classes ────────────────────────────────────────────────────────
 $axiom_blocks_classes = array( 'ab-toc', 'ab-toc--' . $axiom_blocks_marker );
 if ( $axiom_blocks_dark ) {
 	$axiom_blocks_classes[] = 'ab-toc--dark';
@@ -172,9 +177,10 @@ $axiom_blocks_merged_style_parts = array_filter(
 		rtrim( trim( $axiom_blocks_wrapper_style ), ';' ),
 	)
 );
-$axiom_blocks_style_attr = safecss_filter_attr( implode( ';', $axiom_blocks_merged_style_parts ) );
-$axiom_blocks_id_attr    = $axiom_blocks_block_supports['id'] ?? '';
+$axiom_blocks_style_attr         = safecss_filter_attr( implode( ';', $axiom_blocks_merged_style_parts ) );
+$axiom_blocks_id_attr            = $axiom_blocks_block_supports['id'] ?? '';
 
+$axiom_blocks_eyebrow_typo = safecss_filter_attr( Typography::inline_style( $axiom_blocks_a, 'eyebrow' ) );
 $axiom_blocks_title_typo   = safecss_filter_attr( Typography::inline_style( $axiom_blocks_a, 'title' ) );
 $axiom_blocks_content_typo = safecss_filter_attr( Typography::inline_style( $axiom_blocks_a, 'content' ) );
 
@@ -207,7 +213,11 @@ $axiom_blocks_copy_link = ! empty( $axiom_blocks_a['copyLink'] );
 
 	<div class="ab-toc__head">
 		<div class="ab-toc__head-titles">
-			<p class="ab-toc__eyebrow"><?php echo esc_html( $axiom_blocks_eyebrow ); ?><?php if ( $axiom_blocks_show_count && $axiom_blocks_collapsible ) : ?><span class="ab-toc__count" data-ab-toc-count-sep></span><?php endif; ?></p>
+			<p class="ab-toc__eyebrow"<?php echo '' !== $axiom_blocks_eyebrow_typo ? ' style="' . esc_attr( $axiom_blocks_eyebrow_typo ) . '"' : ''; ?>><?php echo esc_html( $axiom_blocks_eyebrow ); ?>
+			<?php
+			if ( $axiom_blocks_show_count && $axiom_blocks_collapsible ) :
+				?>
+				<span class="ab-toc__count" data-ab-toc-count-sep></span><?php endif; ?></p>
 			<?php if ( $axiom_blocks_show_title && '' !== trim( $axiom_blocks_title ) ) : ?>
 				<<?php echo tag_escape( $axiom_blocks_title_tag ); ?>
 					class="ab-toc__title"

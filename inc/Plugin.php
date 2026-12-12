@@ -15,6 +15,7 @@
 
 namespace AxiomBlocks;
 
+use AxiomBlocks\Abilities\Abilities;
 use AxiomBlocks\Admin\Dashboard;
 use AxiomBlocks\Admin\Feedback;
 use AxiomBlocks\Admin\Onboarding;
@@ -61,7 +62,7 @@ final class Plugin {
 	 *
 	 * @var string
 	 */
-	const VERSION = '1.1.0';
+	const VERSION = '1.1.1';
 
 	/**
 	 * Get instance
@@ -148,6 +149,9 @@ final class Plugin {
 
 		// REST API (always loaded for both admin and frontend).
 		Routes::register();
+
+		// Abilities API (WordPress 6.9+) and the MCP server for AI clients.
+		Abilities::init();
 
 		// Editor JS (runs in the parent admin page).
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );

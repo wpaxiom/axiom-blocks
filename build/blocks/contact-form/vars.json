@@ -15,7 +15,6 @@
 			"--ab-cf-form-pr": "formPaddingRight",
 			"--ab-cf-form-pb": "formPaddingBottom",
 			"--ab-cf-form-pl": "formPaddingLeft",
-			"--ab-cf-form-mw": "formMaxWidth",
 			"--ab-cf-gap-r": "rowGap",
 			"--ab-cf-gap-c": "columnGap",
 			"--ab-cf-label-c": "labelColor",

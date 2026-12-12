@@ -1,24 +1,24 @@
 /**
- * Tabs Block — shared styles (frontend + editor).
+ * Tabs Block: shared styles (frontend + editor).
  *
  * Theme-aware: colors default to `currentColor` / `transparent`.
  * Users override via the color pickers, which set CSS custom props on the root.
  *
  * Design-layer wiring (2026-08-05): the Tab bar, Tab and Panel boxes are painted
- * in ONE place each — the base `&__list` / `&__tab` / `&__content` rules —
+ * in ONE place each, the base `&__list` / `&__tab` / `&__content` rules,
  * reading `var(--ab-tabs-<part>-<prop>, var(--ab-<part>-<prop>-def))`. The user's
  * value comes from the wrapper (inline, so it wins); the `*-def` vars carry the
  * shipped look. A rule setting the real property on the element would beat an
  * inherited inline var, so any variant (e.g. the vertical orientation) may ONLY
- * re-declare `*-def` fallbacks — never paint border/radius/background/padding on
+ * re-declare `*-def` fallbacks, never paint border/radius/background/padding on
  * a bar, tab or panel outside the three base rules.
  *
  * The four `tabStyle` presets (default/pills/underline/boxed) were REMOVED
- * 2026-08-05 (user: "i dont want any preset here") — every look they produced is
+ * 2026-08-05 (user: "i dont want any preset here"), every look they produced is
  * now built from the Styles rows. Do not re-add a preset layer. Saved blocks that
  * carried a preset are **baked** into those rows once (see `TAB_STYLE_BAKE` in
  * index.js / `axiom_blocks_tab_style_bake()` in render.php), which is why the Tab
- * part gained padding, shadow and per-state border vars below — without them the
+ * part gained padding, shadow and per-state border vars below, without them the
  * pills and boxed looks had nowhere to land.
  */
 
@@ -36,7 +36,7 @@
 	&__list {
 		--ab-list-gap-def: 0;
 
-		/* Shipped look — a 1px rule under the bar, nothing else. */
+		/* Shipped look: a 1px rule under the bar, nothing else. */
 		--ab-bar-bg-def: var(--axiom-blocks-tab-bg);
 		--ab-bar-bw-top-def: 0;
 		--ab-bar-bw-right-def: 0;
@@ -80,7 +80,7 @@
 
 	&__tab {
 
-		/* Shipped look — a 2px underline that the active tab colors in. */
+		/* Shipped look: a 2px underline that the active tab colors in. */
 		--ab-tab-bg-def: transparent;
 		--ab-tab-bw-top-def: 0;
 		--ab-tab-bw-right-def: 0;
@@ -108,7 +108,7 @@
 		color: var(--axiom-blocks-tab-inactive);
 
 		/* The shipped 0.75 dims an inactive tab. It sits on top of the Tab ▸ Text
-		   color row, so a chosen color never rendered true — the emitters set
+		   color row, so a chosen color never rendered true, the emitters set
 		   `--ab-tabs-tab-op: 1` only when that color is set, leaving an untouched
 		   tab byte-identical. */
 		opacity: var(--ab-tabs-tab-op, 0.75);
@@ -173,7 +173,7 @@
 
 	/* Tab bar ▸ "Fit to content" (Settings ▸ Layout). Neither `display` nor
 	   `width` is a Styles-row property, so painting them here competes with
-	   nothing — the `*-def` rule above does not apply. */
+	   nothing, the `*-def` rule above does not apply. */
 	&.is-bar-fit .axiom-blocks-tabs__list {
 		display: inline-flex;
 		width: auto;
@@ -244,7 +244,7 @@
 	}
 }
 
-/* — Tab icons — library SVG (currentColor) or uploaded image (SVG / PNG). — */
+/* Tab icons: library SVG (currentColor) or uploaded image (SVG / PNG). */
 .axiom-blocks-tabs__icon {
 	display: inline-flex;
 	align-items: center;
@@ -268,7 +268,7 @@
 	display: block;
 }
 
-/* — Vertical orientation — tabs left, content right — */
+/* Vertical orientation: tabs left, content right */
 .axiom-blocks-tab--vertical {
 	display: flex;
 	flex-direction: row;
@@ -277,7 +277,7 @@
 
 	.axiom-blocks-tabs__list {
 
-		/* `*-def` only — painting the real border here would beat the Tab bar
+		/* `*-def` only, painting the real border here would beat the Tab bar
 		   Border rows, which arrive as inherited inline vars. */
 		--ab-bar-bw-bottom-def: 0;
 		--ab-bar-bw-right-def: 1px;
@@ -309,7 +309,7 @@
 	}
 }
 
-/* Panels — only the active one renders (editor + frontend). */
+/* Panels: only the active one renders (editor + frontend). */
 .axiom-blocks-tab-panel {
 
 	&.is-inactive {
@@ -319,4 +319,9 @@
 	&.is-active {
 		display: block;
 	}
+}
+
+/* The saved label is the deactivated-plugin fallback; the tab button names the panel. */
+.axiom-blocks-tab-panel__label {
+	display: none;
 }

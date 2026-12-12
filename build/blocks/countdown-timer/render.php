@@ -20,7 +20,7 @@ $axiom_blocks_target_date = ! empty( $attributes['targetDate'] )
 	? (string) $attributes['targetDate']
 	: gmdate( 'c', strtotime( '+7 days' ) );
 
-// Display units — boolean attributes, fall back to true.
+// Display units: boolean attributes, fall back to true.
 $axiom_blocks_show_days    = (bool) ( $attributes['showDays'] ?? true );
 $axiom_blocks_show_hours   = (bool) ( $attributes['showHours'] ?? true );
 $axiom_blocks_show_minutes = (bool) ( $attributes['showMinutes'] ?? true );
@@ -50,7 +50,7 @@ $axiom_blocks_expired_action  = isset( $attributes['expiredAction'] ) ? sanitize
 $axiom_blocks_expired_message = isset( $attributes['expiredMessage'] ) ? sanitize_text_field( $attributes['expiredMessage'] ) : __( "Time's up!", 'axiom-blocks' );
 $axiom_blocks_redirect_url    = isset( $attributes['redirectUrl'] ) ? esc_url_raw( $attributes['redirectUrl'] ) : '';
 
-// Inline element styles — the container keeps its flex layout (gap is
+// Inline element styles: the container keeps its flex layout (gap is
 // responsive via ResponsiveProps; this is the desktop value). The unit box's
 // background / radius / border / shadow / min-width are CSS vars on the wrapper
 // (below), consumed by style.scss, so the unit div carries no inline style.
@@ -108,7 +108,7 @@ if ( $axiom_blocks_diff > 0 ) {
 
 $axiom_blocks_is_expired = $axiom_blocks_diff <= 0;
 
-// Wrapper attributes — assemble id/class/style from block supports + our own values.
+// Wrapper attributes: assemble id/class/style from block supports + our own values.
 $axiom_blocks_spacing_style  = Spacing::inline_style( $attributes );
 $axiom_blocks_block_supports = WP_Block_Supports::get_instance()->apply_block_supports();
 
@@ -125,7 +125,7 @@ if ( ! empty( $axiom_blocks_block_supports['class'] ) ) {
 }
 $axiom_blocks_class_attr = trim( implode( ' ', array_filter( $axiom_blocks_classes ) ) );
 
-// Design-layer vars — consumed by style.scss on the unit boxes / digit / label
+// Design-layer vars: consumed by style.scss on the unit boxes / digit / label
 // (loaded in editor AND frontend). Mirrors getCdVars() in index.js. The digit
 // box background reuses the shipped `backgroundColor` as the flat-color key, so
 // gradient/image (`digitBg*`) are additive and unset ⇒ byte-identical.
@@ -158,11 +158,11 @@ $axiom_blocks_bw_map            = array(
 	'bottom' => 'borderBottomWidth',
 	'left'   => 'borderLeftWidth',
 );
-$axiom_blocks_any_bw = false;
+$axiom_blocks_any_bw            = false;
 foreach ( $axiom_blocks_bw_map as $axiom_blocks_side => $axiom_blocks_attr_key ) {
 	$axiom_blocks_val = $attributes[ $axiom_blocks_attr_key ] ?? '';
 	if ( '' !== $axiom_blocks_val ) {
-		$axiom_blocks_any_bw            = true;
+		$axiom_blocks_any_bw      = true;
 		$axiom_blocks_var_parts[] = '--ab-cd-bw-' . $axiom_blocks_side . ': ' . $axiom_blocks_val;
 	}
 }

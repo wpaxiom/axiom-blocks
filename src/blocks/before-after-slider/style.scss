@@ -35,7 +35,8 @@
 		border-right-width: var(--ab-bas-bw-right, 0);
 		border-bottom-width: var(--ab-bas-bw-bottom, 0);
 		border-left-width: var(--ab-bas-bw-left, 0);
-		border-radius: var(--ab-bas-radius-tl, 0)
+		border-radius:
+			var(--ab-bas-radius-tl, 0)
 			var(--ab-bas-radius-tr, 0)
 			var(--ab-bas-radius-br, 0)
 			var(--ab-bas-radius-bl, 0);
@@ -179,7 +180,8 @@
 		text-align: var(--ab-bas-label-ta);
 		background: var(--ab-bas-label-bg, rgba(0, 0, 0, 0.6));
 		color: var(--ab-bas-label-color, #fff);
-		border-radius: var(--ab-bas-label-radius-tl, 3px)
+		border-radius:
+			var(--ab-bas-label-radius-tl, 3px)
 			var(--ab-bas-label-radius-tr, 3px)
 			var(--ab-bas-label-radius-br, 3px)
 			var(--ab-bas-label-radius-bl, 3px);

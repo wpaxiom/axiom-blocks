@@ -127,15 +127,19 @@ class Position {
 			$css .= 'z-index:' . $z . ';';
 		}
 
-		// `absolute` keeps the block itself in normal flow — so its native align
+		// `absolute` keeps the block itself in normal flow, so its native align
 		// width, the theme block-gap and its margin/padding controls all stay on
-		// the block and keep working — and floats only its CHILDREN in an inner
+		// the block and keep working, and floats only its CHILDREN in an inner
 		// layer anchored to the block. `bottom` is skipped on purpose: once its
 		// content floats, the host collapses to ~0 height, so a top+bottom pair
 		// would force `inset:0` (a 0px box). Meaningful offsets are top/left/right.
 		if ( 'absolute' === $position ) {
 			$inner_css = 'position:absolute;';
-			foreach ( array( 'abOffsetTop' => 'top', 'abOffsetLeft' => 'left', 'abOffsetRight' => 'right' ) as $key => $prop ) {
+			foreach ( array(
+				'abOffsetTop'   => 'top',
+				'abOffsetLeft'  => 'left',
+				'abOffsetRight' => 'right',
+			) as $key => $prop ) {
 				$val = isset( $attrs[ $key ] ) ? (string) $attrs[ $key ] : '';
 				if ( '' !== $val && preg_match( '/^-?[0-9.]+(px|%|em|rem|vh|vw)?$/', $val ) ) {
 					$inner_css .= $prop . ':' . $val . ';';
@@ -162,8 +166,8 @@ class Position {
 			$html = $processor->get_updated_html();
 
 			// Wrap the block's inner HTML (its children) in the absolute layer,
-			// leaving the block's own opening/closing tag — and every layout it
-			// owns — untouched.
+			// leaving the block's own opening/closing tag, and every layout it
+			// owns, untouched.
 			$open_end    = strpos( $html, '>' );
 			$close_start = strrpos( $html, '</' );
 			if ( false === $open_end || false === $close_start || $close_start <= $open_end ) {

@@ -207,6 +207,7 @@ function StyleStack( {
 						{ ( { value, setValue, inherited } ) => (
 							<AlignControl
 								label={ align.label }
+								full={ align.full !== false }
 								value={ value === '' ? inherited || '' : value }
 								onChange={ setValue }
 							/>
@@ -215,6 +216,7 @@ function StyleStack( {
 				) : (
 					<AlignControl
 						label={ align.label }
+						full={ align.full !== false }
 						value={ attributes[ align.bind ] }
 						onChange={ ( v ) =>
 							setAttributes( { [ align.bind ]: v } )
@@ -223,30 +225,28 @@ function StyleStack( {
 				) ) }
 
 			{ colors &&
-				colors
-					.slice( 0, bgInsertEnd )
-					.map( ( row ) => {
-						if ( isState && row.static ) {
-							return null;
-						}
-						if ( row.stateOnly && ! isState ) {
-							return null;
-						}
-						const key = row.static
-							? row.bind
-							: sk( row.bind, row.stateBind );
-						return (
-							<ABColorControl
-								key={ row.bind }
-								label={ row.label }
-								color={ attributes[ key ] }
-								fallbackColor={ row.fallback || '' }
-								onChange={ ( v ) =>
-									setAttributes( { [ key ]: v || '' } )
-								}
-							/>
-						);
-					} ) }
+				colors.slice( 0, bgInsertEnd ).map( ( row ) => {
+					if ( isState && row.static ) {
+						return null;
+					}
+					if ( row.stateOnly && ! isState ) {
+						return null;
+					}
+					const key = row.static
+						? row.bind
+						: sk( row.bind, row.stateBind );
+					return (
+						<ABColorControl
+							key={ row.bind }
+							label={ row.label }
+							color={ attributes[ key ] }
+							fallbackColor={ row.fallback || '' }
+							onChange={ ( v ) =>
+								setAttributes( { [ key ]: v || '' } )
+							}
+						/>
+					);
+				} ) }
 
 			{ background &&
 				( background.full ? (
@@ -269,6 +269,11 @@ function StyleStack( {
 						}
 						overlay={ background.overlay !== false }
 						image={ background.image !== false }
+						colorDefault={
+							isState
+								? background.stateFallback?.[ state ]
+								: background.fallback
+						}
 					/>
 				) : (
 					<ABColorControl
@@ -289,40 +294,37 @@ function StyleStack( {
 						}
 						onChange={ ( v ) =>
 							setAttributes( {
-								[ sk(
-									background.bind,
-									background.stateBind
-								) ]: v || '',
+								[ sk( background.bind, background.stateBind ) ]:
+									v || '',
 							} )
 						}
 					/>
 				) ) }
 
-			{ background?.insertAfter != null && colors &&
-				colors
-					.slice( bgInsertEnd )
-					.map( ( row ) => {
-						if ( isState && row.static ) {
-							return null;
-						}
-						if ( row.stateOnly && ! isState ) {
-							return null;
-						}
-						const key = row.static
-							? row.bind
-							: sk( row.bind, row.stateBind );
-						return (
-							<ABColorControl
-								key={ row.bind }
-								label={ row.label }
-								color={ attributes[ key ] }
-								fallbackColor={ row.fallback || '' }
-								onChange={ ( v ) =>
-									setAttributes( { [ key ]: v || '' } )
-								}
-							/>
-						);
-					} ) }
+			{ background?.insertAfter != null &&
+				colors &&
+				colors.slice( bgInsertEnd ).map( ( row ) => {
+					if ( isState && row.static ) {
+						return null;
+					}
+					if ( row.stateOnly && ! isState ) {
+						return null;
+					}
+					const key = row.static
+						? row.bind
+						: sk( row.bind, row.stateBind );
+					return (
+						<ABColorControl
+							key={ row.bind }
+							label={ row.label }
+							color={ attributes[ key ] }
+							fallbackColor={ row.fallback || '' }
+							onChange={ ( v ) =>
+								setAttributes( { [ key ]: v || '' } )
+							}
+						/>
+					);
+				} ) }
 
 			{ ! isState &&
 				typography !== undefined &&
@@ -330,11 +332,28 @@ function StyleStack( {
 					? typography.map( ( t, i ) => (
 							<ABEditPopover
 								key={ i }
-								label={ t.label || __( 'Typography', 'axiom-blocks' ) }
-								title={ t.title || t.label || __( 'Typography', 'axiom-blocks' ) }
+								label={
+									t.label ||
+									__( 'Typography', 'axiom-blocks' )
+								}
+								title={
+									t.title ||
+									t.label ||
+									__( 'Typography', 'axiom-blocks' )
+								}
 								glyph={ <TypeGlyph /> }
-								summary={ typoSummary( attributes, t.prefix, device ) }
-								isDefault={ ! typoSummary( attributes, t.prefix, device ) }
+								summary={ typoSummary(
+									attributes,
+									t.prefix,
+									device
+								) }
+								isDefault={
+									! typoSummary(
+										attributes,
+										t.prefix,
+										device
+									)
+								}
 								placeholder={ __( 'Default', 'axiom-blocks' ) }
 							>
 								<TypographyPanel
@@ -346,14 +365,22 @@ function StyleStack( {
 								/>
 							</ABEditPopover>
 					  ) )
-					: ( typography && (
+					: typeof typography === 'string' && (
 							<ABEditPopover
 								label={ __( 'Typography', 'axiom-blocks' ) }
 								title={ __( 'Typography', 'axiom-blocks' ) }
 								glyph={ <TypeGlyph /> }
-								summary={ typoSummary( attributes, typography, device ) }
+								summary={ typoSummary(
+									attributes,
+									typography,
+									device
+								) }
 								isDefault={
-									! typoSummary( attributes, typography, device )
+									! typoSummary(
+										attributes,
+										typography,
+										device
+									)
 								}
 								placeholder={ __( 'Default', 'axiom-blocks' ) }
 							>
@@ -365,7 +392,7 @@ function StyleStack( {
 									unwrapped
 								/>
 							</ABEditPopover>
-					  ) ) ) }
+					  ) ) }
 
 			{ border && (
 				<BorderControl

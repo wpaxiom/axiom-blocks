@@ -1,6 +1,6 @@
 <?php
 /**
- * Post Terms — frontend render.
+ * Post Terms: frontend render.
  *
  * Renders the post's terms as chips. Whether they sit above or below the title
  * is block order inside the card, not a setting: that is the composable model
@@ -43,7 +43,7 @@ if ( $axiom_blocks_limit > 0 ) {
 	$axiom_blocks_terms = array_slice( $axiom_blocks_terms, 0, $axiom_blocks_limit );
 }
 
-/* ── Styles ───────────────────────────────────────────────────────────────── */
+// ── Styles ─────────────────────────────────────────────────────────────────
 $axiom_blocks_style_parts = array();
 
 foreach ( array(

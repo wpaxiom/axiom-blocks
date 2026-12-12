@@ -1,6 +1,6 @@
 <?php
 /**
- * Post Read More — frontend render.
+ * Post Read More: frontend render.
  *
  * A link to the full post. Ships unstyled (plain link) so an author who never
  * opens the Styles tab gets something reasonable; every button look is built
@@ -35,7 +35,7 @@ if ( '' === trim( $axiom_blocks_label ) ) {
 	$axiom_blocks_label = __( 'Read more', 'axiom-blocks' );
 }
 
-/* ── Styles ───────────────────────────────────────────────────────────────── */
+// ── Styles ─────────────────────────────────────────────────────────────────
 $axiom_blocks_style_parts = array();
 foreach ( array(
 	'--ab-pc-btn-color'    => 'btnColor',
@@ -121,7 +121,7 @@ if ( ! empty( $axiom_blocks_a['className'] ) ) {
 }
 $axiom_blocks_class_attr = trim( implode( ' ', array_filter( $axiom_blocks_classes ) ) );
 
-/* ── Markup ───────────────────────────────────────────────────────────────── */
+// ── Markup ─────────────────────────────────────────────────────────────────
 $axiom_blocks_icon = '';
 if ( ! empty( $axiom_blocks_a['showIcon'] ) ) {
 	$axiom_blocks_icon = '<span class="ab-pc__more-icon" aria-hidden="true">'
@@ -137,7 +137,7 @@ $axiom_blocks_target = '_blank' === ( $axiom_blocks_a['linkTarget'] ?? '' ) ? '_
 // screen readers get "Read more: <post title>" rather than a page full of
 // identical "Read more" links.
 $axiom_blocks_aria = sprintf(
-	/* translators: 1: link label, for example "Read more". 2: post title. */
+	// translators: 1: link label, for example "Read more". 2: post title.
 	__( '%1$s: %2$s', 'axiom-blocks' ),
 	$axiom_blocks_label,
 	wp_strip_all_tags( get_the_title( $axiom_blocks_post_id ) )

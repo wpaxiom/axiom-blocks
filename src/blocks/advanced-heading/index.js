@@ -91,7 +91,10 @@ function buildDesign( { subEnabled, accentEnabled } ) {
 			{
 				noun: __( 'Heading', 'axiom-blocks' ),
 				colors: [
-					{ label: __( 'Text', 'axiom-blocks' ), bind: 'headingColor' },
+					{
+						label: __( 'Text', 'axiom-blocks' ),
+						bind: 'headingColor',
+					},
 				],
 				typography: 'heading',
 				size: {
@@ -240,6 +243,13 @@ function AdvancedHeadingEdit( { attributes, setAttributes } ) {
 		color: headingColor || undefined,
 		...useTypographyStyle( attributes, 'heading' ),
 	};
+	// A heading with a max width sits where its text is aligned.
+	if ( [ 'center', 'right' ].includes( headingStyle.textAlign ) ) {
+		headingStyle.marginLeft = 'auto';
+		if ( headingStyle.textAlign === 'center' ) {
+			headingStyle.marginRight = 'auto';
+		}
+	}
 	const subStyle = {
 		color: subColor || undefined,
 		...useTypographyStyle( attributes, 'sub' ),
@@ -287,7 +297,10 @@ function AdvancedHeadingEdit( { attributes, setAttributes } ) {
 	);
 
 	const settingsPanel = (
-		<PanelBody title={ __( 'Heading', 'axiom-blocks' ) } initialOpen={ true }>
+		<PanelBody
+			title={ __( 'Heading', 'axiom-blocks' ) }
+			initialOpen={ true }
+		>
 			<ABSelectControl
 				label={ __( 'HTML tag', 'axiom-blocks' ) }
 				value={ tagName }

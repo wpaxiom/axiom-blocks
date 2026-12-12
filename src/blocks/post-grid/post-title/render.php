@@ -1,6 +1,6 @@
 <?php
 /**
- * Post Title — frontend render.
+ * Post Title: frontend render.
  *
  * `postId` arrives as render context from Post Card, or from core/post-template
  * when this block sits inside a core Query Loop. Falls back to the current post
@@ -33,7 +33,7 @@ if ( '' === trim( wp_strip_all_tags( $axiom_blocks_title ) ) ) {
 	return;
 }
 
-/* Crop by word count — 0 means the full title. */
+// Crop by word count: 0 means the full title.
 $axiom_blocks_crop = max( 0, (int) ( $axiom_blocks_a['cropWords'] ?? 0 ) );
 if ( $axiom_blocks_crop > 0 ) {
 	$axiom_blocks_title = wp_trim_words( $axiom_blocks_title, $axiom_blocks_crop, '…' );
@@ -44,7 +44,7 @@ if ( ! in_array( $axiom_blocks_tag, array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', '
 	$axiom_blocks_tag = 'h3';
 }
 
-/* ── Styles ───────────────────────────────────────────────────────────────── */
+// ── Styles ─────────────────────────────────────────────────────────────────
 $axiom_blocks_style_parts = array();
 foreach ( array(
 	'--ab-pc-title-color'   => 'titleColor',
@@ -69,7 +69,7 @@ if ( ! empty( $axiom_blocks_a['className'] ) ) {
 }
 $axiom_blocks_class_attr = trim( implode( ' ', array_filter( $axiom_blocks_classes ) ) );
 
-/* ── Inner markup ─────────────────────────────────────────────────────────── */
+// ── Inner markup ───────────────────────────────────────────────────────────
 $axiom_blocks_inner = esc_html( $axiom_blocks_title );
 
 if ( ! empty( $axiom_blocks_a['isLink'] ) ) {

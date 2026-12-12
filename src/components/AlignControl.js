@@ -85,8 +85,11 @@ const OPTIONS = [
 	},
 ];
 
-export function AlignControl( { value, onChange, label } ) {
+export function AlignControl( { value, onChange, label, full = true } ) {
 	const resolvedLabel = label || __( 'Alignment', 'axiom-blocks' );
+	const options = full
+		? OPTIONS
+		: OPTIONS.filter( ( o ) => o.value !== 'full' );
 	return (
 		<div className="ab-ctrl">
 			<div className="ab-ctrl__label">{ resolvedLabel }</div>
@@ -95,7 +98,7 @@ export function AlignControl( { value, onChange, label } ) {
 				role="radiogroup"
 				aria-label={ resolvedLabel }
 			>
-				{ OPTIONS.map( ( opt ) => {
+				{ options.map( ( opt ) => {
 					const active = ( opt.value || '' ) === ( value || '' );
 					return (
 						<button

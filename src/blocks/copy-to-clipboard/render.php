@@ -69,7 +69,7 @@ $axiom_blocks_input_style = safecss_filter_attr(
 	'border-radius: ' . $axiom_blocks_axiom_blocks_border_radius . '; font-size: ' . $axiom_blocks_font_size
 );
 
-// Wrapper attributes — assemble id/class/style from block supports + our own values.
+// Wrapper attributes: assemble id/class/style from block supports + our own values.
 $axiom_blocks_spacing_style  = Spacing::inline_style( $attributes );
 $axiom_blocks_block_supports = WP_Block_Supports::get_instance()->apply_block_supports();
 
@@ -84,17 +84,17 @@ if ( ! empty( $axiom_blocks_block_supports['class'] ) ) {
 	$axiom_blocks_classes[] = $axiom_blocks_block_supports['class'];
 }
 
-// Design-layer vars — consumed by style.scss on the __button (loaded in editor
+// Design-layer vars: consumed by style.scss on the __button (loaded in editor
 // AND frontend). Mirrors getCtcVars() in index.js. The outline preset's 2px
 // border is reproduced as a fallback when no per-side width is set, so old
 // saved buttons render unchanged.
-$axiom_blocks_btn_classes = array(
+$axiom_blocks_btn_classes    = array(
 	'axiom-blocks-copy-to-clipboard__button',
 	$axiom_blocks_is_outline ? 'is-outline' : 'is-filled',
 );
 $axiom_blocks_btn_class_attr = implode( ' ', $axiom_blocks_btn_classes );
 
-$axiom_blocks_any_bw = ! empty( $attributes['borderTopWidth'] )
+$axiom_blocks_any_bw      = ! empty( $attributes['borderTopWidth'] )
 	|| ! empty( $attributes['borderRightWidth'] )
 	|| ! empty( $attributes['borderBottomWidth'] )
 	|| ! empty( $attributes['borderLeftWidth'] );

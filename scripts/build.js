@@ -137,10 +137,22 @@ const BLOCKS = [
 		id: 'post-filter',
 		files: [ 'block.json', 'render.php', 'assets/post-filter.js' ],
 		extras: [
-			[ 'post-filter-search/block.json', 'post-filter-search/block.json' ],
-			[ 'post-filter-search/render.php', 'post-filter-search/render.php' ],
-			[ 'post-filter-taxonomy/block.json', 'post-filter-taxonomy/block.json' ],
-			[ 'post-filter-taxonomy/render.php', 'post-filter-taxonomy/render.php' ],
+			[
+				'post-filter-search/block.json',
+				'post-filter-search/block.json',
+			],
+			[
+				'post-filter-search/render.php',
+				'post-filter-search/render.php',
+			],
+			[
+				'post-filter-taxonomy/block.json',
+				'post-filter-taxonomy/block.json',
+			],
+			[
+				'post-filter-taxonomy/render.php',
+				'post-filter-taxonomy/render.php',
+			],
 			[ 'post-filter-sort/block.json', 'post-filter-sort/block.json' ],
 			[ 'post-filter-sort/render.php', 'post-filter-sort/render.php' ],
 			[ 'post-filter-reset/block.json', 'post-filter-reset/block.json' ],
@@ -166,31 +178,106 @@ const BLOCKS = [
 		],
 	},
 	{
+		id: 'team',
+		files: [ 'block.json', 'render.php', 'vars.json', 'links.json' ],
+		extras: [
+			[ 'team-member/block.json', 'team-member/block.json' ],
+			[ 'team-member/render.php', 'team-member/render.php' ],
+		],
+	},
+	{
+		id: 'cta',
+		files: [ 'block.json', 'render.php' ],
+		extras: [
+			[ 'cta-content/block.json', 'cta-content/block.json' ],
+			[ 'cta-content/render.php', 'cta-content/render.php' ],
+		],
+	},
+	{
 		id: 'contact-form',
-		files: [ 'block.json', 'render.php', 'vars.json', 'assets/contact-form.js' ],
+		files: [
+			'block.json',
+			'render.php',
+			'vars.json',
+			'assets/contact-form.js',
+		],
 		extras: [
 			[ 'contact-form-text/block.json', 'contact-form-text/block.json' ],
 			[ 'contact-form-text/render.php', 'contact-form-text/render.php' ],
-			[ 'contact-form-email/block.json', 'contact-form-email/block.json' ],
-			[ 'contact-form-email/render.php', 'contact-form-email/render.php' ],
-			[ 'contact-form-phone/block.json', 'contact-form-phone/block.json' ],
-			[ 'contact-form-phone/render.php', 'contact-form-phone/render.php' ],
-			[ 'contact-form-textarea/block.json', 'contact-form-textarea/block.json' ],
-			[ 'contact-form-textarea/render.php', 'contact-form-textarea/render.php' ],
-			[ 'contact-form-select/block.json', 'contact-form-select/block.json' ],
-			[ 'contact-form-select/render.php', 'contact-form-select/render.php' ],
-			[ 'contact-form-choices/block.json', 'contact-form-choices/block.json' ],
-			[ 'contact-form-choices/render.php', 'contact-form-choices/render.php' ],
-			[ 'contact-form-consent/block.json', 'contact-form-consent/block.json' ],
-			[ 'contact-form-consent/render.php', 'contact-form-consent/render.php' ],
+			[
+				'contact-form-email/block.json',
+				'contact-form-email/block.json',
+			],
+			[
+				'contact-form-email/render.php',
+				'contact-form-email/render.php',
+			],
+			[
+				'contact-form-phone/block.json',
+				'contact-form-phone/block.json',
+			],
+			[
+				'contact-form-phone/render.php',
+				'contact-form-phone/render.php',
+			],
+			[
+				'contact-form-textarea/block.json',
+				'contact-form-textarea/block.json',
+			],
+			[
+				'contact-form-textarea/render.php',
+				'contact-form-textarea/render.php',
+			],
+			[
+				'contact-form-select/block.json',
+				'contact-form-select/block.json',
+			],
+			[
+				'contact-form-select/render.php',
+				'contact-form-select/render.php',
+			],
+			[
+				'contact-form-choices/block.json',
+				'contact-form-choices/block.json',
+			],
+			[
+				'contact-form-choices/render.php',
+				'contact-form-choices/render.php',
+			],
+			[
+				'contact-form-consent/block.json',
+				'contact-form-consent/block.json',
+			],
+			[
+				'contact-form-consent/render.php',
+				'contact-form-consent/render.php',
+			],
 			[ 'contact-form-date/block.json', 'contact-form-date/block.json' ],
 			[ 'contact-form-date/render.php', 'contact-form-date/render.php' ],
-			[ 'contact-form-hidden/block.json', 'contact-form-hidden/block.json' ],
-			[ 'contact-form-hidden/render.php', 'contact-form-hidden/render.php' ],
-			[ 'contact-form-group/block.json', 'contact-form-group/block.json' ],
-			[ 'contact-form-group/render.php', 'contact-form-group/render.php' ],
-			[ 'contact-form-submit/block.json', 'contact-form-submit/block.json' ],
-			[ 'contact-form-submit/render.php', 'contact-form-submit/render.php' ],
+			[
+				'contact-form-hidden/block.json',
+				'contact-form-hidden/block.json',
+			],
+			[
+				'contact-form-hidden/render.php',
+				'contact-form-hidden/render.php',
+			],
+			[
+				'contact-form-group/block.json',
+				'contact-form-group/block.json',
+			],
+			[
+				'contact-form-group/render.php',
+				'contact-form-group/render.php',
+			],
+			[
+				'contact-form-submit/block.json',
+				'contact-form-submit/block.json',
+			],
+			[
+				'contact-form-submit/render.php',
+				'contact-form-submit/render.php',
+			],
 		],
 	},
 ];

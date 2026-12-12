@@ -1,6 +1,6 @@
 <?php
 /**
- * Post Image — frontend render.
+ * Post Image: frontend render.
  *
  * Falls back to an author-chosen image when the post has no featured image,
  * which is the ragged-grid problem no rival except Essential Blocks solves.
@@ -34,7 +34,7 @@ if ( '' === $axiom_blocks_size ) {
 $axiom_blocks_thumb_id = (int) get_post_thumbnail_id( $axiom_blocks_post_id );
 $axiom_blocks_fallback = (int) ( $axiom_blocks_a['fallbackId'] ?? 0 );
 
-/* No featured image → the fallback, then hide-if-empty, then nothing. */
+// No featured image → the fallback, then hide-if-empty, then nothing.
 if ( ! $axiom_blocks_thumb_id && ! $axiom_blocks_fallback ) {
 	return;
 }
@@ -50,7 +50,7 @@ if ( '' === $axiom_blocks_img_html ) {
 	return;
 }
 
-/* ── Styles ───────────────────────────────────────────────────────────────── */
+// ── Styles ─────────────────────────────────────────────────────────────────
 $axiom_blocks_style_parts = array();
 
 foreach ( array(
@@ -74,7 +74,7 @@ if ( '' !== $axiom_blocks_ratio && 'auto' !== $axiom_blocks_ratio ) {
 $axiom_blocks_scale         = 'contain' === ( $axiom_blocks_a['scaleMode'] ?? 'cover' ) ? 'contain' : 'cover';
 $axiom_blocks_style_parts[] = '--ab-pc-img-fit: ' . $axiom_blocks_scale;
 
-/* Border — per-side widths; the style var only appears when a width does. */
+// Border: per-side widths; the style var only appears when a width does.
 $axiom_blocks_any_bw = false;
 foreach ( array(
 	'top'    => 'imgBorderTopWidth',
@@ -94,7 +94,7 @@ if ( $axiom_blocks_any_bw ) {
 	$axiom_blocks_style_parts[] = '--ab-pc-img-bs: ' . $axiom_blocks_border_style;
 }
 
-/* Radius — per corner. */
+// Radius: per corner.
 foreach ( array(
 	'tl' => 'imgRadiusTopLeft',
 	'tr' => 'imgRadiusTopRight',
@@ -118,7 +118,7 @@ if ( ! empty( $axiom_blocks_a['className'] ) ) {
 }
 $axiom_blocks_class_attr = trim( implode( ' ', array_filter( $axiom_blocks_classes ) ) );
 
-/* ── Markup ───────────────────────────────────────────────────────────────── */
+// ── Markup ─────────────────────────────────────────────────────────────────
 $axiom_blocks_inner = $axiom_blocks_img_html;
 
 if ( ! empty( $axiom_blocks_a['isLink'] ) ) {

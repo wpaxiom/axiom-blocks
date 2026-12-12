@@ -1,5 +1,5 @@
 /**
- * Slider — editor-only affordances.
+ * Slider: editor-only affordances.
  *
  * The editor replicates the frontend one-slide-at-a-time view as a simple
  * horizontal carousel (React state drives the arrows/dots) so authors see the
@@ -9,6 +9,7 @@
  */
 
 .ab-slider.is-editor {
+
 	.ab-slider__viewport {
 		position: relative;
 		overflow: hidden;
@@ -23,6 +24,7 @@
 
 	&.ab-slider--vertical .ab-slider__track {
 		flex-direction: column;
+		height: 100%;
 	}
 
 	/* Vertical simulation: the frontend sizes slides in px from the viewport
@@ -30,17 +32,14 @@
 	 * same definite height and the track 100% of it, so the shared slide
 	 * flex-basis `calc((100% − gaps)/perView)` and the track's
 	 * `translateY((100% + gap)/perView)` step both resolve against the viewport
-	 * height — not the track's content height (which would stack every slide
+	 * height, not the track's content height (which would stack every slide
 	 * into page one and scroll the whole stack out of view on page two). */
 	&.ab-slider--vertical .ab-slider__viewport {
 		height: var(--ab-slider-height, 400px);
 	}
 
-	&.ab-slider--vertical .ab-slider__track {
-		height: 100%;
-	}
-
 	&.ab-slider--vertical .ab-slide {
+
 		/* The base min-height: var(--ab-slider-height) would force every slide
 		 * to the full viewport height and overflow a perView > 1 layout. */
 		min-height: 0;
@@ -49,15 +48,14 @@
 	.ab-slide {
 		position: relative;
 		inset: auto;
-		flex: 0 0
-			calc(
-				(
-						100% - (
-								var(--ab-slider-gap, 16px) *
-									(var(--ab-editor-per-view, 1) - 1)
-							)
-					) / var(--ab-editor-per-view, 1)
-			);
+		flex:
+			0 0
+			calc((
+				100% - (
+					var(--ab-slider-gap, 16px) *
+					(var(--ab-editor-per-view, 1) - 1)
+				)
+			) / var(--ab-editor-per-view, 1));
 		width: auto;
 		opacity: 1;
 		pointer-events: auto;

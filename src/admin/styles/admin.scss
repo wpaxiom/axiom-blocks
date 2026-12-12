@@ -1227,6 +1227,36 @@ $font-mono: "DM Mono", ui-monospace, sfmono-regular, menlo, consolas, monospace;
 	color: $ok-fg;
 }
 
+// Fields and full-size buttons share one height and corner. The .ab-root prefix
+// outranks core's input[type] rules.
+.ab-root .ab-input,
+.ab-root .ab-btn-primary,
+.ab-root .ab-btn-ghost--lg {
+	box-sizing: border-box;
+	min-height: 40px;
+	border-radius: 6px;
+}
+
+.ab-root .ab-input[readonly] {
+	background: #fff;
+}
+
+// Short controls here, so the text keeps the room.
+.ab-ai {
+
+	.ab-settings-row__control {
+		flex: 0 0 auto;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	&__url {
+		margin-top: 10px;
+	}
+}
+
 // One focus ring for every control on the screen.
 .ab-root .ab-focus:focus-visible,
 .ab-root a:focus-visible,
@@ -1611,12 +1641,8 @@ $font-mono: "DM Mono", ui-monospace, sfmono-regular, menlo, consolas, monospace;
 
 .ab-help-videos {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
 	gap: 16px;
-
-	@media (max-width: 960px) {
-		grid-template-columns: minmax(0, 1fr);
-	}
 }
 
 .ab-help-video {
@@ -1654,24 +1680,13 @@ $font-mono: "DM Mono", ui-monospace, sfmono-regular, menlo, consolas, monospace;
 		}
 	}
 
-	&__soon {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 48px;
-		height: 48px;
-		border-radius: 999px;
-		background: $card-bg;
-		color: $muted;
-	}
-
 	&__play {
 		position: relative;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 48px;
-		height: 48px;
+		width: 36px;
+		height: 36px;
 		border-radius: 999px;
 		background: #fff;
 		color: $primary;
@@ -1705,26 +1720,6 @@ $font-mono: "DM Mono", ui-monospace, sfmono-regular, menlo, consolas, monospace;
 		font-size: 14px;
 		font-weight: 600;
 		line-height: 1.4;
-	}
-
-	&.is-upcoming {
-		border-style: dashed;
-		box-shadow: none;
-
-		&:hover {
-			border-color: $border;
-		}
-
-		.ab-pill {
-			letter-spacing: 0;
-			text-transform: none;
-			color: $primary;
-			background: $accent-tint;
-		}
-
-		.ab-help-video__title {
-			color: $muted;
-		}
 	}
 }
 

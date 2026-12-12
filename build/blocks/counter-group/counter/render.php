@@ -1,6 +1,6 @@
 <?php
 /**
- * Counter Item — frontend render (single animated statistic).
+ * Counter Item: frontend render (single animated statistic).
  *
  * @package AxiomBlocks
  * @var array    $attributes

@@ -245,7 +245,11 @@ function BeforeAfterSliderEdit( { attributes, setAttributes } ) {
 				resolveTypographyAttrs( attributes, [ 'label' ], device )
 			),
 			...useSpacingStyle( attributes ),
-			'--ab-bas-maxw': responsiveVarValue( attributes, 'maxWidth', device ),
+			'--ab-bas-maxw': responsiveVarValue(
+				attributes,
+				'maxWidth',
+				device
+			),
 		},
 	} );
 
@@ -275,16 +279,12 @@ function BeforeAfterSliderEdit( { attributes, setAttributes } ) {
 					onSelect={ ( img ) =>
 						setAttributes( { beforeImage: img } )
 					}
-					onRemove={ () =>
-						setAttributes( { beforeImage: null } )
-					}
+					onRemove={ () => setAttributes( { beforeImage: null } ) }
 				/>
 				<ImagePicker
 					label={ __( 'After', 'axiom-blocks' ) }
 					image={ afterImage }
-					onSelect={ ( img ) =>
-						setAttributes( { afterImage: img } )
-					}
+					onSelect={ ( img ) => setAttributes( { afterImage: img } ) }
 					onRemove={ () => setAttributes( { afterImage: null } ) }
 				/>
 			</PanelBody>
@@ -380,9 +380,7 @@ function BeforeAfterSliderEdit( { attributes, setAttributes } ) {
 					label={ __( 'Aspect ratio', 'axiom-blocks' ) }
 					value={ aspectRatio }
 					options={ ASPECT_RATIOS }
-					onChange={ ( v ) =>
-						setAttributes( { aspectRatio: v } )
-					}
+					onChange={ ( v ) => setAttributes( { aspectRatio: v } ) }
 				/>
 			</PanelBody>
 		</>

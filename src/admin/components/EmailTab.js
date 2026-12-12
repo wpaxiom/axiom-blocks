@@ -21,36 +21,11 @@ import {
 	LockIcon,
 	MailIcon,
 	Msg,
+	Row,
 	TickIcon,
 	Toggle,
 	XCircleIcon,
 } from './ui';
-
-// Outside the component on purpose: a component defined during render would be
-// a new type every render and remount its inputs, dropping focus while typing.
-const Row = ( { label, desc, htmlFor, children, after } ) => (
-	<div className="ab-settings-row ab-settings-row--stack">
-		<div className="ab-settings-row__inner">
-			<div className="ab-settings-row__text">
-				{ htmlFor ? (
-					<label
-						className="ab-settings-row__label"
-						htmlFor={ htmlFor }
-					>
-						{ label }
-					</label>
-				) : (
-					<div className="ab-settings-row__label">{ label }</div>
-				) }
-				{ desc && (
-					<div className="ab-settings-row__desc">{ desc }</div>
-				) }
-			</div>
-			<div className="ab-settings-row__control">{ children }</div>
-		</div>
-		{ after }
-	</div>
-);
 
 const routeName = ( route ) =>
 	route === 'resend' ? 'Resend' : __( 'WordPress mail', 'axiom-blocks' );

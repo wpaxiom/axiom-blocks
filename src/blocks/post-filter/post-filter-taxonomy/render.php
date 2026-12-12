@@ -49,51 +49,51 @@ $axiom_blocks_reset = class_exists( '\AxiomBlocks\Blocks\PostFilterResolver' ) &
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only public filter state; value is absint'd for the option match.
 $axiom_blocks_selected = ( ! $axiom_blocks_reset && isset( $_GET[ $axiom_blocks_field ] ) ) ? absint( wp_unslash( $_GET[ $axiom_blocks_field ] ) ) : 0;
 
-$axiom_blocks_label      = (string) ( $axiom_blocks_a['label'] ?? '' );
-$axiom_blocks_show_all   = (bool) ( $axiom_blocks_a['showAll'] ?? true );
-$axiom_blocks_all_label  = (string) ( $axiom_blocks_a['allLabel'] ?? '' );
+$axiom_blocks_label     = (string) ( $axiom_blocks_a['label'] ?? '' );
+$axiom_blocks_show_all  = (bool) ( $axiom_blocks_a['showAll'] ?? true );
+$axiom_blocks_all_label = (string) ( $axiom_blocks_a['allLabel'] ?? '' );
 if ( '' === $axiom_blocks_all_label ) {
 	$axiom_blocks_all_label = __( 'All', 'axiom-blocks' );
 }
 
-/* ── Styles ────────────────────────────────────────────────────────────── */
+// ── Styles ──────────────────────────────────────────────────────────────
 $axiom_blocks_style_parts = array();
 foreach ( array(
-	'--ab-pff-sel-color'          => 'selectColor',
-	'--ab-pff-sel-color-h'        => 'selectColorHover',
-	'--ab-pff-sel-bg'             => 'selectBg',
-	'--ab-pff-sel-bg-h'           => 'selectBgHover',
-	'--ab-pff-sel-bw-t'           => 'selectBorderTopWidth',
-	'--ab-pff-sel-bw-r'           => 'selectBorderRightWidth',
-	'--ab-pff-sel-bw-b'           => 'selectBorderBottomWidth',
-	'--ab-pff-sel-bw-l'           => 'selectBorderLeftWidth',
-	'--ab-pff-sel-bs'             => 'selectBorderStyle',
-	'--ab-pff-sel-bc'             => 'selectBorderColor',
-	'--ab-pff-sel-bc-h'           => 'selectBorderColorHover',
-	'--ab-pff-sel-radius-tl'      => 'selectRadiusTopLeft',
-	'--ab-pff-sel-radius-tr'      => 'selectRadiusTopRight',
-	'--ab-pff-sel-radius-br'      => 'selectRadiusBottomRight',
-	'--ab-pff-sel-radius-bl'      => 'selectRadiusBottomLeft',
-	'--ab-pff-sel-shadow'         => 'selectShadow',
-	'--ab-pff-sel-pt'             => 'selectPaddingTop',
-	'--ab-pff-sel-pr'             => 'selectPaddingRight',
-	'--ab-pff-sel-pb'             => 'selectPaddingBottom',
-	'--ab-pff-sel-pl'             => 'selectPaddingLeft',
-	'--ab-pff-sel-font-family'    => 'fontFamily',
-	'--ab-pff-sel-font-weight'    => 'fontWeight',
-	'--ab-pff-sel-font-size'      => 'fontSize',
-	'--ab-pff-sel-line-height'    => 'lineHeight',
-	'--ab-pff-sel-letter-spacing' => 'letterSpacing',
-	'--ab-pff-sel-text-transform' => 'textTransform',
-	'--ab-pff-sel-text-decoration'=> 'textDecoration',
-	'--ab-pff-sel-text-align'     => 'textAlign',
+	'--ab-pff-sel-color'           => 'selectColor',
+	'--ab-pff-sel-color-h'         => 'selectColorHover',
+	'--ab-pff-sel-bg'              => 'selectBg',
+	'--ab-pff-sel-bg-h'            => 'selectBgHover',
+	'--ab-pff-sel-bw-t'            => 'selectBorderTopWidth',
+	'--ab-pff-sel-bw-r'            => 'selectBorderRightWidth',
+	'--ab-pff-sel-bw-b'            => 'selectBorderBottomWidth',
+	'--ab-pff-sel-bw-l'            => 'selectBorderLeftWidth',
+	'--ab-pff-sel-bs'              => 'selectBorderStyle',
+	'--ab-pff-sel-bc'              => 'selectBorderColor',
+	'--ab-pff-sel-bc-h'            => 'selectBorderColorHover',
+	'--ab-pff-sel-radius-tl'       => 'selectRadiusTopLeft',
+	'--ab-pff-sel-radius-tr'       => 'selectRadiusTopRight',
+	'--ab-pff-sel-radius-br'       => 'selectRadiusBottomRight',
+	'--ab-pff-sel-radius-bl'       => 'selectRadiusBottomLeft',
+	'--ab-pff-sel-shadow'          => 'selectShadow',
+	'--ab-pff-sel-pt'              => 'selectPaddingTop',
+	'--ab-pff-sel-pr'              => 'selectPaddingRight',
+	'--ab-pff-sel-pb'              => 'selectPaddingBottom',
+	'--ab-pff-sel-pl'              => 'selectPaddingLeft',
+	'--ab-pff-sel-font-family'     => 'fontFamily',
+	'--ab-pff-sel-font-weight'     => 'fontWeight',
+	'--ab-pff-sel-font-size'       => 'fontSize',
+	'--ab-pff-sel-line-height'     => 'lineHeight',
+	'--ab-pff-sel-letter-spacing'  => 'letterSpacing',
+	'--ab-pff-sel-text-transform'  => 'textTransform',
+	'--ab-pff-sel-text-decoration' => 'textDecoration',
+	'--ab-pff-sel-text-align'      => 'textAlign',
 ) as $axiom_blocks_css_var => $axiom_blocks_attr_key ) {
 	if ( ! empty( $axiom_blocks_a[ $axiom_blocks_attr_key ] ) ) {
 		$axiom_blocks_style_parts[] = $axiom_blocks_css_var . ': ' . $axiom_blocks_a[ $axiom_blocks_attr_key ];
 	}
 }
 
-$axiom_blocks_style_parts  = array_merge( $axiom_blocks_style_parts, PostFilterFields::style_parts( $axiom_blocks_a ) );
+$axiom_blocks_style_parts   = array_merge( $axiom_blocks_style_parts, PostFilterFields::style_parts( $axiom_blocks_a ) );
 $axiom_blocks_wrapper_style = Spacing::merge( implode( '; ', $axiom_blocks_style_parts ), $axiom_blocks_a );
 $axiom_blocks_style_attr    = safecss_filter_attr( $axiom_blocks_wrapper_style );
 $axiom_blocks_class_attr    = trim( 'ab-pff ab-pff--taxonomy ' . PostFilterFields::classes( $axiom_blocks_a ) );

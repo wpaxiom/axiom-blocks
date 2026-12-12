@@ -120,7 +120,7 @@ class PostFilterResolver {
 			$raw   = wp_unslash( (string) $get[ 'ab_f_tax_' . $base_tax ] );
 			$terms = array_filter( array_map( 'absint', explode( ',', $raw ) ) );
 			if ( ! empty( $terms ) ) {
-				$filter['tax_' . $base_tax ] = array_values( array_unique( $terms ) );
+				$filter[ 'tax_' . $base_tax ] = array_values( array_unique( $terms ) );
 			}
 		}
 
@@ -203,7 +203,10 @@ class PostFilterResolver {
 		if ( ! in_array( $orderby, self::ORDERBY, true ) || ! in_array( $order, self::ORDER, true ) ) {
 			return null;
 		}
-		return array( 'orderby' => $orderby, 'order' => $order );
+		return array(
+			'orderby' => $orderby,
+			'order'   => $order,
+		);
 	}
 
 	/**

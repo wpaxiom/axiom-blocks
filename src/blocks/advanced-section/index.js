@@ -37,7 +37,7 @@ const DESIGN = {
 	block: 'sec',
 	targets: [
 		{
-			// Wrapper part — hosts InnerBlocks; no typography (wrapper rule).
+			// Wrapper part: hosts InnerBlocks; no typography (wrapper rule).
 			noun: __( 'Container', 'axiom-blocks' ),
 			background: { full: true },
 			border: {
@@ -57,7 +57,7 @@ const DESIGN = {
 	],
 };
 
-/* ── Layout engine (L6) — additive; 'constrained' = the shipped behaviour ──── */
+/* ── Layout engine (L6), additive; 'constrained' = the shipped behaviour ──── */
 const LAYOUT_TYPES = [
 	{ label: 'Constrained', value: 'constrained' },
 	{ label: 'Flex', value: 'flex' },
@@ -143,8 +143,13 @@ const H_ALIGN_MAP = { left: 'flex-start', center: 'center', right: 'flex-end' };
 
 /* ── CSS custom properties (editor) ──────────────────────────────────────── */
 export function getSectionVars( attributes ) {
-	const { borderStyle, borderWidth, borderColor, borderRadius, sectionShadow } =
-		attributes;
+	const {
+		borderStyle,
+		borderWidth,
+		borderColor,
+		borderRadius,
+		sectionShadow,
+	} = attributes;
 
 	const vars = {};
 
@@ -164,7 +169,10 @@ export function getSectionVars( attributes ) {
 	const bwFallback = borderWidth > 0 ? `${ borderWidth }px` : undefined;
 	[ 'top', 'right', 'bottom', 'left' ].forEach( ( side ) => {
 		const key =
-			'border' + side.charAt( 0 ).toUpperCase() + side.slice( 1 ) + 'Width';
+			'border' +
+			side.charAt( 0 ).toUpperCase() +
+			side.slice( 1 ) +
+			'Width';
 		const val = attributes[ key ] || bwFallback;
 		if ( val ) {
 			vars[ `--ab-sec-bw-${ side }` ] = val;
@@ -232,8 +240,6 @@ function AdvancedSectionEdit( { attributes, setAttributes, clientId } ) {
 		flexWrap,
 		flexJustify,
 		flexAlign,
-		gridColumns,
-		layoutGap,
 		layoutStackAt,
 		bgType,
 		bgImage,
@@ -288,7 +294,7 @@ function AdvancedSectionEdit( { attributes, setAttributes, clientId } ) {
 
 	// Vertical alignment is justify-content, which distributes leftover height.
 	// With no min-height the section is exactly as tall as its content, so the
-	// control silently does nothing — say so rather than let it look broken.
+	// control silently does nothing. Say so rather than let it look broken.
 	const hasRoomToAlignVertically =
 		!! minHeight && 'auto' !== minHeight && '0' !== parseFloat( minHeight );
 
@@ -310,7 +316,8 @@ function AdvancedSectionEdit( { attributes, setAttributes, clientId } ) {
 		? {
 				'--ab-bg-image': `url('${ bgImage.url }')`,
 				'--ab-bg-size': attributes.bgImageSize || 'cover',
-				'--ab-bg-position': attributes.bgImagePosition || 'center center',
+				'--ab-bg-position':
+					attributes.bgImagePosition || 'center center',
 				'--ab-bg-repeat': attributes.bgImageRepeat || 'no-repeat',
 		  }
 		: {};
@@ -401,7 +408,7 @@ function AdvancedSectionEdit( { attributes, setAttributes, clientId } ) {
 										hasRoomToAlignVertically
 											? undefined
 											: __(
-													'Set a min height — with none, the section is exactly as tall as its content and there is no space to move it in.',
+													'Set a min height. With none, the section is exactly as tall as its content and there is no space to move it in.',
 													'axiom-blocks'
 											  )
 									}
@@ -413,11 +420,17 @@ function AdvancedSectionEdit( { attributes, setAttributes, clientId } ) {
 											value: 'top',
 										},
 										{
-											label: __( 'Center', 'axiom-blocks' ),
+											label: __(
+												'Center',
+												'axiom-blocks'
+											),
 											value: 'center',
 										},
 										{
-											label: __( 'Bottom', 'axiom-blocks' ),
+											label: __(
+												'Bottom',
+												'axiom-blocks'
+											),
 											value: 'bottom',
 										},
 									] }
@@ -434,11 +447,17 @@ function AdvancedSectionEdit( { attributes, setAttributes, clientId } ) {
 											value: 'left',
 										},
 										{
-											label: __( 'Center', 'axiom-blocks' ),
+											label: __(
+												'Center',
+												'axiom-blocks'
+											),
 											value: 'center',
 										},
 										{
-											label: __( 'Right', 'axiom-blocks' ),
+											label: __(
+												'Right',
+												'axiom-blocks'
+											),
 											value: 'right',
 										},
 									] }
@@ -493,7 +512,10 @@ function AdvancedSectionEdit( { attributes, setAttributes, clientId } ) {
 								>
 									{ ( { value, setValue, inherited } ) => (
 										<LengthControl
-											label={ __( 'Gap', 'axiom-blocks' ) }
+											label={ __(
+												'Gap',
+												'axiom-blocks'
+											) }
 											value={
 												value === '' ? inherited : value
 											}
@@ -513,13 +535,18 @@ function AdvancedSectionEdit( { attributes, setAttributes, clientId } ) {
 								>
 									{ ( { value, setValue, inherited } ) => (
 										<ABRangeControl
-											label={ __( 'Columns', 'axiom-blocks' ) }
+											label={ __(
+												'Columns',
+												'axiom-blocks'
+											) }
 											value={
 												value === '' || value == null
 													? inherited || 3
 													: value
 											}
-											onChange={ ( v ) => setValue( v ?? 1 ) }
+											onChange={ ( v ) =>
+												setValue( v ?? 1 )
+											}
 											min={ 1 }
 											max={ 6 }
 											step={ 1 }
@@ -528,7 +555,10 @@ function AdvancedSectionEdit( { attributes, setAttributes, clientId } ) {
 									) }
 								</ABResponsive>
 								<ABSelectControl
-									label={ __( 'Align items', 'axiom-blocks' ) }
+									label={ __(
+										'Align items',
+										'axiom-blocks'
+									) }
 									value={ flexAlign || 'stretch' }
 									options={ ALIGN_OPTIONS }
 									onChange={ ( v ) =>
@@ -542,7 +572,10 @@ function AdvancedSectionEdit( { attributes, setAttributes, clientId } ) {
 								>
 									{ ( { value, setValue, inherited } ) => (
 										<LengthControl
-											label={ __( 'Gap', 'axiom-blocks' ) }
+											label={ __(
+												'Gap',
+												'axiom-blocks'
+											) }
 											value={
 												value === '' ? inherited : value
 											}

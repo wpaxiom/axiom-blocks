@@ -12,7 +12,10 @@ import { addFilter } from '@wordpress/hooks';
 import { createHigherOrderComponent } from '@wordpress/compose';
 import { Fragment } from '@wordpress/element';
 import { useSelect } from '@wordpress/data';
-import { InspectorControls, store as blockEditorStore } from '@wordpress/block-editor';
+import {
+	InspectorControls,
+	store as blockEditorStore,
+} from '@wordpress/block-editor';
 import { ABChildOrder } from './components/ABChildOrder';
 import { useDeviceType, resolveResponsive } from './components/responsive';
 
@@ -81,7 +84,11 @@ const withControl = createHigherOrderComponent(
 	'withChildOrderControl'
 );
 
-addFilter( 'editor.BlockEdit', 'axiom-blocks/child-order-control', withControl );
+addFilter(
+	'editor.BlockEdit',
+	'axiom-blocks/child-order-control',
+	withControl
+);
 
 const withPreview = createHigherOrderComponent(
 	( BlockListBlock ) => ( props ) => {
@@ -109,4 +116,8 @@ const withPreview = createHigherOrderComponent(
 	'withChildOrderPreview'
 );
 
-addFilter( 'editor.BlockListBlock', 'axiom-blocks/child-order-preview', withPreview );
+addFilter(
+	'editor.BlockListBlock',
+	'axiom-blocks/child-order-preview',
+	withPreview
+);

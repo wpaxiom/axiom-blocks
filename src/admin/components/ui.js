@@ -422,3 +422,45 @@ export const Msg = ( { tone, icon, children, className = '' } ) => (
 		<div className="ab-msg__body">{ children }</div>
 	</div>
 );
+
+// A settings row: text on the left, control on the right, `after` below both.
+export const Row = ( { label, desc, htmlFor, children, after } ) => (
+	<div className="ab-settings-row ab-settings-row--stack">
+		<div className="ab-settings-row__inner">
+			<div className="ab-settings-row__text">
+				{ htmlFor ? (
+					<label
+						className="ab-settings-row__label"
+						htmlFor={ htmlFor }
+					>
+						{ label }
+					</label>
+				) : (
+					<div className="ab-settings-row__label">{ label }</div>
+				) }
+				{ desc && (
+					<div className="ab-settings-row__desc">{ desc }</div>
+				) }
+			</div>
+			<div className="ab-settings-row__control">{ children }</div>
+		</div>
+		{ after }
+	</div>
+);
+
+export const copyText = ( text ) => {
+	if ( window.navigator?.clipboard?.writeText ) {
+		return window.navigator.clipboard.writeText( text );
+	}
+	// Older browsers and plain-http sites have no clipboard API.
+	const area = document.createElement( 'textarea' );
+	area.value = text;
+	area.setAttribute( 'readonly', '' );
+	area.style.position = 'fixed';
+	area.style.opacity = '0';
+	document.body.appendChild( area );
+	area.select();
+	const ok = document.execCommand( 'copy' );
+	document.body.removeChild( area );
+	return ok ? Promise.resolve() : Promise.reject();
+};

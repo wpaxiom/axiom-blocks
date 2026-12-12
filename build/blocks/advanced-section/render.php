@@ -38,27 +38,34 @@ use AxiomBlocks\Frontend\ResponsiveStyles;
 $axiom_blocks_bg_type = $attributes['bgType'] ?? '';
 
 // Legacy fallback: posts saved before the migration still carry the old attrs.
-if ( '' === $axiom_blocks_bg_type && ! empty( $attributes['backgroundType'] ) ) {
-	$axiom_blocks_legacy = $attributes;
-	$axiom_blocks_legacy['bgType']            = $axiom_blocks_legacy['backgroundType'] ?? '';
-	$axiom_blocks_legacy['bgColor']           = $axiom_blocks_legacy['backgroundColor'] ?? '';
-	$axiom_blocks_legacy['bgGradType']        = $axiom_blocks_legacy['gradientType'] ?? 'linear';
-	$axiom_blocks_legacy['bgGradAngle']       = $axiom_blocks_legacy['gradientAngle'] ?? 90;
-	$axiom_blocks_legacy['bgImage']           = $axiom_blocks_legacy['backgroundImage'] ?? null;
-	$axiom_blocks_legacy['bgImageSize']       = $axiom_blocks_legacy['backgroundSize'] ?? 'cover';
-	$axiom_blocks_legacy['bgImagePosition']   = $axiom_blocks_legacy['backgroundPosition'] ?? 'center center';
-	$axiom_blocks_legacy['bgImageRepeat']     = $axiom_blocks_legacy['backgroundRepeat'] ?? 'no-repeat';
-	$axiom_blocks_legacy['bgImageAttachment'] = $axiom_blocks_legacy['backgroundAttachment'] ?? 'scroll';
-	$axiom_blocks_legacy['bgParallax']        = ! empty( $axiom_blocks_legacy['enableParallax'] );
-	$axiom_blocks_legacy['bgParallaxSpeed']   = $axiom_blocks_legacy['parallaxSpeed'] ?? 30;
-	$axiom_blocks_legacy['bgOverlay']         = $axiom_blocks_legacy['overlayColor'] ?? '';
-	$axiom_blocks_legacy['bgOverlayType']     = $axiom_blocks_legacy['overlayType'] ?? 'color';
-	$axiom_blocks_legacy['bgOverlayGradType'] = $axiom_blocks_legacy['overlayGradientType'] ?? 'linear';
+$axiom_blocks_has_legacy_bg = ! empty( $attributes['backgroundColor'] )
+	|| ! empty( $attributes['backgroundImage']['url'] )
+	|| ( 'gradient' === ( $attributes['backgroundType'] ?? '' ) && ! empty( $attributes['gradientFromColor'] ) )
+	|| ! empty( $attributes['overlayColor'] )
+	|| 'gradient' === ( $attributes['overlayType'] ?? '' )
+	|| ! empty( $attributes['enableParallax'] );
+
+if ( '' === $axiom_blocks_bg_type && $axiom_blocks_has_legacy_bg ) {
+	$axiom_blocks_legacy                       = $attributes;
+	$axiom_blocks_legacy['bgType']             = $axiom_blocks_legacy['backgroundType'] ?? '';
+	$axiom_blocks_legacy['bgColor']            = $axiom_blocks_legacy['backgroundColor'] ?? '';
+	$axiom_blocks_legacy['bgGradType']         = $axiom_blocks_legacy['gradientType'] ?? 'linear';
+	$axiom_blocks_legacy['bgGradAngle']        = $axiom_blocks_legacy['gradientAngle'] ?? 90;
+	$axiom_blocks_legacy['bgImage']            = $axiom_blocks_legacy['backgroundImage'] ?? null;
+	$axiom_blocks_legacy['bgImageSize']        = $axiom_blocks_legacy['backgroundSize'] ?? 'cover';
+	$axiom_blocks_legacy['bgImagePosition']    = $axiom_blocks_legacy['backgroundPosition'] ?? 'center center';
+	$axiom_blocks_legacy['bgImageRepeat']      = $axiom_blocks_legacy['backgroundRepeat'] ?? 'no-repeat';
+	$axiom_blocks_legacy['bgImageAttachment']  = $axiom_blocks_legacy['backgroundAttachment'] ?? 'scroll';
+	$axiom_blocks_legacy['bgParallax']         = ! empty( $axiom_blocks_legacy['enableParallax'] );
+	$axiom_blocks_legacy['bgParallaxSpeed']    = $axiom_blocks_legacy['parallaxSpeed'] ?? 30;
+	$axiom_blocks_legacy['bgOverlay']          = $axiom_blocks_legacy['overlayColor'] ?? '';
+	$axiom_blocks_legacy['bgOverlayType']      = $axiom_blocks_legacy['overlayType'] ?? 'color';
+	$axiom_blocks_legacy['bgOverlayGradType']  = $axiom_blocks_legacy['overlayGradientType'] ?? 'linear';
 	$axiom_blocks_legacy['bgOverlayGradAngle'] = $axiom_blocks_legacy['overlayGradientAngle'] ?? 180;
-	$axiom_blocks_legacy['bgOverlayGradFrom'] = $axiom_blocks_legacy['overlayGradientFromColor'] ?? '#000000';
-	$axiom_blocks_legacy['bgOverlayGradTo']   = $axiom_blocks_legacy['overlayGradientToColor'] ?? 'rgba(0,0,0,0)';
-	$axiom_blocks_legacy['bgOverlayOpacity']  = $axiom_blocks_legacy['overlayOpacity'] ?? 0;
-	$axiom_blocks_legacy['bgOverlayBlend']    = $axiom_blocks_legacy['overlayBlendMode'] ?? 'normal';
+	$axiom_blocks_legacy['bgOverlayGradFrom']  = $axiom_blocks_legacy['overlayGradientFromColor'] ?? '#000000';
+	$axiom_blocks_legacy['bgOverlayGradTo']    = $axiom_blocks_legacy['overlayGradientToColor'] ?? 'rgba(0,0,0,0)';
+	$axiom_blocks_legacy['bgOverlayOpacity']   = $axiom_blocks_legacy['overlayOpacity'] ?? 0;
+	$axiom_blocks_legacy['bgOverlayBlend']     = $axiom_blocks_legacy['overlayBlendMode'] ?? 'normal';
 
 	// Rebuild gradient stops from the legacy discrete attrs.
 	$axiom_blocks_stops = array();
@@ -80,7 +87,7 @@ if ( '' === $axiom_blocks_bg_type && ! empty( $attributes['backgroundType'] ) ) 
 	}
 	$axiom_blocks_legacy['bgGradStops'] = $axiom_blocks_stops;
 
-	$attributes = $axiom_blocks_legacy; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- $attributes is the WordPress-provided render template variable.
+	$attributes           = $axiom_blocks_legacy; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- $attributes is the WordPress-provided render template variable.
 	$axiom_blocks_bg_type = $attributes['bgType'];
 }
 
@@ -199,7 +206,7 @@ $axiom_blocks_wrapper_style = Spacing::merge( implode( '; ', $axiom_blocks_bg_pa
 
 $axiom_blocks_wrapper_classes = array(
 	'axiom-blocks-section',
-	'axiom-blocks-section--' . ( $axiom_blocks_bg_type ?: 'none' ),
+	'axiom-blocks-section--' . ( $axiom_blocks_bg_type ? $axiom_blocks_bg_type : 'none' ),
 	'is-h-' . $axiom_blocks_h_align,
 	'is-v-' . $axiom_blocks_v_align,
 );

@@ -78,6 +78,8 @@ class Registry {
 		self::register_grid_item();
 		self::register_contact_form();
 		self::register_social_share();
+		self::register_cta();
+		self::register_team();
 
 		// Handle frontend rendering of disabled blocks.
 		add_filter( 'render_block', array( self::class, 'render_disabled_block_frontend' ), 10, 2 );
@@ -603,6 +605,45 @@ class Registry {
 	 */
 	private static function register_social_share(): void {
 		register_block_type( AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/social-share' );
+	}
+
+	/**
+	 * Register the Call to Action block and its content child. The parent's
+	 * dashboard toggle gates both.
+	 *
+	 * @return void
+	 */
+	private static function register_cta(): void {
+		foreach ( array( 'cta', 'cta/cta-content' ) as $path ) {
+			register_block_type(
+				AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/' . $path,
+				array(
+					// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- required file reads callback scope.
+					'render_callback' => static function ( $attributes, $content, $block ) use ( $path ) {
+						return require AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/' . $path . '/render.php';
+					},
+				)
+			);
+		}
+	}
+
+	/**
+	 * Register the Team Members block and its person child. The parent's
+	 * dashboard toggle gates both.
+	 *
+	 * @return void
+	 */
+	private static function register_team(): void {
+		register_block_type(
+			AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/team',
+			array(
+				// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- required file reads callback scope.
+				'render_callback' => static function ( $attributes, $content, $block ) {
+					return require AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/team/render.php';
+				},
+			)
+		);
+		register_block_type( AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/team/team-member' );
 	}
 
 	/**

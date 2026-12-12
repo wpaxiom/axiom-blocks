@@ -33,7 +33,7 @@ if ( empty( $axiom_blocks_inner ) ) {
 	return;
 }
 
-/* ── Resolve the target grid ──────────────────────────────────────────────── */
+// ── Resolve the target grid ────────────────────────────────────────────────
 // The anchor is the ground truth for WHICH grid this bar drives: it is a saved
 // attribute, so it is known here no matter where the grid sits on the page.
 //
@@ -60,20 +60,20 @@ $axiom_blocks_action = remove_query_arg(
 	(string) get_permalink()
 );
 
-/* ── Bar CSS custom properties + spacing ──────────────────────────────────── */
+// ── Bar CSS custom properties + spacing ────────────────────────────────────
 $axiom_blocks_style_parts = array();
 
 foreach ( array(
-	'--ab-pf-bg'     => 'barBg',
-	'--ab-pf-shadow' => 'barShadow',
-	'--ab-pf-bc'     => 'barBorderColor',
+	'--ab-pf-bg'                     => 'barBg',
+	'--ab-pf-shadow'                 => 'barShadow',
+	'--ab-pf-bc'                     => 'barBorderColor',
 
 	// Bar layout. The direction and gaps also have per-device values, injected
 	// by ResponsiveProps on the same custom properties.
-	'--ab-pf-dir'     => 'direction',
-	'--ab-pf-gap'     => 'fieldGap',
-	'--ab-pf-row-gap' => 'fieldRowGap',
-	'--ab-pf-align'   => 'alignItems',
+	'--ab-pf-dir'                    => 'direction',
+	'--ab-pf-gap'                    => 'fieldGap',
+	'--ab-pf-row-gap'                => 'fieldRowGap',
+	'--ab-pf-align'                  => 'alignItems',
 
 	// Field labels and the result count are painted from the bar, so one label
 	// style covers every control without each child repeating the rows.
@@ -87,15 +87,15 @@ foreach ( array(
 	'--ab-pff-label-text-decoration' => 'labelTextDecoration',
 	'--ab-pff-label-text-align'      => 'labelTextAlign',
 
-	'--ab-pf-count-color'           => 'countColor',
-	'--ab-pf-count-font-family'     => 'countFontFamily',
-	'--ab-pf-count-font-weight'     => 'countFontWeight',
-	'--ab-pf-count-font-size'       => 'countFontSize',
-	'--ab-pf-count-line-height'     => 'countLineHeight',
-	'--ab-pf-count-letter-spacing'  => 'countLetterSpacing',
-	'--ab-pf-count-text-transform'  => 'countTextTransform',
-	'--ab-pf-count-text-decoration' => 'countTextDecoration',
-	'--ab-pf-count-text-align'      => 'countTextAlign',
+	'--ab-pf-count-color'            => 'countColor',
+	'--ab-pf-count-font-family'      => 'countFontFamily',
+	'--ab-pf-count-font-weight'      => 'countFontWeight',
+	'--ab-pf-count-font-size'        => 'countFontSize',
+	'--ab-pf-count-line-height'      => 'countLineHeight',
+	'--ab-pf-count-letter-spacing'   => 'countLetterSpacing',
+	'--ab-pf-count-text-transform'   => 'countTextTransform',
+	'--ab-pf-count-text-decoration'  => 'countTextDecoration',
+	'--ab-pf-count-text-align'       => 'countTextAlign',
 ) as $axiom_blocks_css_var => $axiom_blocks_attr_key ) {
 	if ( ! empty( $axiom_blocks_a[ $axiom_blocks_attr_key ] ) ) {
 		$axiom_blocks_style_parts[] = $axiom_blocks_css_var . ': ' . $axiom_blocks_a[ $axiom_blocks_attr_key ];
@@ -146,7 +146,7 @@ foreach ( array(
 $axiom_blocks_wrapper_style = implode( '; ', $axiom_blocks_style_parts );
 $axiom_blocks_wrapper_style = Spacing::merge( $axiom_blocks_wrapper_style, $axiom_blocks_a );
 
-/* ── Wrapper attributes ───────────────────────────────────────────────────── */
+// ── Wrapper attributes ─────────────────────────────────────────────────────
 $axiom_blocks_block_supports = WP_Block_Supports::get_instance()->apply_block_supports();
 
 $axiom_blocks_classes = array( 'ab-pf' );
@@ -168,7 +168,7 @@ $axiom_blocks_style_attr         = safecss_filter_attr( implode( ';', $axiom_blo
 $axiom_blocks_id_attr            = $axiom_blocks_block_supports['id'] ?? '';
 $axiom_blocks_label              = (string) ( $axiom_blocks_a['label'] ?? '' );
 
-/* ── Render inner field blocks ────────────────────────────────────────────── */
+// ── Render inner field blocks ──────────────────────────────────────────────
 // The filter provides postFilterTaxonomy / postFilterTarget via providesContext,
 // but because the bar itself uses no context, WP_Block::__construct leaves the
 // public $block->context empty (the provided values sit in its protected

@@ -1,6 +1,6 @@
 <?php
 /**
- * No Results — frontend render.
+ * No Results: frontend render.
  *
  * Renders only when the parent grid found nothing. The parent passes that
  * verdict down as `axiom-blocks/pgHasResults` context, so this block never has

@@ -1,0 +1,109 @@
+/**
+ * Mixins for parts whose values come from styleVars.js / StyleVars.php.
+ * $v is the part's variable prefix, for example "--ab-team-card".
+ */
+
+@mixin ab-edge($v, $width: 0, $color: currentcolor) {
+	border-style: var(#{$v}-bd-style, solid);
+	border-color: var(#{$v}-bd-color, #{$color});
+	border-width:
+		var(#{$v}-bd-top-width, #{$width}) var(#{$v}-bd-right-width, #{$width})
+		var(#{$v}-bd-bottom-width, #{$width}) var(#{$v}-bd-left-width, #{$width});
+}
+
+@mixin ab-radius($v, $radius: 0) {
+	border-radius:
+		var(#{$v}-radius-top-left, #{$radius}) var(#{$v}-radius-top-right, #{$radius})
+		var(#{$v}-radius-bottom-right, #{$radius}) var(#{$v}-radius-bottom-left, #{$radius});
+}
+
+@mixin ab-pad($v, $y: 0, $x: $y) {
+	padding:
+		var(#{$v}-padding-top, #{$y}) var(#{$v}-padding-right, #{$x})
+		var(#{$v}-padding-bottom, #{$y}) var(#{$v}-padding-left, #{$x});
+}
+
+@mixin ab-type($v, $size: inherit, $weight: inherit, $line: inherit) {
+	font-family: var(#{$v}-font-family, inherit);
+	font-size: var(#{$v}-font-size, #{$size});
+	font-weight: var(#{$v}-font-weight, #{$weight});
+	line-height: var(#{$v}-line-height, #{$line});
+	letter-spacing: var(#{$v}-letter-spacing, normal);
+	text-transform: var(#{$v}-text-transform, none);
+	text-decoration: var(#{$v}-text-decoration, none);
+	text-align: var(#{$v}-text-align, inherit);
+}
+
+/* Photo hover effects. $root carries the --fx-* class, $trigger is what the
+   pointer enters and $frame is the clipped box around the image. */
+@mixin ab-photo-effects($root, $trigger, $frame) {
+
+	#{$frame} img {
+		transition: transform 0.4s ease, filter 0.4s ease;
+	}
+
+	#{$root}--fx-zoom-in #{$trigger}:hover img {
+		transform: scale(1.06);
+	}
+
+	#{$root}--fx-zoom-out #{$frame} img {
+		transform: scale(1.08);
+	}
+
+	#{$root}--fx-zoom-out #{$trigger}:hover img {
+		transform: none;
+	}
+
+	#{$root}--fx-grayscale #{$frame} img {
+		filter: grayscale(1);
+	}
+
+	#{$root}--fx-sepia #{$frame} img {
+		filter: sepia(0.8);
+	}
+
+	#{$root}--fx-grayscale #{$trigger}:hover img,
+	#{$root}--fx-sepia #{$trigger}:hover img {
+		filter: none;
+	}
+
+	#{$root}--fx-blur #{$trigger}:hover img {
+		filter: blur(2px);
+	}
+
+	#{$root}--fx-rotate #{$trigger}:hover img {
+		transform: scale(1.1) rotate(3deg);
+	}
+
+	#{$root}--fx-slide #{$frame} img {
+		transform: scale(1.1) translateX(-3%);
+	}
+
+	#{$root}--fx-slide #{$trigger}:hover img {
+		transform: scale(1.1) translateX(3%);
+	}
+
+	#{$root}--fx-shine #{$frame}::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: linear-gradient(100deg, transparent 30%, #fff6 50%, transparent 70%);
+		transform: translateX(-100%);
+		pointer-events: none;
+	}
+
+	#{$root}--fx-shine #{$trigger}:hover #{$frame}::before {
+		transform: translateX(100%);
+		transition: transform 0.8s ease;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		#{$frame} img,
+		#{$frame}::before {
+			transform: none !important;
+			transition: none !important;
+		}
+	}
+}

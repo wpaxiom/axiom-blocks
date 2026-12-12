@@ -1,6 +1,6 @@
 <?php
 /**
- * Icon List — frontend render.
+ * Icon List: frontend render.
  *
  * @package AxiomBlocks
  * @var array    $attributes
@@ -35,29 +35,29 @@ if ( ! in_array( $axiom_blocks_align, array( 'left', 'center', 'right' ), true )
 	$axiom_blocks_align = 'left';
 }
 
-/* ── Wrapper CSS custom properties + spacing + typography ─────────────────── */
+// ── Wrapper CSS custom properties + spacing + typography ───────────────────
 $axiom_blocks_var_map     = array(
-	'--ab-il-icon-size'          => 'iconSize',
-	'--ab-il-icon-color'         => 'iconColor',
-	'--ab-il-gap'                => 'gap',
-	'--ab-il-row-gap'            => 'rowGap',
-	'--ab-il-divider'            => 'dividerColor',
-	'--ab-il-divider-thickness'  => 'dividerThickness',
-	'--ab-il-link'               => 'linkColor',
-	'--ab-il-link-h'             => 'linkHoverColor',
-	'--ab-il-item-bc'            => 'itemBorderColor',
-	'--ab-il-item-bw-top'        => 'itemBorderTopWidth',
-	'--ab-il-item-bw-right'      => 'itemBorderRightWidth',
-	'--ab-il-item-bw-bottom'     => 'itemBorderBottomWidth',
-	'--ab-il-item-bw-left'       => 'itemBorderLeftWidth',
-	'--ab-il-item-radius-tl'     => 'itemRadiusTopLeft',
-	'--ab-il-item-radius-tr'     => 'itemRadiusTopRight',
-	'--ab-il-item-radius-br'     => 'itemRadiusBottomRight',
-	'--ab-il-item-radius-bl'     => 'itemRadiusBottomLeft',
-	'--ab-il-item-pt'            => 'itemPaddingTop',
-	'--ab-il-item-pr'            => 'itemPaddingRight',
-	'--ab-il-item-pb'            => 'itemPaddingBottom',
-	'--ab-il-item-pl'            => 'itemPaddingLeft',
+	'--ab-il-icon-size'         => 'iconSize',
+	'--ab-il-icon-color'        => 'iconColor',
+	'--ab-il-gap'               => 'gap',
+	'--ab-il-row-gap'           => 'rowGap',
+	'--ab-il-divider'           => 'dividerColor',
+	'--ab-il-divider-thickness' => 'dividerThickness',
+	'--ab-il-link'              => 'linkColor',
+	'--ab-il-link-h'            => 'linkHoverColor',
+	'--ab-il-item-bc'           => 'itemBorderColor',
+	'--ab-il-item-bw-top'       => 'itemBorderTopWidth',
+	'--ab-il-item-bw-right'     => 'itemBorderRightWidth',
+	'--ab-il-item-bw-bottom'    => 'itemBorderBottomWidth',
+	'--ab-il-item-bw-left'      => 'itemBorderLeftWidth',
+	'--ab-il-item-radius-tl'    => 'itemRadiusTopLeft',
+	'--ab-il-item-radius-tr'    => 'itemRadiusTopRight',
+	'--ab-il-item-radius-br'    => 'itemRadiusBottomRight',
+	'--ab-il-item-radius-bl'    => 'itemRadiusBottomLeft',
+	'--ab-il-item-pt'           => 'itemPaddingTop',
+	'--ab-il-item-pr'           => 'itemPaddingRight',
+	'--ab-il-item-pb'           => 'itemPaddingBottom',
+	'--ab-il-item-pl'           => 'itemPaddingLeft',
 );
 $axiom_blocks_style_parts = array();
 foreach ( $axiom_blocks_var_map as $axiom_blocks_css_var => $axiom_blocks_attr_key ) {
@@ -69,7 +69,7 @@ if ( ! empty( $axiom_blocks_a['textColor'] ) ) {
 	$axiom_blocks_style_parts[] = 'color: ' . $axiom_blocks_a['textColor'];
 }
 
-/* Item border style — solid when any width is set, else the chosen style. */
+// Item border style: solid when any width is set, else the chosen style.
 $axiom_blocks_item_bw = ! empty( $axiom_blocks_a['itemBorderTopWidth'] )
 	|| ! empty( $axiom_blocks_a['itemBorderRightWidth'] )
 	|| ! empty( $axiom_blocks_a['itemBorderBottomWidth'] )
@@ -81,13 +81,13 @@ if ( $axiom_blocks_item_bw ) {
 	$axiom_blocks_style_parts[] = '--ab-il-item-bs: ' . $axiom_blocks_item_bs;
 }
 
-/* Item box background — flat color (legacy `itemBg`/`itemBgHover`, bgType empty)
-   is the fallback; gradient/image (bgType set) win. Mirrors getIconListVars(). */
+// Item box background: flat color (legacy `itemBg`/`itemBgHover`, bgType empty)
+// is the fallback; gradient/image (bgType set) win. Mirrors getIconListVars().
 $axiom_blocks_item_bg = Background::value( $axiom_blocks_a, 'itemBg', 'itemBg' );
 if ( '' !== $axiom_blocks_item_bg ) {
 	$axiom_blocks_style_parts[] = '--ab-il-item-bg: ' . $axiom_blocks_item_bg;
 }
-$axiom_blocks_style_parts = array_merge(
+$axiom_blocks_style_parts   = array_merge(
 	$axiom_blocks_style_parts,
 	Background::layer_vars( $axiom_blocks_a, 'itemBg', 'ab-il-item' )
 );
@@ -95,7 +95,7 @@ $axiom_blocks_item_bg_hover = Background::value( $axiom_blocks_a, 'itemHover', '
 if ( '' !== $axiom_blocks_item_bg_hover ) {
 	$axiom_blocks_style_parts[] = '--ab-il-item-bg-h: ' . $axiom_blocks_item_bg_hover;
 }
-$axiom_blocks_style_parts = array_merge(
+$axiom_blocks_style_parts   = array_merge(
 	$axiom_blocks_style_parts,
 	Background::layer_vars( $axiom_blocks_a, 'itemHover', 'ab-il-item-h' )
 );
@@ -103,7 +103,7 @@ $axiom_blocks_wrapper_style = implode( '; ', $axiom_blocks_style_parts );
 $axiom_blocks_wrapper_style = Spacing::merge( $axiom_blocks_wrapper_style, $axiom_blocks_a );
 $axiom_blocks_wrapper_style = Typography::merge( $axiom_blocks_wrapper_style, $axiom_blocks_a );
 
-/* ── Wrapper attributes ───────────────────────────────────────────────────── */
+// ── Wrapper attributes ─────────────────────────────────────────────────────
 $axiom_blocks_classes = array(
 	'ab-icon-list',
 	'ab-icon-list--' . $axiom_blocks_layout,

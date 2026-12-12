@@ -70,11 +70,11 @@ function itemVars( a, device ) {
 	const colStart = n( 'columnStart' );
 	const rowStart = n( 'rowStart' );
 	return {
-		'--ab-gi-col': `${ colStart ? colStart + ' / ' : '' }span ${ Math.max(
+		'--ab-gi-col': `${ colStart || 'auto' } / span ${ Math.max(
 			1,
 			n( 'columnSpan', 1 )
 		) }`,
-		'--ab-gi-row': `${ rowStart ? rowStart + ' / ' : '' }span ${ Math.max(
+		'--ab-gi-row': `${ rowStart || 'auto' } / span ${ Math.max(
 			1,
 			n( 'rowSpan', 1 )
 		) }`,

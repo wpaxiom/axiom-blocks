@@ -1,0 +1,22 @@
+/**
+ * Call to Action: editor-only styles.
+ */
+.editor-styles-wrapper .ab-cta[data-ab-link]::before {
+	content: attr(data-ab-link);
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 2;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #7c3aed;
+	color: #fff;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 11px;
+	line-height: 1.6;
+	pointer-events: none;
+}
+
+.editor-styles-wrapper .ab-cta__content {
+	min-height: 24px;
+}

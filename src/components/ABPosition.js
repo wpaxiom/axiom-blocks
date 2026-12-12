@@ -48,7 +48,7 @@ export function ABPosition( { attributes, setAttributes } ) {
 	const position = attributes.abPosition || '';
 	const num = ( v ) => parseInt( v, 10 ) || 0;
 
-	const hasPosition = !!position;
+	const hasPosition = !! position;
 	const posLabel = POSITION_OPTIONS.find(
 		( o ) => o.value === position
 	)?.label;
@@ -56,7 +56,7 @@ export function ABPosition( { attributes, setAttributes } ) {
 	const hasAnyValue =
 		hasPosition ||
 		OFFSETS.some( ( [ key ] ) => attributes[ key ] ) ||
-		!!attributes.abZIndex;
+		!! attributes.abZIndex;
 
 	const reset = () => {
 		const update = { abPosition: '', abZIndex: '' };

@@ -38,7 +38,7 @@ export const TYPOGRAPHY_TARGETS = {
 	'axiom-blocks/testimonials': [ 'name', 'role', 'company', 'quote', 'mono' ],
 	'axiom-blocks/before-after-slider': [ 'label' ],
 	'axiom-blocks/free-shipping-progress': [ 'message' ],
-	'axiom-blocks/table-of-contents': [ 'title', 'content' ],
+	'axiom-blocks/table-of-contents': [ 'eyebrow', 'title', 'content' ],
 	'axiom-blocks/post-title': [ '' ],
 	'axiom-blocks/post-excerpt': [ '' ],
 	'axiom-blocks/post-terms': [ '' ],
@@ -61,9 +61,17 @@ export const TYPOGRAPHY_TARGETS = {
 	],
 	'axiom-blocks/contact-form-submit': [ '' ],
 	'axiom-blocks/social-share': [ 'lead', 'btn' ],
+	'axiom-blocks/team': [
+		'initials',
+		'name',
+		'role',
+		'caption',
+		'bio',
+		'more',
+	],
 };
 
-/** Typography base attribute suffixes — mirrors KEYS in TypographyPanel.js. */
+/** Typography base attribute suffixes. Mirrors KEYS in TypographyPanel.js. */
 const TYPOGRAPHY_SUFFIXES = [
 	'fontFamily',
 	'fontWeight',

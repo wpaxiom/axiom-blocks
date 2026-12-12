@@ -5,8 +5,7 @@
  *
  * - First steps: three simple step cards and a checklist worked out on the
  *   server. Once everything is done it folds down to one line.
- * - Video tutorials: the episode that is out, with its YouTube thumbnail, and
- *   cards for the next ones. Each opens the docs page that embeds it.
+ * - Video tutorials: a card for every episode, linked to YouTube.
  * - Documentation: the guides, plus one card per block from the block list.
  * - Get support: forum, bug report, feature request, review.
  * - System info: versions and settings to paste into a support request.
@@ -14,20 +13,20 @@
 
 import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import { blockDocs, link } from '../links';
+import { blockDocs, link, video } from '../links';
 import {
 	AlertIcon,
 	BlockIcon,
 	BookIcon,
 	ChatIcon,
 	CheckIcon,
+	copyText,
 	ExternalIcon,
 	PlayIcon,
 	SparkIcon,
 	SR,
 	StarIcon,
 	TickIcon,
-	VideoIcon,
 } from './ui';
 
 const NEW_TAB = __( '(opens in a new tab)', 'axiom-blocks' );
@@ -197,7 +196,7 @@ function FirstSteps( { state, newPageUrl } ) {
 				>
 					<OutLink
 						className="ab-btn-ghost ab-btn-ghost--lg"
-						href={ link( 'videos', 'help-steps' ) }
+						href={ link( 'video-getting-started', 'help-steps' ) }
 					>
 						{ __( 'Watch the short video', 'axiom-blocks' ) }
 						<ExternalIcon size={ 13 } />
@@ -272,13 +271,78 @@ function FirstSteps( { state, newPageUrl } ) {
 	);
 }
 
-function Videos( { thumb } ) {
-	const upcoming = [
-		__(
-			'How every block works: Settings, Styles, devices and hover',
-			'axiom-blocks'
-		),
-		__( 'Build your first section: a hero with buttons', 'axiom-blocks' ),
+// In playlist order. Each needs its thumbnail at assets/admin/videos/<id>.jpg.
+function Videos( { thumbs } ) {
+	const videos = [
+		[
+			'V3Ilqfiymkc',
+			__(
+				'How to install Axiom Blocks and add your first block',
+				'axiom-blocks'
+			),
+		],
+		[
+			'gD_XEnuafU8',
+			__( 'How to style blocks for mobile and hover', 'axiom-blocks' ),
+		],
+		[
+			'73p0GJE3Ujs',
+			__(
+				'How to build a hero section without a page builder',
+				'axiom-blocks'
+			),
+		],
+		[
+			'30OLxQLvy94',
+			__( 'How to add a contact form and save messages', 'axiom-blocks' ),
+		],
+		[
+			'UWMZhMrtpIc',
+			__( 'How to fix contact form emails not arriving', 'axiom-blocks' ),
+		],
+		[
+			'k-XLLdfkCIY',
+			__(
+				'How to build a blog homepage with a post grid',
+				'axiom-blocks'
+			),
+		],
+		[
+			'MBDCw_VnAJA',
+			__( 'How to filter posts by category', 'axiom-blocks' ),
+		],
+		[
+			'sHewBCEMHKo',
+			__( 'How to build a responsive features section', 'axiom-blocks' ),
+		],
+		[
+			'ydqY2pgUg5E',
+			__( 'How to add a table of contents to posts', 'axiom-blocks' ),
+		],
+		[
+			'gPwFs9fCaxc',
+			__( 'How to add an FAQ with schema', 'axiom-blocks' ),
+		],
+		[
+			'rgplYY7GzUQ',
+			__(
+				'How to add testimonials and animated counters',
+				'axiom-blocks'
+			),
+		],
+		[ 'RM9q36uA5qg', __( 'How to build a pricing table', 'axiom-blocks' ) ],
+		[
+			'cIVQLvZVJMM',
+			__( 'How to make long posts easier to read', 'axiom-blocks' ),
+		],
+		[
+			'asuFpm62Jf0',
+			__( 'How to build a content slider', 'axiom-blocks' ),
+		],
+		[
+			'HRFsL4K1rlc',
+			__( 'How to build WordPress pages with AI agents', 'axiom-blocks' ),
+		],
 	];
 	return (
 		<section className="ab-help-section" aria-labelledby="ab-help-videos">
@@ -286,7 +350,7 @@ function Videos( { thumb } ) {
 				id="ab-help-videos"
 				title={ __( 'Video tutorials', 'axiom-blocks' ) }
 				intro={ __(
-					'Short videos, each on a docs page with the written steps beside it.',
+					'Watch them in order, or pick the one you need.',
 					'axiom-blocks'
 				) }
 				action={
@@ -294,42 +358,29 @@ function Videos( { thumb } ) {
 						className="ab-help-more"
 						href={ link( 'videos', 'help-videos' ) }
 					>
-						{ __( 'See all videos', 'axiom-blocks' ) }
+						{ __( 'Open the playlist', 'axiom-blocks' ) }
 						<ExternalIcon size={ 12 } />
 					</OutLink>
 				}
 			/>
 			<div className="ab-help-videos">
-				<OutLink
-					className="ab-help-video"
-					href={ link( 'video-getting-started', 'help-videos' ) }
-				>
-					<span className="ab-help-video__thumb" aria-hidden="true">
-						{ thumb && <img src={ thumb } alt="" /> }
-						<span className="ab-help-video__play">
-							<PlayIcon size={ 26 } />
-						</span>
-					</span>
-					<span className="ab-help-video__body">
-						<span className="ab-help-video__eyebrow">
-							{ __( 'Episode 1', 'axiom-blocks' ) }
-						</span>
-						<span className="ab-help-video__title">
-							{ __(
-								'Install Axiom Blocks and publish your first block',
-								'axiom-blocks'
-							) }
-						</span>
-					</span>
-				</OutLink>
-				{ upcoming.map( ( title, i ) => (
-					<div key={ title } className="ab-help-video is-upcoming">
+				{ videos.map( ( [ id, title ], i ) => (
+					<OutLink
+						key={ id }
+						className="ab-help-video"
+						href={ video( id, 'help-videos' ) }
+					>
 						<span
 							className="ab-help-video__thumb"
 							aria-hidden="true"
 						>
-							<span className="ab-help-video__soon">
-								<VideoIcon size={ 22 } />
+							<img
+								src={ `${ thumbs }${ id }.jpg` }
+								alt=""
+								loading="lazy"
+							/>
+							<span className="ab-help-video__play">
+								<PlayIcon size={ 20 } />
 							</span>
 						</span>
 						<span className="ab-help-video__body">
@@ -337,17 +388,14 @@ function Videos( { thumb } ) {
 								{ sprintf(
 									/* translators: %d: episode number. */
 									__( 'Episode %d', 'axiom-blocks' ),
-									i + 2
+									i + 1
 								) }
-								<span className="ab-pill">
-									{ __( 'Coming soon', 'axiom-blocks' ) }
-								</span>
 							</span>
 							<span className="ab-help-video__title">
 								{ title }
 							</span>
 						</span>
-					</div>
+					</OutLink>
 				) ) }
 			</div>
 		</section>
@@ -484,23 +532,6 @@ function Support() {
 	);
 }
 
-const copyText = ( text ) => {
-	if ( window.navigator?.clipboard?.writeText ) {
-		return window.navigator.clipboard.writeText( text );
-	}
-	// Older browsers and plain-http sites have no clipboard API.
-	const area = document.createElement( 'textarea' );
-	area.value = text;
-	area.setAttribute( 'readonly', '' );
-	area.style.position = 'fixed';
-	area.style.opacity = '0';
-	document.body.appendChild( area );
-	area.select();
-	const ok = document.execCommand( 'copy' );
-	document.body.removeChild( area );
-	return ok ? Promise.resolve() : Promise.reject();
-};
-
 function SystemInfo( { rows, showToast } ) {
 	const text = rows.map( ( r ) => `${ r.label }: ${ r.value }` ).join( '\n' );
 	const copy = () =>
@@ -552,14 +583,14 @@ export function HelpTab( {
 	state,
 	blocks,
 	newPageUrl,
-	videoThumb,
+	videosUrl,
 	systemInfo,
 	showToast,
 } ) {
 	return (
 		<div className="ab-help">
 			<FirstSteps state={ state } newPageUrl={ newPageUrl } />
-			<Videos thumb={ videoThumb } />
+			<Videos thumbs={ videosUrl } />
 			<Docs blocks={ blocks } />
 			<Support />
 			<SystemInfo rows={ systemInfo || [] } showToast={ showToast } />

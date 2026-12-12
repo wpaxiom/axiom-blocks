@@ -1,6 +1,6 @@
 <?php
 /**
- * Notice / Alert — frontend render.
+ * Notice / Alert: frontend render.
  *
  * @package AxiomBlocks
  * @var array    $attributes
@@ -46,16 +46,16 @@ if ( '' === $axiom_blocks_icon_slug ) {
 }
 $axiom_blocks_icon_svg = $axiom_blocks_show_icon ? Icons::get( $axiom_blocks_icon_slug ) : '';
 
-/* ── Wrapper CSS custom properties + spacing ──────────────────────────────── */
+// ── Wrapper CSS custom properties + spacing ────────────────────────────────
 $axiom_blocks_var_map     = array(
-	'--ab-notice-bg'            => 'bgColor',
-	'--ab-notice-color'         => 'textColor',
-	'--ab-notice-accent'        => 'accentColor',
-	'--ab-notice-radius'        => 'borderRadius',
-	'--ab-notice-icon'          => 'iconColor',
-	'--ab-notice-icon-size'     => 'iconSize',
-	'--ab-notice-shadow'        => 'noticeShadow',
-	'--ab-notice-title-color'   => 'titleColor',
+	'--ab-notice-bg'          => 'bgColor',
+	'--ab-notice-color'       => 'textColor',
+	'--ab-notice-accent'      => 'accentColor',
+	'--ab-notice-radius'      => 'borderRadius',
+	'--ab-notice-icon'        => 'iconColor',
+	'--ab-notice-icon-size'   => 'iconSize',
+	'--ab-notice-shadow'      => 'noticeShadow',
+	'--ab-notice-title-color' => 'titleColor',
 );
 $axiom_blocks_style_parts = array();
 foreach ( $axiom_blocks_var_map as $axiom_blocks_css_var => $axiom_blocks_attr_key ) {
@@ -64,7 +64,7 @@ foreach ( $axiom_blocks_var_map as $axiom_blocks_css_var => $axiom_blocks_attr_k
 	}
 }
 
-/* Radius — per-corner falls back to the legacy single `borderRadius`. */
+// Radius: per-corner falls back to the legacy single `borderRadius`.
 $axiom_blocks_radius_map      = array(
 	'tl' => 'radiusTopLeft',
 	'tr' => 'radiusTopRight',
@@ -82,8 +82,8 @@ foreach ( $axiom_blocks_radius_map as $axiom_blocks_corner => $axiom_blocks_attr
 	}
 }
 
-/* Max width — inline-only (content-slider / info-box pattern): unset ⇒ no output
-   so the notice fills the content column; ResponsiveProps adds the media rules. */
+// Max width: inline-only (content-slider / info-box pattern): unset ⇒ no output
+// so the notice fills the content column; ResponsiveProps adds the media rules.
 if ( ! empty( $axiom_blocks_a['maxWidth'] ) ) {
 	$axiom_blocks_style_parts[] = 'max-width: ' . $axiom_blocks_a['maxWidth'];
 }
@@ -91,7 +91,7 @@ if ( ! empty( $axiom_blocks_a['maxWidth'] ) ) {
 $axiom_blocks_wrapper_style = implode( '; ', $axiom_blocks_style_parts );
 $axiom_blocks_wrapper_style = Spacing::merge( $axiom_blocks_wrapper_style, $axiom_blocks_a );
 
-/* ── Wrapper attributes ───────────────────────────────────────────────────── */
+// ── Wrapper attributes ─────────────────────────────────────────────────────
 $axiom_blocks_classes = array(
 	'ab-notice',
 	'ab-notice--' . $axiom_blocks_type,
@@ -113,8 +113,8 @@ $axiom_blocks_merged_style_parts = array_filter(
 		rtrim( trim( $axiom_blocks_wrapper_style ), ';' ),
 	)
 );
-$axiom_blocks_style_attr = safecss_filter_attr( implode( ';', $axiom_blocks_merged_style_parts ) );
-$axiom_blocks_id_attr    = $axiom_blocks_block_supports['id'] ?? '';
+$axiom_blocks_style_attr         = safecss_filter_attr( implode( ';', $axiom_blocks_merged_style_parts ) );
+$axiom_blocks_id_attr            = $axiom_blocks_block_supports['id'] ?? '';
 
 $axiom_blocks_title_typo   = safecss_filter_attr( Typography::inline_style( $axiom_blocks_a, 'title' ) );
 $axiom_blocks_content_typo = safecss_filter_attr( Typography::inline_style( $axiom_blocks_a, 'content' ) );

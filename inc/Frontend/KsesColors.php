@@ -2,9 +2,9 @@
 /**
  * Allow CSS color functions and gradient composites through kses filtering.
  *
- * safecss_filter_attr() strips allowed functions (var, calc, …) from a
+ * The safecss_filter_attr() function strips allowed functions (var, calc, …) from a
  * declaration's value before testing it for unsafe characters, but rgb()/
- * rgba()/hsl()/hsla() and gradient functions are not on that list — the
+ * rgba()/hsl()/hsla() and gradient functions are not on that list, the
  * leftover parentheses fail the test and the whole declaration is silently
  * dropped. This filter re-tests after removing strictly-matched color
  * functions and gradient composites whose arguments are safe.

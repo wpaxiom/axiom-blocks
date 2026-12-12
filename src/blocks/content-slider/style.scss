@@ -46,7 +46,8 @@
 	min-width: 0;
 	min-height: var(--ab-slider-height);
 	overflow: hidden;
-	border-radius: var(--ab-slider-radius-tl, var(--ab-slider-radius, 0))
+	border-radius:
+		var(--ab-slider-radius-tl, var(--ab-slider-radius, 0))
 		var(--ab-slider-radius-tr, var(--ab-slider-radius, 0))
 		var(--ab-slider-radius-br, var(--ab-slider-radius, 0))
 		var(--ab-slider-radius-bl, var(--ab-slider-radius, 0));
@@ -147,6 +148,7 @@
 
 /* ── Effect: fade ──────────────────────────────────────────────────────────── */
 .ab-slider--fade {
+
 	.ab-slider__track {
 		display: block;
 		position: relative;
@@ -171,6 +173,7 @@
 
 /* ── Effect: coverflow ─────────────────────────────────────────────────────── */
 .ab-slider--coverflow {
+
 	.ab-slider__viewport {
 		overflow: visible;
 		perspective: 1200px;
@@ -185,7 +188,8 @@
 		position: absolute;
 		top: 0;
 		left: 50%;
-		transition: transform var(--ab-slider-speed, 500ms) ease,
+		transition:
+			transform var(--ab-slider-speed, 500ms) ease,
 			opacity var(--ab-slider-speed, 500ms) ease;
 		backface-visibility: hidden;
 	}
@@ -204,17 +208,18 @@
 	height: 40px;
 	padding: 0;
 	border: 0;
-	border-radius: var(--ab-slider-arrow-radius-tl, 50%)
+	border-radius:
+		var(--ab-slider-arrow-radius-tl, 50%)
 		var(--ab-slider-arrow-radius-tr, 50%)
 		var(--ab-slider-arrow-radius-br, 50%)
 		var(--ab-slider-arrow-radius-bl, 50%);
 	cursor: pointer;
-	color: var(--ab-slider-arrow-color, #ffffff);
+	color: var(--ab-slider-arrow-color, #fff);
 	background: var(--ab-slider-arrow-bg, rgba(17, 17, 17, 0.55));
 	transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 
 	&:hover {
-		color: var(--ab-slider-arrow-color-hover, var(--ab-slider-arrow-color, #ffffff));
+		color: var(--ab-slider-arrow-color-hover, var(--ab-slider-arrow-color, #fff));
 		background: var(--ab-slider-arrow-bg-hover, var(--ab-slider-arrow-bg, rgba(17, 17, 17, 0.8)));
 	}
 
@@ -305,12 +310,12 @@
 	border: 0;
 	border-radius: 50%;
 	cursor: pointer;
-	color: var(--ab-slider-arrow-color, #ffffff);
+	color: var(--ab-slider-arrow-color, #fff);
 	background: var(--ab-slider-arrow-bg, rgba(17, 17, 17, 0.55));
 	transition: background 0.2s ease, color 0.2s ease;
 
 	&:hover {
-		color: var(--ab-slider-arrow-color-hover, var(--ab-slider-arrow-color, #ffffff));
+		color: var(--ab-slider-arrow-color-hover, var(--ab-slider-arrow-color, #fff));
 		background: var(--ab-slider-arrow-bg-hover, var(--ab-slider-arrow-bg, rgba(17, 17, 17, 0.8)));
 	}
 
@@ -322,6 +327,7 @@
 
 /* ── Vertical orientation ──────────────────────────────────────────────────── */
 .ab-slider--vertical {
+
 	.ab-slider__track {
 		flex-direction: column;
 	}
@@ -379,7 +385,7 @@
 		border: 0;
 		border-radius: 50%;
 		cursor: pointer;
-		color: #ffffff;
+		color: #fff;
 		background: rgba(255, 255, 255, 0.14);
 		transition: background 0.2s ease;
 
@@ -413,6 +419,7 @@
 
 /* ── Reduced motion ────────────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+
 	.ab-slider__track,
 	.ab-slider--fade .ab-slide,
 	.ab-slider--coverflow .ab-slide,

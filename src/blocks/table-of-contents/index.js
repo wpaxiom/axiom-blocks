@@ -40,6 +40,9 @@ const COLOR_DEFAULTS = {
 		markerColor: '#94a3b8',
 		progressColor: '#7c3aed',
 		borderColor: '#e2e8f0',
+		eyebrowColor: '#64748b',
+		railColor: '#e2e8f0',
+		activeBgColor: '#f5f3ff',
 	},
 	dark: {
 		bgColor: '#0f1e38',
@@ -50,6 +53,9 @@ const COLOR_DEFAULTS = {
 		markerColor: '#64748b',
 		progressColor: '#a78bfa',
 		borderColor: '#22304f',
+		eyebrowColor: '#8fa8cc',
+		railColor: '#22304f',
+		activeBgColor: '#7c3aed29',
 	},
 };
 
@@ -110,6 +116,11 @@ export function getTocVars( attributes ) {
 		itemGap,
 		tocShadow,
 		titleColor,
+		eyebrowColor,
+		railColor,
+		linkBgColor,
+		linkHoverBgColor,
+		activeBgColor,
 	} = attributes;
 	return {
 		'--ab-toc-bg': bgColor || undefined,
@@ -121,13 +132,13 @@ export function getTocVars( attributes ) {
 		'--ab-toc-border': borderColor || undefined,
 		'--ab-toc-bs': borderStyle || undefined,
 		'--ab-toc-bw': borderWidth || undefined,
-		// Border — per-side falls back to the legacy single `borderWidth`.
+		// Border: per-side falls back to the legacy single `borderWidth`.
 		'--ab-toc-bw-top': borderTopWidth || borderWidth || undefined,
 		'--ab-toc-bw-right': borderRightWidth || borderWidth || undefined,
 		'--ab-toc-bw-bottom': borderBottomWidth || borderWidth || undefined,
 		'--ab-toc-bw-left': borderLeftWidth || borderWidth || undefined,
 		'--ab-toc-radius': borderRadius || undefined,
-		// Radius — per-corner falls back to the legacy single `borderRadius`.
+		// Radius: per-corner falls back to the legacy single `borderRadius`.
 		'--ab-toc-radius-tl': radiusTopLeft || borderRadius || undefined,
 		'--ab-toc-radius-tr': radiusTopRight || borderRadius || undefined,
 		'--ab-toc-radius-br': radiusBottomRight || borderRadius || undefined,
@@ -135,9 +146,14 @@ export function getTocVars( attributes ) {
 		'--ab-toc-indent': indent || undefined,
 		'--ab-toc-gap': itemGap || undefined,
 		'--ab-toc-shadow': tocShadow || undefined,
-		// Additive title color — CSS falls back to the shipped title token
+		// Additive title color: CSS falls back to the shipped title token
 		// (`--ab-toc-title-color, var(--ab-toc-title)`).
 		'--ab-toc-title-color': titleColor || undefined,
+		'--ab-toc-eyebrow': eyebrowColor || undefined,
+		'--ab-toc-rail': railColor || undefined,
+		'--ab-toc-link-bg': linkBgColor || undefined,
+		'--ab-toc-link-hover-bg': linkHoverBgColor || undefined,
+		'--ab-toc-active-bg': activeBgColor || undefined,
 	};
 }
 
@@ -154,10 +170,10 @@ const TOC_RADIUS = [
 	'radiusBottomLeft',
 ];
 
-/* Anatomy-as-declaration — the part-first (Option C) Styles UI is rendered from
+/* Anatomy-as-declaration: the part-first (Option C) Styles UI is rendered from
  * this config by ABInspectorGroups/TargetSection. Built per-render so the color
  * swatches show the active light/dark scheme's shipping defaults. ToC is dynamic
- * (`save: () => null` → render.php), so every new attr is additive — old saved
+ * (`save: () => null` → render.php), so every new attr is additive and old saved
  * blocks stay byte-identical. Links is the only stateful part: it ships
  * `linkHoverColor` + `activeColor`, so hover/active are P1 state pills. */
 function buildDesign( colorScheme, sectionProgress ) {
@@ -172,6 +188,11 @@ function buildDesign( colorScheme, sectionProgress ) {
 						label: __( 'Marker', 'axiom-blocks' ),
 						bind: 'markerColor',
 						fallback: d.markerColor,
+					},
+					{
+						label: __( 'Rail', 'axiom-blocks' ),
+						bind: 'railColor',
+						fallback: d.railColor,
 					},
 					...( sectionProgress
 						? [
@@ -205,6 +226,17 @@ function buildDesign( colorScheme, sectionProgress ) {
 				},
 			},
 			{
+				noun: __( 'Eyebrow', 'axiom-blocks' ),
+				colors: [
+					{
+						label: __( 'Text', 'axiom-blocks' ),
+						bind: 'eyebrowColor',
+						fallback: d.eyebrowColor,
+					},
+				],
+				typography: 'eyebrow',
+			},
+			{
 				noun: __( 'Title', 'axiom-blocks' ),
 				colors: [
 					{
@@ -229,6 +261,14 @@ function buildDesign( colorScheme, sectionProgress ) {
 						},
 					},
 				],
+				background: {
+					bind: 'linkBgColor',
+					stateBind: {
+						hover: 'linkHoverBgColor',
+						active: 'activeBgColor',
+					},
+					stateFallback: { active: d.activeBgColor },
+				},
 				typography: 'content',
 			},
 		],
@@ -306,6 +346,7 @@ function TocEdit( { attributes, setAttributes } ) {
 		},
 	} );
 
+	const eyebrowTypoStyle = useTypographyStyle( attributes, 'eyebrow' );
 	const titleTypoStyle = useTypographyStyle( attributes, 'title' );
 	const contentTypoStyle = useTypographyStyle( attributes, 'content' );
 
@@ -365,7 +406,7 @@ function TocEdit( { attributes, setAttributes } ) {
 			</PanelBody>
 
 			<PanelBody
-				title={ __( 'Behaviour', 'axiom-blocks' ) }
+				title={ __( 'Behavior', 'axiom-blocks' ) }
 				initialOpen={ false }
 			>
 				<ABToggleControl
@@ -376,7 +417,7 @@ function TocEdit( { attributes, setAttributes } ) {
 				<ABRangeControl
 					label={ __( 'Scroll offset', 'axiom-blocks' ) }
 					help={ __(
-						'Extra space above the target â€” clear a fixed header.',
+						'Extra space above the target, to clear a fixed header.',
 						'axiom-blocks'
 					) }
 					value={ attributes.scrollOffset || 0 }
@@ -607,6 +648,7 @@ function TocEdit( { attributes, setAttributes } ) {
 							}
 							placeholder={ __( 'On this page', 'axiom-blocks' ) }
 							allowedFormats={ [] }
+							style={ eyebrowTypoStyle }
 						/>
 						{ showTitle && (
 							<RichText
@@ -666,7 +708,7 @@ function TocEdit( { attributes, setAttributes } ) {
 									{ __( 'No headings yet', 'axiom-blocks' ) }
 								</strong>
 								{ __(
-									'Add headings to your content and pick which levels to include â€” they will appear here automatically.',
+									'Add headings to your content and pick which levels to include. They will appear here automatically.',
 									'axiom-blocks'
 								) }
 							</p>

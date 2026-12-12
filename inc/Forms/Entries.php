@@ -230,7 +230,7 @@ final class Entries {
 		return (string) $value;
 	}
 
-	/* ── Admin list ─────────────────────────────────────────────────────────── */
+	// ── Admin list ───────────────────────────────────────────────────────────
 
 	/**
 	 * List table columns.
@@ -387,7 +387,7 @@ final class Entries {
 			return __( 'Just now', 'axiom-blocks' );
 		}
 		if ( $ago < DAY_IN_SECONDS ) {
-			/* translators: %s: time span, for example "2 hours". */
+			// translators: %s: time span, for example "2 hours".
 			return sprintf( __( '%s ago', 'axiom-blocks' ), human_time_diff( $time ) );
 		}
 		return (string) get_the_date( '', $post_id );
@@ -426,7 +426,7 @@ final class Entries {
 		return $actions;
 	}
 
-	/* ── New entries ────────────────────────────────────────────────────────── */
+	// ── New entries ──────────────────────────────────────────────────────────
 
 	/**
 	 * Entries received so far (published, plus any in the trash).
@@ -568,7 +568,7 @@ final class Entries {
 			' <span class="awaiting-mod count-%1$d"><span class="pending-count" aria-hidden="true">%2$s</span><span class="screen-reader-text">%3$s</span></span>',
 			$count,
 			esc_html( number_format_i18n( $count ) ),
-			/* translators: %s: number of new form entries. */
+			// translators: %s: number of new form entries.
 			esc_html( sprintf( _n( '%s new entry', '%s new entries', $count, 'axiom-blocks' ), number_format_i18n( $count ) ) )
 		);
 		foreach ( (array) $menu as $i => $item ) {
@@ -592,7 +592,7 @@ final class Entries {
 		return admin_url( 'edit.php?post_type=' . self::POST_TYPE );
 	}
 
-	/* ── Single entry ───────────────────────────────────────────────────────── */
+	// ── Single entry ─────────────────────────────────────────────────────────
 
 	/**
 	 * Replace the editing UI with a read-only view.
@@ -608,7 +608,7 @@ final class Entries {
 		add_meta_box( 'ab-cf-entry', __( 'Submission', 'axiom-blocks' ), array( self::class, 'render_entry' ), self::POST_TYPE, 'normal', 'high' );
 		add_meta_box( 'ab-cf-entry-meta', __( 'Details', 'axiom-blocks' ), array( self::class, 'render_details' ), self::POST_TYPE, 'side', 'high' );
 		if ( $post instanceof \WP_Post ) {
-			/* translators: %s: visitor name or email. */
+			// translators: %s: visitor name or email.
 			$title = sprintf( __( 'Entry from %s', 'axiom-blocks' ), self::display_name( $post->ID ) ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- The screen heading, set before admin-header prints it.
 		}
 	}
@@ -659,7 +659,7 @@ final class Entries {
 
 		echo '<dl class="ab-cf-details">';
 		echo '<dt>' . esc_html__( 'Form', 'axiom-blocks' ) . '</dt><dd>' . esc_html( (string) get_post_meta( $post->ID, self::META_FORM, true ) ) . '</dd>';
-		/* translators: 1: date, 2: time. */
+		// translators: 1: date, 2: time.
 		echo '<dt>' . esc_html__( 'Received', 'axiom-blocks' ) . '</dt><dd>' . esc_html( sprintf( __( '%1$s at %2$s', 'axiom-blocks' ), get_the_date( '', $post ), get_the_time( '', $post ) ) ) . '</dd>';
 		if ( '' !== $page ) {
 			echo '<dt>' . esc_html__( 'Page', 'axiom-blocks' ) . '</dt><dd><a href="' . esc_url( $page ) . '">' . esc_html( '' !== $path ? $path : $page ) . '</a></dd>';
@@ -667,7 +667,7 @@ final class Entries {
 		echo '<dt>' . esc_html__( 'Email', 'axiom-blocks' ) . '</dt><dd>';
 		self::pill( (string) get_post_meta( $post->ID, self::META_DELIVERY, true ) );
 		if ( '' !== $route ) {
-			/* translators: %s: delivery route name. */
+			// translators: %s: delivery route name.
 			echo ' <span class="ab-cf-sub">' . esc_html( sprintf( __( 'through %s', 'axiom-blocks' ), 'resend' === $route ? 'Resend' : __( 'WordPress mail', 'axiom-blocks' ) ) ) . '</span>';
 		}
 		if ( is_array( $errors ) && ! empty( $errors ) ) {
@@ -724,7 +724,7 @@ final class Entries {
 		wp_add_inline_style( 'axiom-blocks-entries', $css );
 	}
 
-	/* ── Privacy ────────────────────────────────────────────────────────────── */
+	// ── Privacy ──────────────────────────────────────────────────────────────
 
 	/**
 	 * Register the exporter.
@@ -858,7 +858,7 @@ final class Entries {
 		wp_add_privacy_policy_content( __( 'Axiom Blocks', 'axiom-blocks' ), wp_kses_post( $text ) );
 	}
 
-	/* ── Cron ───────────────────────────────────────────────────────────────── */
+	// ── Cron ─────────────────────────────────────────────────────────────────
 
 	/**
 	 * Schedule the daily job once.

@@ -1,11 +1,11 @@
 <?php
 /**
- * Table of Contents — content processor.
+ * Table of Contents: content processor.
  *
  * Runs on `the_content` after blocks are rendered (priority 20, later than
  * `do_blocks` at 9) so it can see every heading on the page. For each rendered
  * Table of Contents block it:
- *   1. Collects the page's h1–h6 headings (skipping the block's own chrome).
+ *   1. Collects the page's h1 to h6 headings (skipping the block's own chrome).
  *   2. Injects a unique `id` on every heading that lacks one, so anchors resolve.
  *   3. Builds the list markup into the block's placeholder container.
  *
@@ -46,7 +46,7 @@ class TableOfContents {
 			return $content;
 		}
 
-		/* phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase */
+		// phpcs:disable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
 		// The DOMDocument / DOMXPath APIs use camelCase members.
 		$charset = get_bloginfo( 'charset' );
 		$doc     = new \DOMDocument( '1.0', $charset );
@@ -64,7 +64,7 @@ class TableOfContents {
 		$xpath    = new \DOMXPath( $doc );
 		$headings = $xpath->query( '//*[self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6]' );
 
-		$collected   = array();
+		$collected    = array();
 		$used_anchors = array();
 		foreach ( $headings as $heading ) {
 			if ( self::is_in_toc( $heading ) ) {
@@ -95,7 +95,7 @@ class TableOfContents {
 		foreach ( $lists as $list ) {
 			self::fill_list( $doc, $list, $collected );
 		}
-		/* phpcs:enable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase */
+		// phpcs:enable WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase
 
 		$body = $doc->getElementsByTagName( 'body' )->item( 0 );
 		if ( null === $body ) {
@@ -103,7 +103,7 @@ class TableOfContents {
 		}
 
 		$out = '';
-		foreach ( $body->childNodes as $child ) {
+		foreach ( $body->childNodes as $child ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM API property.
 			$out .= $doc->saveHTML( $child );
 		}
 		return $out;
@@ -111,13 +111,13 @@ class TableOfContents {
 
 	/**
 	 * Whether a node lives inside a Table of Contents block (so it's excluded
-	 * from the collected headings — e.g. the block's own title).
+	 * from the collected headings, e.g. the block's own title).
 	 *
 	 * @param \DOMNode $node Node to test.
 	 * @return bool
 	 */
 	private static function is_in_toc( \DOMNode $node ): bool {
-		for ( $current = $node; $current instanceof \DOMElement; $current = $current->parentNode ) {
+		for ( $current = $node; $current instanceof \DOMElement; $current = $current->parentNode ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM API property.
 			$classes = ' ' . trim( (string) $current->getAttribute( 'class' ) ) . ' ';
 			if ( false !== strpos( $classes, ' ab-toc ' ) ) {
 				return true;
@@ -235,10 +235,10 @@ class TableOfContents {
 
 		$xpath = new \DOMXPath( $doc );
 		foreach ( $xpath->query( './/*[@data-ab-toc-count]', $nav ) as $node ) {
-			$node->textContent = $plain;
+			$node->textContent = $plain; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM API property.
 		}
 		foreach ( $xpath->query( './/*[@data-ab-toc-count-sep]', $nav ) as $node ) {
-			$node->textContent = ' · ' . $plain;
+			$node->textContent = ' · ' . $plain; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM API property.
 		}
 	}
 
@@ -249,7 +249,7 @@ class TableOfContents {
 	 * @return \DOMElement|null
 	 */
 	private static function closest_nav( \DOMNode $node ): ?\DOMElement {
-		for ( $current = $node->parentNode; $current instanceof \DOMElement; $current = $current->parentNode ) {
+		for ( $current = $node->parentNode; $current instanceof \DOMElement; $current = $current->parentNode ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- DOM API property.
 			$classes = ' ' . trim( (string) $current->getAttribute( 'class' ) ) . ' ';
 			if ( false !== strpos( $classes, ' ab-toc ' ) ) {
 				return $current;

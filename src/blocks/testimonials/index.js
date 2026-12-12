@@ -35,7 +35,7 @@ const TEMPLATE = [
 	[
 		'axiom-blocks/testimonial',
 		{
-			quote: 'This is hands down the best plugin we have used — it saved our team hours every week.',
+			quote: 'This is hands down the best plugin we have used. It saved our team hours every week.',
 			name: 'Jane Cooper',
 			role: 'Marketing Lead',
 			company: 'Acme Inc',

@@ -1,6 +1,6 @@
 <?php
 /**
- * Pricing Plan — frontend render.
+ * Pricing Plan: frontend render.
  *
  * @package AxiomBlocks
  * @var array    $attributes
@@ -17,15 +17,15 @@ use AxiomBlocks\Blocks\Typography;
 
 $axiom_blocks_a = $attributes ?? array();
 
-$axiom_blocks_name          = (string) ( $axiom_blocks_a['name'] ?? '' );
-$axiom_blocks_badge         = (string) ( $axiom_blocks_a['badge'] ?? '' );
-$axiom_blocks_currency      = (string) ( $axiom_blocks_a['currency'] ?? '' );
-$axiom_blocks_price         = (string) ( $axiom_blocks_a['price'] ?? '' );
-$axiom_blocks_period        = (string) ( $axiom_blocks_a['period'] ?? '' );
-/* Currency / period visibility is a table-wide setting (user 2026-08-03), passed
-   down as context. Both must agree: the table's value drives every plan, while a
-   plan that was explicitly switched off before the setting moved up stays off —
-   `true` is the shipped default, so a stored `false` is always deliberate. */
+$axiom_blocks_name     = (string) ( $axiom_blocks_a['name'] ?? '' );
+$axiom_blocks_badge    = (string) ( $axiom_blocks_a['badge'] ?? '' );
+$axiom_blocks_currency = (string) ( $axiom_blocks_a['currency'] ?? '' );
+$axiom_blocks_price    = (string) ( $axiom_blocks_a['price'] ?? '' );
+$axiom_blocks_period   = (string) ( $axiom_blocks_a['period'] ?? '' );
+// Currency / period visibility is a table-wide setting (user 2026-08-03), passed
+// down as context. Both must agree: the table's value drives every plan, while a
+// plan that was explicitly switched off before the setting moved up stays off,
+// `true` is the shipped default, so a stored `false` is always deliberate.
 $axiom_blocks_plan_currency  = ! isset( $axiom_blocks_a['showCurrency'] ) || ! empty( $axiom_blocks_a['showCurrency'] );
 $axiom_blocks_plan_period    = ! isset( $axiom_blocks_a['showPeriod'] ) || ! empty( $axiom_blocks_a['showPeriod'] );
 $axiom_blocks_table_currency = true;

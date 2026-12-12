@@ -29,7 +29,8 @@
 	min-width: 0;
 	min-height: var(--ab-tst-card-minh, auto);
 	box-sizing: border-box;
-	padding: var(--ab-tst-card-pt, 28px) var(--ab-tst-card-pr, 28px)
+	padding:
+		var(--ab-tst-card-pt, 28px) var(--ab-tst-card-pr, 28px)
 		var(--ab-tst-card-pb, 28px) var(--ab-tst-card-pl, 28px);
 	background: var(--ab-tst-card-bg, #fff);
 	background-attachment: var(--ab-tst-card-attach, scroll);

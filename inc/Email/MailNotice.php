@@ -54,7 +54,7 @@ final class MailNotice {
 
 		echo '<div class="notice notice-error ab-mail-notice"><p><strong>' . esc_html__( 'Axiom Blocks: a form email was not sent.', 'axiom-blocks' ) . '</strong></p>';
 		echo '<p>' . esc_html__( 'The submission was saved under Form entries. If this site has no mail setup, install an SMTP plugin or send through Resend.', 'axiom-blocks' ) . '</p>';
-		/* translators: %s: date and time of the failure. */
+		// translators: %s: date and time of the failure.
 		echo '<pre title="' . esc_attr( sprintf( __( 'Last failure %s', 'axiom-blocks' ), (string) $when ) ) . '" style="margin:6px 0;padding:6px 8px;background:#f6f7f7;border:1px solid #dcdcde;white-space:pre-wrap;word-break:break-word;font-size:12px">' . esc_html( (string) ( $error['message'] ?? '' ) ) . '</pre>';
 		echo '<p><a href="' . esc_url( $settings ) . '">' . esc_html__( 'Email settings', 'axiom-blocks' ) . '</a>' . $sep; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $sep is static markup.
 		echo '<a href="' . esc_url( admin_url( 'edit.php?post_type=ab_form_entry' ) ) . '">' . esc_html__( 'Form entries', 'axiom-blocks' ) . '</a>' . $sep; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $sep is static markup.

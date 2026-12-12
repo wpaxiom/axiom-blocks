@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import apiFetch from '@wordpress/api-fetch';
+import { AiAgentsCard } from './AiAgentsCard';
 import { CheckIcon, KeyIcon, Toggle } from './ui';
 
 const proActive = !! window.axiomBlocksData?.proActive;
@@ -25,6 +26,8 @@ export function SettingsTab( {
 	onLicenseChange,
 	settings,
 	onSettingsChange,
+	aiAgents,
+	onAiAgentsChange,
 	showToast,
 } ) {
 	const [ licenseKey, setLicenseKey ] = useState( license?.key || '' );
@@ -402,6 +405,14 @@ export function SettingsTab( {
 					</button>
 				</div>
 			</div>
+
+			{ aiAgents && (
+				<AiAgentsCard
+					state={ aiAgents }
+					onChange={ onAiAgentsChange }
+					showToast={ showToast }
+				/>
+			) }
 		</div>
 	);
 }

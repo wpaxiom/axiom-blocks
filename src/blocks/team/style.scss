@@ -1,0 +1,437 @@
+/**
+ * Team Members: shared styles (editor + frontend).
+ */
+@import "../parts";
+
+@mixin ab-team-stacked {
+
+	.ab-team__card {
+		flex-direction: column;
+		align-items: var(--ab-team-card-items, flex-start);
+	}
+}
+
+.ab-team {
+	--ab-team-d-align: center;
+	--ab-team-d-items: center;
+
+	display: grid;
+	grid-template-columns: repeat(var(--ab-team-cols, 3), minmax(0, 1fr));
+	gap: var(--ab-team-gap, 32px);
+
+	@media (max-width: 780px) {
+		grid-template-columns: repeat(var(--ab-team-cols-t, 2), minmax(0, 1fr));
+	}
+
+	@media (max-width: 600px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.ab-team__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: var(--ab-team-card-items, var(--ab-team-d-items));
+	gap: var(--ab-team-card-gap, 12px);
+	box-sizing: border-box;
+	min-height: var(--ab-team-card-min-height, 0);
+	margin: 0;
+	text-align: var(--ab-team-card-align, var(--ab-team-d-align));
+	background: var(--ab-team-card-bg, transparent);
+	background-attachment: var(--ab-team-card-attach, scroll);
+	box-shadow: var(--ab-team-card-shadow, none);
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		box-shadow 0.2s ease,
+		transform 0.2s ease;
+
+	@include ab-edge("--ab-team-card");
+	@include ab-radius("--ab-team-card");
+	@include ab-pad("--ab-team-card");
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: var(--ab-team-card-overlay-bg, transparent);
+		opacity: var(--ab-team-card-overlay-opacity, 0);
+		mix-blend-mode: var(--ab-team-card-overlay-blend, normal);
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	> :not(.ab-team__popup) {
+		position: relative;
+		z-index: 1;
+	}
+
+	&:hover {
+		background: var(--ab-team-card-hover-bg, var(--ab-team-card-bg, transparent));
+		border-color: var(--ab-team-card-bd-color-hover, var(--ab-team-card-bd-color, currentcolor));
+		box-shadow: var(--ab-team-card-shadow-hover, var(--ab-team-card-shadow, none));
+	}
+}
+
+.ab-team.has-hover-lift .ab-team__card:hover {
+	transform: translateY(var(--ab-team-lift, 0));
+}
+
+.ab-team__photo {
+	position: relative;
+	flex: none;
+	overflow: hidden;
+	box-sizing: border-box;
+	width: min(100%, var(--ab-team-photo-width, var(--ab-team-d-photo, 96px)));
+	aspect-ratio: var(--ab-team-ratio, 1 / 1);
+	box-shadow: var(--ab-team-photo-shadow, none);
+
+	@include ab-edge("--ab-team-photo");
+	@include ab-radius("--ab-team-photo", var(--ab-team-d-radius, 999px));
+
+	a {
+		display: block;
+		height: 100%;
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		margin: 0;
+		object-fit: cover;
+	}
+}
+
+@include ab-photo-effects(".ab-team", ".ab-team__card", ".ab-team__photo");
+
+.ab-team__initials {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	height: 100%;
+	min-height: 96px;
+	color: var(--ab-team-initials-color, hsl(var(--ab-team-hue, 260) 45% 30%));
+	background: var(--ab-team-initials-bg, hsl(var(--ab-team-hue, 260) 55% 90%));
+
+	@include ab-type("--ab-team-initials", 1.75rem, 600, 1);
+
+	text-transform: var(--ab-team-initials-text-transform, uppercase);
+	text-align: center;
+}
+
+.ab-team__body {
+	display: flex;
+	flex-direction: column;
+	align-items: inherit;
+	gap: 6px;
+	min-width: 0;
+	max-width: 100%;
+	overflow-wrap: break-word;
+
+	> * {
+		max-width: 100%;
+		margin: 0;
+	}
+}
+
+.ab-team__name {
+	color: var(--ab-team-name-color, inherit);
+
+	@include ab-type("--ab-team-name", 1.25rem, 600, 1.3);
+
+	a {
+		color: inherit;
+		text-decoration: inherit;
+	}
+
+	&:hover {
+		color: var(--ab-team-name-color-hover, var(--ab-team-name-color, inherit));
+	}
+}
+
+.ab-team__role {
+	color: var(--ab-team-role-color, inherit);
+	background: var(--ab-team-role-bg, transparent);
+
+	@include ab-type("--ab-team-role", 0.9375rem, 500, 1.4);
+	@include ab-radius("--ab-team-role");
+	@include ab-pad("--ab-team-role");
+}
+
+.ab-team__caption {
+	color: var(--ab-team-caption-color, inherit);
+
+	@include ab-type("--ab-team-caption", 0.875rem, inherit, 1.4);
+}
+
+.ab-team__bio {
+	color: var(--ab-team-bio-color, inherit);
+
+	@include ab-type("--ab-team-bio", 0.9375rem, inherit, 1.6);
+}
+
+.ab-team__divider {
+	width: var(--ab-team-divider-width, 48px);
+	max-width: 100%;
+	height: var(--ab-team-divider-thickness, 2px);
+	background: var(--ab-team-divider-color, currentcolor);
+	opacity: 0.9;
+}
+
+/* ── Links ──────────────────────────────────────────────────────────────── */
+.ab-team__links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: var(--ab-team-card-items, var(--ab-team-d-items));
+	gap: var(--ab-team-links-gap, 8px);
+	padding: 0;
+	list-style: none;
+
+	li {
+		margin: 0;
+	}
+
+	a,
+	.ab-team__link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: var(--ab-team-links-size, 32px);
+		height: var(--ab-team-links-size, 32px);
+		color: var(--ab-team-links-color, inherit);
+		background: var(--ab-team-links-bg, transparent);
+		text-decoration: none;
+		transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+
+		@include ab-edge("--ab-team-links");
+		@include ab-radius("--ab-team-links", 8px);
+
+		&:hover {
+			color: var(--ab-team-links-color-hover, var(--ab-team-links-color, inherit));
+			background: var(--ab-team-links-bg-hover, var(--ab-team-links-bg, transparent));
+			border-color: var(--ab-team-links-bd-color-hover, var(--ab-team-links-bd-color, currentcolor));
+		}
+	}
+
+	svg {
+		width: var(--ab-team-links-icon-size, 18px);
+		height: var(--ab-team-links-icon-size, 18px);
+	}
+}
+
+.ab-team--brand .ab-team__links a,
+.ab-team--brand .ab-team__links .ab-team__link {
+	color: var(--ab-team-brand, var(--ab-team-links-color, inherit));
+}
+
+.ab-team__photo .ab-team__links {
+	position: absolute;
+	right: 0;
+	bottom: 8px;
+	left: 0;
+	z-index: 2;
+	justify-content: center;
+	margin: 0;
+
+	a,
+	.ab-team__link {
+		color: var(--ab-team-links-color, #18181b);
+		background: var(--ab-team-links-bg, #ffffffe6);
+	}
+}
+
+.ab-team--brand .ab-team__photo .ab-team__links a,
+.ab-team--brand .ab-team__photo .ab-team__links .ab-team__link {
+	color: var(--ab-team-brand, var(--ab-team-links-color, #18181b));
+}
+
+/* ── Photo at side ──────────────────────────────────────────────────────── */
+.ab-team--side {
+	--ab-team-d-align: left;
+	--ab-team-d-items: flex-start;
+
+	.ab-team__card {
+		flex-direction: row;
+		align-items: center;
+	}
+
+	&.ab-team--photo-end .ab-team__card {
+		flex-direction: row-reverse;
+		justify-content: space-between;
+	}
+
+	.ab-team__body {
+		align-items: var(--ab-team-card-items, flex-start);
+	}
+
+	// The editor stacks by its preview device, so it sets this class itself.
+	&.is-stacked {
+
+		@include ab-team-stacked;
+	}
+
+	&.ab-team--stack-tablet {
+
+		@media (max-width: 780px) {
+
+			@include ab-team-stacked;
+		}
+	}
+
+	&.ab-team--stack-mobile {
+
+		@media (max-width: 360px) {
+
+			@include ab-team-stacked;
+		}
+	}
+}
+
+/* ── Text over photo ────────────────────────────────────────────────────── */
+.ab-team--overlay {
+	--ab-team-d-align: left;
+	--ab-team-d-items: flex-start;
+	--ab-team-d-photo: 100%;
+	--ab-team-d-radius: 12px;
+
+	.ab-team__card {
+		display: grid;
+
+		> * {
+			grid-area: 1 / 1;
+		}
+	}
+
+	// The photo fills the card, so text taller than the photo's ratio stays on it.
+	.ab-team__photo {
+		align-self: stretch;
+		width: 100%;
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: var(--ab-team-overlay-bg, linear-gradient(transparent 35%, #000000b3));
+			pointer-events: none;
+		}
+	}
+
+	.ab-team__body {
+		align-self: end;
+		align-items: var(--ab-team-card-items, flex-start);
+		padding: 20px;
+		color: #fff;
+		pointer-events: none;
+
+		a,
+		button {
+			pointer-events: auto;
+		}
+	}
+}
+
+@media (hover: hover) {
+
+	.ab-team--overlay.ab-team--reveal {
+
+		.ab-team__body,
+		.ab-team__photo::after {
+			opacity: 0;
+			transition: opacity 0.3s ease;
+		}
+
+		.ab-team__card:hover .ab-team__body,
+		.ab-team__card:hover .ab-team__photo::after,
+		.ab-team__card:focus-within .ab-team__body,
+		.ab-team__card:focus-within .ab-team__photo::after {
+			opacity: 1;
+		}
+	}
+}
+
+/* ── Full bio popup ─────────────────────────────────────────────────────── */
+.ab-team__more,
+.ab-team__close {
+	display: none;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.ab-team__more {
+	color: var(--ab-team-more-color, inherit);
+
+	@include ab-type("--ab-team-more", 0.9375rem, 600, 1.4);
+
+	text-decoration: var(--ab-team-more-text-decoration, underline);
+
+	&:hover {
+		color: var(--ab-team-more-color-hover, var(--ab-team-more-color, inherit));
+	}
+}
+
+.ab-team__close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	width: 32px;
+	height: 32px;
+	color: inherit;
+	font-size: 24px;
+	line-height: 1;
+}
+
+// Browsers without the popover attribute show the bio in the card instead.
+@supports selector(:popover-open) {
+
+	.ab-team__more,
+	.ab-team__close {
+		display: inline-block;
+	}
+
+	.ab-team__popup {
+		box-sizing: border-box;
+		width: min(100vw - 32px, var(--ab-team-popup-width, 560px));
+		max-height: calc(100vh - 32px);
+		overflow: auto;
+		color: var(--ab-team-popup-color, #18181b);
+		background: var(--ab-team-popup-bg, #fff);
+		border: 0;
+		box-shadow: var(--ab-team-popup-shadow, 0 20px 60px #00000040);
+		text-align: left;
+
+		@include ab-radius("--ab-team-popup", 16px);
+		@include ab-pad("--ab-team-popup", 32px);
+
+		&::backdrop {
+			background: var(--ab-team-popup-backdrop, #00000080);
+		}
+	}
+}
+
+// The role's background hugs its text here, as it does on the card.
+.ab-team__popup .ab-team__role {
+	width: fit-content;
+}
+
+.ab-team__contact {
+	padding: 0;
+	list-style: none;
+
+	a {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: inherit;
+	}
+
+	svg {
+		width: 18px;
+		height: 18px;
+	}
+}

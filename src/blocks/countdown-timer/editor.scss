@@ -80,7 +80,7 @@
 	font-weight: 700;
 	line-height: 1;
 	font-variant-numeric: tabular-nums;
-	color: var(--ab-cd-digit-color, #333333);
+	color: var(--ab-cd-digit-color, #333);
 }
 
 // Label
@@ -89,7 +89,7 @@
 	letter-spacing: 1px;
 	margin-top: 8px;
 	font-weight: 500;
-	color: var(--ab-cd-label-color, #666666);
+	color: var(--ab-cd-label-color, #666);
 }
 
 // Expired state

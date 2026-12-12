@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "axiom-blocks/cta-content",
+	"version": "1.0.0",
+	"title": "CTA Content",
+	"category": "axiom-blocks",
+	"description": "The message part of a Call to Action. Holds any blocks.",
+	"textdomain": "axiom-blocks",
+	"icon": "text",
+	"parent": ["axiom-blocks/cta"],
+	"supports": {"html": false, "reusable": false},
+	"editorScript": "file:./index.js"
+}

@@ -67,7 +67,7 @@ final class ResendTransport {
 		return Mailer::attempt(
 			EmailSettings::ROUTE_RESEND,
 			false,
-			/* translators: 1: HTTP status code, 2: error text from Resend. */
+			// translators: 1: HTTP status code, 2: error text from Resend.
 			trim( sprintf( __( 'Resend returned HTTP %1$d. %2$s', 'axiom-blocks' ), $code, $details ) )
 		);
 	}

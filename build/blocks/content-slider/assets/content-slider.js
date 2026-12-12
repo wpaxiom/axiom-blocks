@@ -1,9 +1,9 @@
 /**
- * Slider — frontend behaviour (progressive enhancement).
+ * Slider: frontend behaviour (progressive enhancement).
  *
  * Slides render server-side as a plain track (first slide visible with JS off).
- * This script upgrades a slider to one of three effects — slide, fade, or
- * coverflow — with horizontal or vertical orientation, arrows, pagination
+ * This script upgrades a slider to one of three effects (slide, fade, or
+ * coverflow) with horizontal or vertical orientation, arrows, pagination
  * (dots / fraction / progress bar), autoplay + play-pause control, drag/swipe,
  * keyboard, slides-to-scroll, adaptive height, and an optional click-to-zoom
  * lightbox. Honours prefers-reduced-motion: autoplay and transitions are skipped.
@@ -56,9 +56,11 @@
 		if ( effect === 'fade' ) {
 			return 1;
 		}
+		/* eslint-disable @wordpress/no-unused-vars-before-return -- Cheap attribute reads. */
 		const d = Math.max( 1, attrNum( root, 'data-per-view', 1 ) );
 		const t = attrNum( root, 'data-per-view-tablet', 0 );
 		const m = attrNum( root, 'data-per-view-mobile', 0 );
+		/* eslint-enable @wordpress/no-unused-vars-before-return */
 		const w = window.innerWidth;
 		if ( w <= 600 ) {
 			return m > 0 ? m : 1;
@@ -156,7 +158,7 @@
 				const vh = heightPx( root ) || 400;
 				viewport.style.height = vh + 'px';
 				slideSize = ( vh - gap * ( perView - 1 ) ) / perView;
-				// flex-basis (not width) — the base CSS sets flex:0 0 100%,
+				// flex-basis (not width): the base CSS sets flex:0 0 100%,
 				// which would otherwise override an inline width/height.
 				slides.forEach( function ( s ) {
 					s.style.flex = '0 0 ' + slideSize + 'px';
@@ -342,6 +344,7 @@
 				pagWrap.appendChild( bar );
 			} else {
 				for ( let i = 0; i < pages; i++ ) {
+					// eslint-disable-next-line no-shadow -- Each dot keeps its own index.
 					( function ( i ) {
 						const dot = document.createElement( 'button' );
 						dot.type = 'button';

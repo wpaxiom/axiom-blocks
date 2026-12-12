@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared background builder — mirrors the JS getBackgroundVars in
+ * Shared background builder: mirrors the JS getBackgroundVars in
  * src/components/BackgroundControl.js. Given a block's attributes, an element
  * `prefix` ('' → bgType…, 'item' → itemBgType…) and the color attribute key
  * (which may be a legacy solid-color attr, e.g. 'itemBg'), returns the CSS
@@ -146,8 +146,8 @@ class Background {
 			return $attrs[ $k ] ?? null;
 		};
 
-		$vars = array();
-		$type = (string) ( $get( 'bgType' ) ?? '' );
+		$vars  = array();
+		$type  = (string) ( $get( 'bgType' ) ?? '' );
 		$image = $get( 'bgImage' );
 
 		if ( 'image' === $type && ! empty( $image['url'] ) ) {

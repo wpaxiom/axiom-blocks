@@ -80,6 +80,7 @@ export function Dashboard() {
 	const [ license, setLicense ] = useState( EMPTY_LICENSE );
 	const [ licenseLoading, setLicenseLoading ] = useState( PRO_ACTIVE );
 	const [ settings, setSettings ] = useState( DEFAULT_SETTINGS );
+	const [ aiAgents, setAiAgents ] = useState( DATA.aiAgents );
 
 	// Links to #email or #settings from inside the page switch tabs too.
 	useEffect( () => {
@@ -512,7 +513,7 @@ export function Dashboard() {
 							state={ onboarding }
 							blocks={ visibleBlocks.filter( isFree ) }
 							newPageUrl={ DATA.newPageUrl }
-							videoThumb={ DATA.videoThumb }
+							videosUrl={ DATA.videosUrl }
 							systemInfo={ DATA.systemInfo }
 							showToast={ showToast }
 						/>
@@ -775,6 +776,8 @@ export function Dashboard() {
 							onLicenseChange={ setLicense }
 							settings={ settings }
 							onSettingsChange={ setSettings }
+							aiAgents={ aiAgents }
+							onAiAgentsChange={ setAiAgents }
 							showToast={ showToast }
 						/>
 					) }

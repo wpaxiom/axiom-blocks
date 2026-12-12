@@ -1,8 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import {
-	useBlockProps,
-	RichText,
-} from '@wordpress/block-editor';
+import { useBlockProps, RichText } from '@wordpress/block-editor';
 import { PanelBody } from '@wordpress/components';
 import {
 	ABTextControl,
@@ -26,12 +23,7 @@ import { useIconNode } from '../../components/useCustomIcons';
 import metadata from './block.json';
 
 export function getButtonClasses( attributes ) {
-	const {
-		stylePreset,
-		sizePreset,
-		iconOnly,
-		hoverEffect,
-	} = attributes;
+	const { stylePreset, sizePreset, iconOnly, hoverEffect } = attributes;
 	return [
 		'ab-adv-btn',
 		`ab-adv-btn--${ stylePreset || 'fill' }`,
@@ -46,7 +38,6 @@ export function getButtonClasses( attributes ) {
 export function getButtonVars( attributes ) {
 	const {
 		textColor,
-		bgColor,
 		borderColor,
 		borderWidth,
 		borderStyle,
@@ -85,7 +76,13 @@ export function getButtonVars( attributes ) {
 		'--ab-advbtn-h-bw-right': hoverBorderRightWidth || undefined,
 		'--ab-advbtn-h-bw-bottom': hoverBorderBottomWidth || undefined,
 		'--ab-advbtn-h-bw-left': hoverBorderLeftWidth || undefined,
-		'--ab-advbtn-h-bs': ( hoverBorderTopWidth || hoverBorderRightWidth || hoverBorderBottomWidth || hoverBorderLeftWidth ) ? ( hoverBorderStyle || 'solid' ) : undefined,
+		'--ab-advbtn-h-bs':
+			hoverBorderTopWidth ||
+			hoverBorderRightWidth ||
+			hoverBorderBottomWidth ||
+			hoverBorderLeftWidth
+				? hoverBorderStyle || 'solid'
+				: undefined,
 		'--ab-advbtn-icon': iconSize || undefined,
 		'--ab-advbtn-icon-color': iconColor || undefined,
 		'--ab-advbtn-icon-h-color': iconColorHover || undefined,
@@ -243,25 +240,6 @@ function AdvancedButtonEdit( { attributes, setAttributes } ) {
 		icon,
 		iconPosition,
 		iconOnly,
-		stylePreset,
-		sizePreset,
-		textColor,
-		bgColor,
-		borderColor,
-		borderWidth,
-		borderStyle,
-		borderRadius,
-		hoverTextColor,
-		hoverBgColor,
-		hoverBorderColor,
-		hoverBorderTopWidth,
-		hoverBorderRightWidth,
-		hoverBorderBottomWidth,
-		hoverBorderLeftWidth,
-		hoverBorderStyle,
-		hoverEffect,
-		shadow,
-		hoverShadow,
 	} = attributes;
 
 	const resolveIcon = useIconNode();
@@ -270,7 +248,7 @@ function AdvancedButtonEdit( { attributes, setAttributes } ) {
 	const device = useDeviceType();
 	const buttonAlign =
 		resolveResponsive( attributes, 'buttonAlign', device ) || '';
-	// Block Spacing (padding + margin) lives on the wrapper — space AROUND the
+	// Block Spacing (padding + margin) lives on the wrapper: space AROUND the
 	// button; the button's own internal padding is `buttonPadding` (below).
 	const wrapSpacing = useSpacingStyle( attributes );
 	const blockProps = useBlockProps( {
@@ -304,6 +282,12 @@ function AdvancedButtonEdit( { attributes, setAttributes } ) {
 			prefix: 'hover',
 			varPrefix: '--ab-advbtn-h',
 		} ),
+		...( ! attributes.bgType &&
+			attributes.bgColor && { '--ab-advbtn-bg': attributes.bgColor } ),
+		...( ! attributes.hoverBgType &&
+			attributes.hoverBgColor && {
+				'--ab-advbtn-h-bg': attributes.hoverBgColor,
+			} ),
 		...( btnPad.paddingTop && { paddingTop: btnPad.paddingTop } ),
 		...( btnPad.paddingRight && { paddingRight: btnPad.paddingRight } ),
 		...( btnPad.paddingBottom && { paddingBottom: btnPad.paddingBottom } ),
@@ -349,9 +333,7 @@ function AdvancedButtonEdit( { attributes, setAttributes } ) {
 				<ABToggleControl
 					label={ __( 'Sub-caption', 'axiom-blocks' ) }
 					checked={ !! showSubCaption }
-					onChange={ ( v ) =>
-						setAttributes( { showSubCaption: v } )
-					}
+					onChange={ ( v ) => setAttributes( { showSubCaption: v } ) }
 					help={ __(
 						'Adds a smaller second text line inside the button.',
 						'axiom-blocks'
@@ -386,17 +368,12 @@ function AdvancedButtonEdit( { attributes, setAttributes } ) {
 						<ABTextControl
 							label={ __( 'URL', 'axiom-blocks' ) }
 							value={ url }
-							onChange={ ( v ) =>
-								setAttributes( { url: v } )
-							}
+							onChange={ ( v ) => setAttributes( { url: v } ) }
 							placeholder="https://"
 							type="url"
 						/>
 						<ABToggleControl
-							label={ __(
-								'Open in new tab',
-								'axiom-blocks'
-							) }
+							label={ __( 'Open in new tab', 'axiom-blocks' ) }
 							checked={ !! opensInNewTab }
 							onChange={ ( v ) =>
 								setAttributes( { opensInNewTab: v } )
@@ -597,6 +574,7 @@ export const AdvancedButton = {
 						.filter( Boolean )
 						.join( ' ' ) || undefined;
 				inner = (
+					// eslint-disable-next-line react/jsx-no-target-blank -- rel is built above and adds noopener noreferrer for new tabs.
 					<a
 						className="ab-adv-btn"
 						href={ url || '#' }

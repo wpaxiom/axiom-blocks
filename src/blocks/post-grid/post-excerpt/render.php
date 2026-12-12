@@ -1,6 +1,6 @@
 <?php
 /**
- * Post Excerpt — frontend render.
+ * Post Excerpt: frontend render.
  *
  * `postId` arrives as render context from Post Card, or from core/post-template
  * inside a core Query Loop. Falls back to the current post.
@@ -32,7 +32,7 @@ if ( ! $axiom_blocks_post || post_password_required( $axiom_blocks_post ) ) {
 	return;
 }
 
-/* Prefer the authored excerpt; fall back to the content, as core does. */
+// Prefer the authored excerpt; fall back to the content, as core does.
 $axiom_blocks_raw = has_excerpt( $axiom_blocks_post_id )
 	? get_the_excerpt( $axiom_blocks_post_id )
 	: wp_strip_all_tags( strip_shortcodes( $axiom_blocks_post->post_content ) );
@@ -46,7 +46,7 @@ $axiom_blocks_len       = max( 1, (int) ( $axiom_blocks_a['excerptLength'] ?? 20
 $axiom_blocks_indicator = (string) ( $axiom_blocks_a['indicator'] ?? '…' );
 $axiom_blocks_text      = wp_trim_words( $axiom_blocks_raw, $axiom_blocks_len, $axiom_blocks_indicator );
 
-/* ── Styles ───────────────────────────────────────────────────────────────── */
+// ── Styles ─────────────────────────────────────────────────────────────────
 $axiom_blocks_style_parts = array();
 if ( ! empty( $axiom_blocks_a['excerptColor'] ) ) {
 	$axiom_blocks_style_parts[] = '--ab-pc-excerpt-color: ' . $axiom_blocks_a['excerptColor'];

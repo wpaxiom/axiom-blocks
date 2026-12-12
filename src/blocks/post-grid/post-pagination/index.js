@@ -10,6 +10,7 @@ import { ABInspectorGroups } from '../../../components/ABInspectorGroups';
 import { useTypographyStyle } from '../../../components/TypographyPanel';
 import { useSpacingStyle } from '../../../components/SpacingPanel';
 import { BlockIcon } from '../../../blockIcons';
+import { boxVars } from '../boxVars';
 
 const TYPES = [
 	{ label: __( 'None', 'axiom-blocks' ), value: 'none' },
@@ -84,9 +85,6 @@ function PostPaginationEdit( { attributes, setAttributes } ) {
 		loadMoreLabel,
 		midSize,
 		pagAlign,
-		pagColor,
-		pagBg,
-		pagGap,
 	} = attributes;
 
 	const typographyStyle = useTypographyStyle( attributes, '' );
@@ -99,9 +97,22 @@ function PostPaginationEdit( { attributes, setAttributes } ) {
 		style: {
 			...typographyStyle,
 			...spacingStyle,
-			'--ab-pg-pag-color': pagColor || undefined,
-			'--ab-pg-pag-bg': pagBg || undefined,
-			'--ab-pg-pag-gap': pagGap || undefined,
+			...boxVars( attributes, {
+				attr: 'pag',
+				cssVar: '--ab-pg-pag',
+				pairs: {
+					'--ab-pg-pag-color': 'pagColor',
+					'--ab-pg-pag-color-h': 'pagColorHover',
+					'--ab-pg-pag-color-a': 'pagColorActive',
+					'--ab-pg-pag-bg': 'pagBg',
+					'--ab-pg-pag-bg-h': 'pagBgHover',
+					'--ab-pg-pag-bg-a': 'pagBgActive',
+					'--ab-pg-pag-bc': 'pagBorderColor',
+					'--ab-pg-pag-bc-h': 'pagBorderColorHover',
+					'--ab-pg-pag-bc-a': 'pagBorderColorActive',
+					'--ab-pg-pag-gap': 'pagGap',
+				},
+			} ),
 			'--ab-pg-pag-justify':
 				{ left: 'flex-start', center: 'center', right: 'flex-end' }[
 					pagAlign || 'center'

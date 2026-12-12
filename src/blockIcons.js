@@ -836,6 +836,34 @@ export const BLOCK_ICONS = {
 			<path d="M3 18h.01" />
 		</>
 	),
+	team: (
+		<>
+			<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+			<circle cx="9" cy="7" r="4" />
+			<path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+			<path d="M16 3.13a4 4 0 0 1 0 7.75" />
+		</>
+	),
+	'team-member': (
+		<>
+			<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+			<circle cx="12" cy="7" r="4" />
+		</>
+	),
+	cta: (
+		<>
+			<rect x="3" y="4" width="18" height="16" rx="2" />
+			<path d="M7 9h10" />
+			<rect x="8" y="13" width="8" height="3" rx="1" />
+		</>
+	),
+	'cta-content': (
+		<>
+			<rect x="3" y="4" width="18" height="16" rx="2" />
+			<path d="M7 10h10" />
+			<path d="M7 14h6" />
+		</>
+	),
 	'social-share': (
 		<>
 			<circle cx="18" cy="5" r="3" />

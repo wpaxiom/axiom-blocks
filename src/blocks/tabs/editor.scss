@@ -205,6 +205,7 @@
    Scoped under .ab-icon-picker-popover so the Tab block's picker styles never
    leak onto the shared IconControl/IconPicker, which reuse the same classes. */
 .ab-icon-picker-popover {
+
 	.components-popover__content {
 		width: 280px;
 		border-radius: 8px;

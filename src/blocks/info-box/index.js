@@ -5,10 +5,7 @@ import {
 	InnerBlocks,
 } from '@wordpress/block-editor';
 import { PanelBody } from '@wordpress/components';
-import {
-	ABSelectControl,
-	ABRangeControl,
-} from '../../components/ABControls';
+import { ABSelectControl, ABRangeControl } from '../../components/ABControls';
 import { useSpacingStyle } from '../../components/SpacingPanel';
 import { ABInspectorGroups } from '../../components/ABInspectorGroups';
 import { getBackgroundVars } from '../../components/BackgroundControl';
@@ -118,9 +115,17 @@ const DESIGN = {
 				colorKey: 'borderColor',
 				max: 12,
 			},
-			radius: { keys: IBOX_RADIUS, legacyRadius: 'borderRadius', max: 48 },
+			radius: {
+				keys: IBOX_RADIUS,
+				legacyRadius: 'borderRadius',
+				max: 48,
+			},
 			shadow: { bind: 'boxShadowCustom' },
-			size: { panel: true, prefix: 'card', label: __( 'Size', 'axiom-blocks' ) },
+			size: {
+				panel: true,
+				prefix: 'card',
+				label: __( 'Size', 'axiom-blocks' ),
+			},
 			ranges: [
 				{
 					bind: 'hoverLift',
@@ -128,6 +133,7 @@ const DESIGN = {
 					min: 0,
 					max: 24,
 					default: 0,
+					numeric: true,
 				},
 			],
 		},
@@ -187,7 +193,9 @@ export function getInfoBoxVars( attributes ) {
 		} ),
 		// Border — per-side widths fall back to the legacy single `borderWidth`.
 		'--ab-ibox-bc': borderColor || undefined,
-		'--ab-ibox-bs': anyBw ? borderStyle || 'solid' : borderStyle || undefined,
+		'--ab-ibox-bs': anyBw
+			? borderStyle || 'solid'
+			: borderStyle || undefined,
 		'--ab-ibox-bw-top': borderTopWidth || borderWidth || undefined,
 		'--ab-ibox-bw-right': borderRightWidth || borderWidth || undefined,
 		'--ab-ibox-bw-bottom': borderBottomWidth || borderWidth || undefined,
@@ -234,7 +242,11 @@ function InfoBoxEdit( { attributes, setAttributes } ) {
 			// Size (L5) — width/min-height as vars; max-width inline-only so an
 			// unset value inherits the layout width (core's constrained-width
 			// rule), not a static `none`. ResponsiveProps adds the media rules.
-			'--ab-ibox-w': responsiveVarValue( attributes, 'cardWidth', device ),
+			'--ab-ibox-w': responsiveVarValue(
+				attributes,
+				'cardWidth',
+				device
+			),
 			maxWidth:
 				responsiveVarValue( attributes, 'cardMaxWidth', device ) ||
 				undefined,
@@ -263,7 +275,10 @@ function InfoBoxEdit( { attributes, setAttributes } ) {
 	} );
 
 	const leading = (
-		<PanelBody title={ __( 'Layout', 'axiom-blocks' ) } initialOpen={ true }>
+		<PanelBody
+			title={ __( 'Layout', 'axiom-blocks' ) }
+			initialOpen={ true }
+		>
 			<ABSelectControl
 				label={ __( 'Direction', 'axiom-blocks' ) }
 				value={ direction }

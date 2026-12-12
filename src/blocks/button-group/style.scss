@@ -22,6 +22,7 @@
 	}
 
 	&:not(.is-vertical) {
+
 		&.is-justify-center {
 			justify-content: center;
 		}
@@ -36,6 +37,7 @@
 	}
 
 	@media (max-width: 600px) {
+
 		&.is-stack-mobile:not(.is-vertical) {
 			flex-direction: column;
 			align-items: stretch;

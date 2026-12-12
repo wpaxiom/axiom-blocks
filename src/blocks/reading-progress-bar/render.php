@@ -14,8 +14,8 @@ use AxiomBlocks\Blocks\Background;
 use AxiomBlocks\Blocks\Responsive;
 use AxiomBlocks\Frontend\ResponsiveStyles;
 
-$axiom_blocks_position = $attributes['position'] ?? 'top';
-$axiom_blocks_height   = $attributes['height'] ?? '4px';
+$axiom_blocks_position         = $attributes['position'] ?? 'top';
+$axiom_blocks_height           = $attributes['height'] ?? '4px';
 $axiom_blocks_background_color = $attributes['backgroundColor'] ?? '#e5e7eb';
 $axiom_blocks_show_track       = isset( $attributes['showTrack'] ) ? (bool) $attributes['showTrack'] : true;
 $axiom_blocks_z_index          = isset( $attributes['zIndex'] ) ? (int) $attributes['zIndex'] : 9999;
@@ -26,14 +26,14 @@ $axiom_blocks_fill = Background::value( $attributes, 'bar', 'color' );
 
 $axiom_blocks_position = in_array( $axiom_blocks_position, array( 'top', 'bottom' ), true ) ? $axiom_blocks_position : 'top';
 
-$axiom_blocks_height_map   = array( 'height' => 'height' );
+$axiom_blocks_height_map       = array( 'height' => 'height' );
 $axiom_blocks_responsive_class = '';
 if ( Responsive::has_overrides( $attributes, $axiom_blocks_height_map ) ) {
 	$axiom_blocks_responsive_class = Responsive::instance_class( $attributes, $axiom_blocks_height_map );
 	ResponsiveStyles::add( Responsive::css( $axiom_blocks_responsive_class, $attributes, $axiom_blocks_height_map ) );
 }
 
-// Wrapper attributes — assemble id/class/style from block supports + our own values.
+// Wrapper attributes: assemble id/class/style from block supports + our own values.
 $axiom_blocks_block_supports = WP_Block_Supports::get_instance()->apply_block_supports();
 
 $axiom_blocks_classes = array(
@@ -66,7 +66,7 @@ $axiom_blocks_style_parts = array_filter(
 		$axiom_blocks_wrapper_decls,
 	)
 );
-$axiom_blocks_style_attr = safecss_filter_attr( implode( '; ', $axiom_blocks_style_parts ) );
+$axiom_blocks_style_attr  = safecss_filter_attr( implode( '; ', $axiom_blocks_style_parts ) );
 
 $axiom_blocks_id_attr = $axiom_blocks_block_supports['id'] ?? '';
 

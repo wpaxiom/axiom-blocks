@@ -16,7 +16,7 @@
 	--ab-ibox-gap: 16px;
 	--ab-ibox-bg: transparent;
 	--ab-ibox-bc: transparent;
-	--ab-ibox-bw: 0px;
+	--ab-ibox-bw: 0;
 	--ab-ibox-radius: 12px;
 
 	position: relative;
@@ -118,6 +118,7 @@
 }
 
 /* ── Shadow presets ─────────────────────────────────────────────────────── */
+
 /* Vars (not direct box-shadow) so a custom inline --ab-ibox-shadow wins. */
 .ab-ibox.has-shadow-sm {
 	--ab-ibox-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);

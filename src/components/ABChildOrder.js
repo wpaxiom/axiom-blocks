@@ -25,9 +25,7 @@ export function ABChildOrder( { attributes, setAttributes } ) {
 						'axiom-blocks'
 					) }
 					value={
-						value === '' || value == null
-							? inherited || 0
-							: value
+						value === '' || value == null ? inherited || 0 : value
 					}
 					onChange={ ( v ) => setValue( v ?? 0 ) }
 					min={ -10 }

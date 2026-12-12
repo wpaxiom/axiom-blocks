@@ -34,11 +34,11 @@ if ( ! isset( $axiom_blocks_shape_paths[ $axiom_blocks_shape ] ) ) {
 
 $axiom_blocks_shape_path = $axiom_blocks_shape_paths[ $axiom_blocks_shape ];
 
-/* ── Gradient fill ─────────────────────────────────────────────────────────────
-   The shape is an SVG `<path fill>`, which no CSS gradient can paint, so the
-   Fill background's gradient attrs become an SVG paint server instead. Mirrors
-   src/blocks/shape-divider/gradient.js — keep the two in step. Flat colors keep
-   the shipped `fill="#rrggbb"` and emit no <defs> at all. */
+// ── Gradient fill ─────────────────────────────────────────────────────────────
+// The shape is an SVG `<path fill>`, which no CSS gradient can paint, so the
+// Fill background's gradient attrs become an SVG paint server instead. Mirrors
+// src/blocks/shape-divider/gradient.js, keep the two in step. Flat colors keep
+// the shipped `fill="#rrggbb"` and emit no <defs> at all.
 $axiom_blocks_gradient_defs = '';
 $axiom_blocks_fill          = $axiom_blocks_color;
 
@@ -102,7 +102,7 @@ if ( 'gradient' === ( $attributes['shapeBgType'] ?? '' ) ) {
 			);
 		} else {
 			// CSS angles run clockwise from "to top"; SVG wants a vector in the
-			// 0–1 object bounding box, y pointing down.
+			// 0 to 1 object bounding box, y pointing down.
 			$axiom_blocks_rad = ( (float) ( $attributes['shapeBgGradAngle'] ?? 90 ) ) * M_PI / 180;
 			$axiom_blocks_dx  = sin( $axiom_blocks_rad ) / 2;
 			$axiom_blocks_dy  = cos( $axiom_blocks_rad ) / 2;
@@ -124,10 +124,10 @@ if ( 'gradient' === ( $attributes['shapeBgType'] ?? '' ) ) {
 
 $axiom_blocks_path_transform = '';
 if ( $axiom_blocks_flip_horizontal || $axiom_blocks_flip_vertical ) {
-	$axiom_blocks_sx = $axiom_blocks_flip_horizontal ? -1 : 1;
-	$axiom_blocks_sy = $axiom_blocks_flip_vertical   ? -1 : 1;
-	$axiom_blocks_tx = $axiom_blocks_flip_horizontal ? 1200 : 0;
-	$axiom_blocks_ty = $axiom_blocks_flip_vertical   ? 120 : 0;
+	$axiom_blocks_sx             = $axiom_blocks_flip_horizontal ? -1 : 1;
+	$axiom_blocks_sy             = $axiom_blocks_flip_vertical ? -1 : 1;
+	$axiom_blocks_tx             = $axiom_blocks_flip_horizontal ? 1200 : 0;
+	$axiom_blocks_ty             = $axiom_blocks_flip_vertical ? 120 : 0;
 	$axiom_blocks_path_transform = sprintf(
 		' transform="matrix(%d 0 0 %d %d %d)"',
 		$axiom_blocks_sx,
@@ -137,7 +137,7 @@ if ( $axiom_blocks_flip_horizontal || $axiom_blocks_flip_vertical ) {
 	);
 }
 
-// Wrapper attributes — assemble id/class/style from block supports + our own values.
+// Wrapper attributes: assemble id/class/style from block supports + our own values.
 $axiom_blocks_spacing_style  = Spacing::inline_style( $attributes );
 $axiom_blocks_block_supports = WP_Block_Supports::get_instance()->apply_block_supports();
 

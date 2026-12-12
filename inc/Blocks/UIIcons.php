@@ -1,6 +1,6 @@
 <?php
 /**
- * UI Icons — server-side mirror of src/uiIcons.js.
+ * UI Icons: server-side mirror of src/uiIcons.js.
  *
  * Resolves a library icon slug to a safe inline SVG string for block render.php
  * files. Keep entries in sync with src/uiIcons.js (same slug, same paths).
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * UI Icons utility class — server-side mirror of src/uiIcons.js.
+ * UI Icons utility class: server-side mirror of src/uiIcons.js.
  *
  * Resolves a library icon slug to a safe inline SVG string for block render.php
  * files. Keep entries in sync with src/uiIcons.js (same slug, same paths).
@@ -70,7 +70,7 @@ class UIIcons {
 
 	/**
 	 * Render a library icon as inline SVG. Returns empty string for unknown slugs.
-	 * Output is composed entirely of trusted constants — safe to echo unescaped.
+	 * Output is composed entirely of trusted constants, safe to echo unescaped.
 	 *
 	 * @param string $slug Icon slug.
 	 * @param int    $size Icon size in pixels.

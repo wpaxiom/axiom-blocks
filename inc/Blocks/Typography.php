@@ -1,6 +1,6 @@
 <?php
 /**
- * Typography helper — shared font/size/spacing/align attribute handling.
+ * Typography helper: shared font/size/spacing/align attribute handling.
  *
  * Supports a `prefix` so a single block can carry multiple typography groups
  * (e.g. heading, name, price). Pass the same prefix on the JS side.
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Typography helper class — shared font/size/spacing/align attribute handling.
+ * Typography helper class: shared font/size/spacing/align attribute handling.
  *
  * Supports a `prefix` so a single block can carry multiple typography groups
  * (e.g. heading, name, price). Pass the same prefix on the JS side.
@@ -42,7 +42,7 @@ class Typography {
 	);
 
 	/**
-	 * Apply prefix to an attribute key — e.g. ('heading', 'fontFamily') → 'headingFontFamily'.
+	 * Apply prefix to an attribute key: e.g. ('heading', 'fontFamily') → 'headingFontFamily'.
 	 *
 	 * @param string $prefix Attribute prefix.
 	 * @param string $attr   Attribute key.
@@ -68,7 +68,7 @@ class Typography {
 		foreach ( self::MAP as $css => $attr ) {
 			$key = self::key( $prefix, $attr );
 			if ( ! empty( $attributes[ $key ] ) ) {
-				// Return raw CSS values — escaping happens at the echo site
+				// Return raw CSS values: escaping happens at the echo site
 				// (safecss_filter_attr and/or esc_attr). Pre-escaping here turns a
 				// quoted font-family (e.g. "Courier New") into &quot; entities, whose
 				// trailing ';' then breaks safecss_filter_attr's declaration parsing.

@@ -1,9 +1,9 @@
 <?php
 /**
- * Free Shipping Progress — shared helpers.
+ * Free Shipping Progress: shared helpers.
  *
  * Threshold detection (auto vs override), cart subtotal snapshot, and message
- * formatting — used by both render.php and the REST endpoint so the visible
+ * formatting: used by both render.php and the REST endpoint so the visible
  * value never drifts between first paint and live re-renders.
  *
  * @package AxiomBlocks\Blocks\FreeShippingProgress
@@ -87,7 +87,7 @@ class Helper {
 	}
 
 	/**
-	 * Cart subtotal — explicitly excluding tax and shipping. Matches what the
+	 * Cart subtotal: explicitly excluding tax and shipping. Matches what the
 	 * customer sees as the line-item subtotal at the cart, regardless of how
 	 * the store displays prices.
 	 */
@@ -101,7 +101,7 @@ class Helper {
 
 	/**
 	 * Build the live snapshot used by both first paint and the REST endpoint.
-	 * Returns a structured array — never echoes anything.
+	 * Returns a structured array: never echoes anything.
 	 *
 	 * @param array $attrs Block attributes.
 	 * @return array{

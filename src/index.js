@@ -71,6 +71,10 @@ import { ContactFormHidden } from './blocks/contact-form/contact-form-hidden';
 import { ContactFormGroup } from './blocks/contact-form/contact-form-group';
 import { ContactFormSubmit } from './blocks/contact-form/contact-form-submit';
 import { SocialShare } from './blocks/social-share';
+import { Cta } from './blocks/cta';
+import { Team } from './blocks/team';
+import { TeamMember } from './blocks/team/team-member';
+import { CtaContent } from './blocks/cta/cta-content';
 
 // Import styles
 import './style.scss';
@@ -235,6 +239,10 @@ const blocks = [
 	ContactFormGroup,
 	ContactFormSubmit,
 	SocialShare,
+	Cta,
+	CtaContent,
+	Team,
+	TeamMember,
 ];
 
 /**

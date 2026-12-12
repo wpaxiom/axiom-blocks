@@ -1,6 +1,6 @@
 <?php
 /**
- * Post Card — frontend render. The card box around one post's inner blocks.
+ * Post Card: frontend render. The card box around one post's inner blocks.
  *
  * `postId` / `postType` arrive as render context from the parent Post Grid and
  * flow on to every descendant that declares them in `usesContext`, which is why
@@ -41,9 +41,9 @@ if ( ! empty( $axiom_blocks_a['className'] ) ) {
 }
 $axiom_blocks_class_attr = trim( implode( ' ', array_filter( $axiom_blocks_classes ) ) );
 
-/* Card box — mirrors cardVars() in index.js. Every var is emitted only when the
-   author set it, so an untouched card renders exactly as it did before these
-   controls existed. */
+// Card box: mirrors cardVars() in index.js. Every var is emitted only when the
+// author set it, so an untouched card renders exactly as it did before these
+// controls existed.
 $axiom_blocks_style_parts = array();
 
 $axiom_blocks_card_bg = Background::value( $axiom_blocks_a, 'card', 'cardBg' );

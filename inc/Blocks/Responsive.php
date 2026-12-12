@@ -1,6 +1,6 @@
 <?php
 /**
- * Responsive helper — emits per-breakpoint CSS for responsive controls.
+ * Responsive helper: emits per-breakpoint CSS for responsive controls.
  *
  * Matches WordPress's native device preview exactly (core `use-resize-canvas`):
  * Tablet canvas = 780px, Mobile canvas = 360px. Per-device values are applied via
@@ -72,7 +72,7 @@ class Responsive {
 	}
 
 	/**
-	 * Compose a prefixed, camelCase attribute key — ('heading','fontSize') =>
+	 * Compose a prefixed, camelCase attribute key, ('heading','fontSize') =>
 	 * 'headingFontSize'; ('', 'fontSize') => 'fontSize'.
 	 *
 	 * @param string $prefix Group prefix ('' for none).
@@ -107,9 +107,9 @@ class Responsive {
 			$tablet_decl = '';
 			$mobile_decl = '';
 			foreach ( $map as $css_prop => $suffix ) {
-				$base_key    = self::prefixed( $prefix, $suffix );
-				$tablet_val  = self::diff_value( $attributes, $base_key, 'Tablet' );
-				$mobile_val  = self::diff_value( $attributes, $base_key, 'Mobile' );
+				$base_key   = self::prefixed( $prefix, $suffix );
+				$tablet_val = self::diff_value( $attributes, $base_key, 'Tablet' );
+				$mobile_val = self::diff_value( $attributes, $base_key, 'Mobile' );
 				if ( null !== $tablet_val ) {
 					$tablet_decl .= $css_prop . ':' . $tablet_val . ' !important;';
 				}
@@ -181,7 +181,7 @@ class Responsive {
 	/**
 	 * Build the raw responsive CSS for a block instance's Tablet/Mobile overrides.
 	 *
-	 * Returns CSS text only (no <style> tag) — it is delivered via
+	 * Returns CSS text only (no <style> tag): it is delivered via
 	 * wp_add_inline_style() (see Frontend\ResponsiveStyles), never echoed, so
 	 * Plugin Check stays happy.
 	 *
@@ -218,7 +218,7 @@ class Responsive {
 		$parts = array();
 		foreach ( $map as $base_key ) {
 			// Desktop included: the diff-filter compares against it, so it affects
-			// the emitted CSS — two blocks must not share a class unless all three
+			// the emitted CSS, two blocks must not share a class unless all three
 			// values match for every property.
 			foreach ( array( '', 'Tablet', 'Mobile' ) as $device ) {
 				$parts[] = (string) ( $attributes[ $base_key . $device ] ?? '' );
@@ -285,7 +285,7 @@ class Responsive {
 			}
 		}
 
-		$css = '';
+		$css  = '';
 		$css .= self::wrap_media( self::TABLET_MAX, $tablet );
 		$css .= self::wrap_media( self::MOBILE_MAX, $mobile );
 		return $css;
@@ -329,15 +329,15 @@ class Responsive {
 	 * Wrap per-selector declaration lists in a max-width media query.
 	 *
 	 * @param int   $max_width Breakpoint.
-	 * @param array $byScoped  selector => string[] declarations.
+	 * @param array $by_scoped  selector => string[] declarations.
 	 * @return string
 	 */
-	private static function wrap_media( int $max_width, array $byScoped ): string {
-		if ( empty( $byScoped ) ) {
+	private static function wrap_media( int $max_width, array $by_scoped ): string {
+		if ( empty( $by_scoped ) ) {
 			return '';
 		}
 		$rules = '';
-		foreach ( $byScoped as $scoped => $declarations ) {
+		foreach ( $by_scoped as $scoped => $declarations ) {
 			$rules .= $scoped . '{' . implode( '', $declarations ) . '}';
 		}
 		return '@media (max-width:' . $max_width . 'px){' . $rules . '}';

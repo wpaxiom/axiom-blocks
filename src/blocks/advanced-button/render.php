@@ -1,6 +1,6 @@
 <?php
 /**
- * Advanced Button — frontend render.
+ * Advanced Button: frontend render.
  *
  * @package AxiomBlocks
  * @var array    $attributes
@@ -36,9 +36,9 @@ $axiom_blocks_icon_position = 'left' === ( $axiom_blocks_a['iconPosition'] ?? 'r
 $axiom_blocks_icon_gap      = (string) ( $axiom_blocks_a['iconGap'] ?? '' );
 $axiom_blocks_icon_only     = ! empty( $axiom_blocks_a['iconOnly'] );
 
-$axiom_blocks_style_preset  = (string) ( $axiom_blocks_a['stylePreset'] ?? 'fill' );
-$axiom_blocks_size_preset   = (string) ( $axiom_blocks_a['sizePreset'] ?? 'md' );
-$axiom_blocks_align         = (string) ( $axiom_blocks_a['buttonAlign'] ?? '' );
+$axiom_blocks_style_preset = (string) ( $axiom_blocks_a['stylePreset'] ?? 'fill' );
+$axiom_blocks_size_preset  = (string) ( $axiom_blocks_a['sizePreset'] ?? 'md' );
+$axiom_blocks_align        = (string) ( $axiom_blocks_a['buttonAlign'] ?? '' );
 
 $axiom_blocks_hover_effect = (string) ( $axiom_blocks_a['hoverEffect'] ?? 'none' );
 $axiom_blocks_shadow       = (string) ( $axiom_blocks_a['shadow'] ?? 'none' );
@@ -46,8 +46,8 @@ $axiom_blocks_hover_shadow = (string) ( $axiom_blocks_a['hoverShadow'] ?? '' );
 
 $axiom_blocks_icon_svg = '' !== $axiom_blocks_icon ? Icons::get( $axiom_blocks_icon ) : '';
 
-/* Shadow resolution — matches LEGACY_SHADOWS in index.js. Shorthand values
-   (sm / md / lg) must be expanded to real CSS; raw shadow strings pass through. */
+// Shadow resolution: matches LEGACY_SHADOWS in index.js. Shorthand values
+// (sm / md / lg) must be expanded to real CSS; raw shadow strings pass through.
 $axiom_blocks_legacy_shadows = array(
 	'none' => '',
 	''     => '',
@@ -73,22 +73,22 @@ if ( $axiom_blocks_icon_only && '' !== $axiom_blocks_icon_svg ) {
 if ( 'none' !== $axiom_blocks_hover_effect && '' !== $axiom_blocks_hover_effect ) {
 	$axiom_blocks_classes[] = 'ab-advfx-' . sanitize_html_class( $axiom_blocks_hover_effect );
 }
-/* Shadow: resolve shorthand (sm/md/lg) → real CSS, emit as vars consumed by style.scss. */
-$axiom_blocks_resolved_shadow = $axiom_blocks_resolve_shadow( $axiom_blocks_shadow );
+// Shadow: resolve shorthand (sm/md/lg) → real CSS, emit as vars consumed by style.scss.
+$axiom_blocks_resolved_shadow   = $axiom_blocks_resolve_shadow( $axiom_blocks_shadow );
 $axiom_blocks_resolved_h_shadow = $axiom_blocks_resolve_shadow( $axiom_blocks_hover_shadow );
 
 $axiom_blocks_style_parts = array();
 
 $axiom_blocks_var_map = array(
-	'--ab-advbtn-color'   => 'textColor',
-	'--ab-advbtn-bc'      => 'borderColor',
-	'--ab-advbtn-h-color' => 'hoverTextColor',
-	'--ab-advbtn-h-bc'    => 'hoverBorderColor',
-	'--ab-advbtn-h-bw-top'    => 'hoverBorderTopWidth',
-	'--ab-advbtn-h-bw-right'  => 'hoverBorderRightWidth',
-	'--ab-advbtn-h-bw-bottom' => 'hoverBorderBottomWidth',
-	'--ab-advbtn-h-bw-left'   => 'hoverBorderLeftWidth',
-	'--ab-advbtn-icon'    => 'iconSize',
+	'--ab-advbtn-color'        => 'textColor',
+	'--ab-advbtn-bc'           => 'borderColor',
+	'--ab-advbtn-h-color'      => 'hoverTextColor',
+	'--ab-advbtn-h-bc'         => 'hoverBorderColor',
+	'--ab-advbtn-h-bw-top'     => 'hoverBorderTopWidth',
+	'--ab-advbtn-h-bw-right'   => 'hoverBorderRightWidth',
+	'--ab-advbtn-h-bw-bottom'  => 'hoverBorderBottomWidth',
+	'--ab-advbtn-h-bw-left'    => 'hoverBorderLeftWidth',
+	'--ab-advbtn-icon'         => 'iconSize',
 	'--ab-advbtn-icon-color'   => 'iconColor',
 	'--ab-advbtn-icon-h-color' => 'iconColorHover',
 );
@@ -98,7 +98,7 @@ foreach ( $axiom_blocks_var_map as $axiom_blocks_css_var => $axiom_blocks_attr_k
 	}
 }
 
-/* Shadow vars — consumed by style.scss box-shadow: var(--ab-advbtn-shadow). */
+// Shadow vars: consumed by style.scss box-shadow: var(--ab-advbtn-shadow).
 if ( '' !== $axiom_blocks_resolved_shadow ) {
 	$axiom_blocks_style_parts[] = '--ab-advbtn-shadow: ' . $axiom_blocks_resolved_shadow;
 }
@@ -106,39 +106,41 @@ if ( '' !== $axiom_blocks_resolved_h_shadow ) {
 	$axiom_blocks_style_parts[] = '--ab-advbtn-h-shadow: ' . $axiom_blocks_resolved_h_shadow;
 }
 
-/* Individual border widths (non-hover) — fall back to legacy borderWidth for
-   each side, matching editor's getButtonVars(). This prevents style.scss's
-   var(--ab-advbtn-bw-*, 0) from overriding the legacy inline border-width. */
+// Individual border widths (non-hover): fall back to legacy borderWidth for
+// each side, matching editor's getButtonVars(). This prevents style.scss's
+// var(--ab-advbtn-bw-*, 0) from overriding the legacy inline border-width.
 $axiom_blocks_bw_fallback = $axiom_blocks_a['borderWidth'] ?? '';
-$axiom_blocks_bw_sides   = array( 'top', 'right', 'bottom', 'left' );
+$axiom_blocks_bw_sides    = array( 'top', 'right', 'bottom', 'left' );
 foreach ( $axiom_blocks_bw_sides as $axiom_blocks_side ) {
-	$axiom_blocks_val = $axiom_blocks_a[ 'border' . ucfirst( $axiom_blocks_side ) . 'Width' ] ?? $axiom_blocks_bw_fallback;
+	$axiom_blocks_val = (string) ( $axiom_blocks_a[ 'border' . ucfirst( $axiom_blocks_side ) . 'Width' ] ?? '' );
+	$axiom_blocks_val = '' !== $axiom_blocks_val ? $axiom_blocks_val : $axiom_blocks_bw_fallback;
 	if ( '' !== $axiom_blocks_val ) {
 		$axiom_blocks_style_parts[] = '--ab-advbtn-bw-' . $axiom_blocks_side . ': ' . $axiom_blocks_val;
 	}
 }
 
-/* Border style var — always emit when border is configured. */
+// Border style var: always emit when border is configured.
 if ( ! empty( $axiom_blocks_a['borderStyle'] ) || ! empty( $axiom_blocks_a['borderWidth'] ) ) {
 	$axiom_blocks_style_parts[] = '--ab-advbtn-bs: ' . ( $axiom_blocks_a['borderStyle'] ?? 'solid' );
 }
 
-/* Individual border radii — fall back to legacy borderRadius, matching editor. */
+// Individual border radii: fall back to legacy borderRadius, matching editor.
 $axiom_blocks_radius_fallback = $axiom_blocks_a['borderRadius'] ?? '';
-$axiom_blocks_radius_map     = array(
+$axiom_blocks_radius_map      = array(
 	'tl' => 'radiusTopLeft',
 	'tr' => 'radiusTopRight',
 	'br' => 'radiusBottomRight',
 	'bl' => 'radiusBottomLeft',
 );
 foreach ( $axiom_blocks_radius_map as $axiom_blocks_key_suffix => $axiom_blocks_attr_key ) {
-	$axiom_blocks_val = $axiom_blocks_a[ $axiom_blocks_attr_key ] ?? $axiom_blocks_radius_fallback;
+	$axiom_blocks_val = (string) ( $axiom_blocks_a[ $axiom_blocks_attr_key ] ?? '' );
+	$axiom_blocks_val = '' !== $axiom_blocks_val ? $axiom_blocks_val : $axiom_blocks_radius_fallback;
 	if ( '' !== $axiom_blocks_val ) {
 		$axiom_blocks_style_parts[] = '--ab-advbtn-radius-' . $axiom_blocks_key_suffix . ': ' . $axiom_blocks_val;
 	}
 }
 
-/* Hover border style — emit only when at least one hover border width is set. */
+// Hover border style: emit only when at least one hover border width is set.
 $axiom_blocks_has_h_bw = false;
 foreach ( array( 'Top', 'Right', 'Bottom', 'Left' ) as $axiom_blocks_side ) {
 	if ( ! empty( $axiom_blocks_a[ 'hoverBorder' . $axiom_blocks_side . 'Width' ] ) ) {
@@ -192,7 +194,7 @@ if ( '' !== $axiom_blocks_bg_type ) {
 	$axiom_blocks_style_parts[] = '--ab-advbtn-bg: ' . $axiom_blocks_a['bgColor'];
 }
 
-/* Hover background */
+// Hover background.
 $axiom_blocks_h_bg_type = $axiom_blocks_a['hoverBgType'] ?? '';
 if ( '' !== $axiom_blocks_h_bg_type ) {
 	if ( 'color' === $axiom_blocks_h_bg_type && ! empty( $axiom_blocks_a['hoverBgColor'] ) ) {
@@ -251,8 +253,8 @@ foreach ( $axiom_blocks_sub_typo_map as $axiom_blocks_css_var => $axiom_blocks_a
 	}
 }
 
-/* Sub-caption color (normal + hover). An explicit color drops the muted 0.75
-   opacity so the chosen color renders exactly. */
+// Sub-caption color (normal + hover). An explicit color drops the muted 0.75
+// opacity so the chosen color renders exactly.
 if ( ! empty( $axiom_blocks_a['subCaptionColor'] ) ) {
 	$axiom_blocks_style_parts[] = '--ab-advbtn-sub-color: ' . $axiom_blocks_a['subCaptionColor'];
 }
@@ -263,11 +265,11 @@ if ( ! empty( $axiom_blocks_a['subCaptionColor'] ) || ! empty( $axiom_blocks_a['
 	$axiom_blocks_style_parts[] = '--ab-advbtn-sub-op: 1';
 }
 
-/* Text alignment — controls align-items on the content wrapper (so text + subcaption
-   align left/center/right within the button) and text-align on the children. */
+// Text alignment: controls align-items on the content wrapper (so text + subcaption
+// align left/center/right within the button) and text-align on the children.
 $axiom_blocks_text_align = $axiom_blocks_a['textAlign'] ?? '';
 if ( '' !== $axiom_blocks_text_align ) {
-	$axiom_blocks_align_map = array(
+	$axiom_blocks_align_map     = array(
 		'left'   => 'flex-start',
 		'center' => 'center',
 		'right'  => 'flex-end',
@@ -280,21 +282,21 @@ if ( '' !== $axiom_blocks_icon_gap ) {
 	$axiom_blocks_style_parts[] = 'gap: ' . $axiom_blocks_icon_gap;
 }
 
-/* Min-width var — consumed by style.scss min-width rule. */
+// Min-width var: consumed by style.scss min-width rule.
 if ( ! empty( $axiom_blocks_a['buttonMinWidth'] ) ) {
 	$axiom_blocks_style_parts[] = '--ab-advbtn-minw: ' . $axiom_blocks_a['buttonMinWidth'];
 }
 
-/* Full-width alignment stretches the button itself (native align only stretches
-   the wrapper). Left/center/right position the natural-size button via the
-   wrapper's text-align, wired below. */
+// Full-width alignment stretches the button itself (native align only stretches
+// the wrapper). Left/center/right position the natural-size button via the
+// wrapper's text-align, wired below.
 if ( 'full' === $axiom_blocks_align ) {
 	$axiom_blocks_style_parts[] = 'width: 100%';
 }
 
 $axiom_blocks_inline_style = implode( '; ', $axiom_blocks_style_parts );
-/* Button padding — the button's own INTERNAL padding. Block Spacing (padding +
-   margin) lives on the wrapper (below), not here. Overrides the size preset. */
+// Button padding: the button's own INTERNAL padding. Block Spacing (padding +
+// margin) lives on the wrapper (below), not here. Overrides the size preset.
 foreach ( array( 'Top', 'Right', 'Bottom', 'Left' ) as $axiom_blocks_side ) {
 	$axiom_blocks_key = 'buttonPadding' . $axiom_blocks_side;
 	if ( ! empty( $axiom_blocks_a[ $axiom_blocks_key ] ) ) {
@@ -303,13 +305,13 @@ foreach ( array( 'Top', 'Right', 'Bottom', 'Left' ) as $axiom_blocks_side ) {
 			: $axiom_blocks_inline_style . '; padding-' . strtolower( $axiom_blocks_side ) . ': ' . $axiom_blocks_a[ $axiom_blocks_key ];
 	}
 }
-$axiom_blocks_text_typo    = safecss_filter_attr( rtrim( trim( Typography::inline_style( $axiom_blocks_a ) ), ';' ) );
+$axiom_blocks_text_typo = safecss_filter_attr( rtrim( trim( Typography::inline_style( $axiom_blocks_a ) ), ';' ) );
 
 $axiom_blocks_block_supports = WP_Block_Supports::get_instance()->apply_block_supports();
 
-/* Button padding (the part's own padding) — Tablet/Mobile via media queries on the
-   button. Desktop stays inline below. Emitted after global spacing so it wins when
-   both are set, matching the Desktop precedence. */
+// Button padding (the part's own padding): Tablet/Mobile via media queries on the
+// button. Desktop stays inline below. Emitted after global spacing so it wins when
+// both are set, matching the Desktop precedence.
 $axiom_blocks_btn_pad_map = array(
 	'padding-top'    => 'buttonPaddingTop',
 	'padding-right'  => 'buttonPaddingRight',
@@ -322,9 +324,9 @@ if ( Responsive::has_overrides( $axiom_blocks_a, $axiom_blocks_btn_pad_map ) ) {
 	ResponsiveStyles::add( Responsive::css( $axiom_blocks_bp_class, $axiom_blocks_a, $axiom_blocks_btn_pad_map ) );
 }
 
-/* Icon size + gap — Tablet/Mobile via media queries on the button. Icon size sets
-   the `--ab-advbtn-icon` var the SVG width/height read; gap sets the flex gap.
-   Desktop stays inline. */
+// Icon size + gap: Tablet/Mobile via media queries on the button. Icon size sets
+// the `--ab-advbtn-icon` var the SVG width/height read; gap sets the flex gap.
+// Desktop stays inline.
 $axiom_blocks_icon_map = array(
 	'--ab-advbtn-icon' => 'iconSize',
 	'gap'              => 'iconGap',
@@ -337,8 +339,8 @@ if ( Responsive::has_overrides( $axiom_blocks_a, $axiom_blocks_icon_map ) ) {
 $axiom_blocks_class_attr = trim( implode( ' ', array_filter( $axiom_blocks_classes ) ) );
 $axiom_blocks_style_attr = safecss_filter_attr( rtrim( trim( $axiom_blocks_inline_style ), ';' ) );
 
-/* Block-level wrapper carries native align + anchor + user className so the block
-   sits in the content column like core blocks; the button stays its natural size. */
+// Block-level wrapper carries native align + anchor + user className so the block
+// sits in the content column like core blocks; the button stays its natural size.
 $axiom_blocks_wrap_classes = array( 'ab-adv-btn-wrap' );
 if ( ! empty( $axiom_blocks_block_supports['class'] ) ) {
 	$axiom_blocks_wrap_classes[] = $axiom_blocks_block_supports['class'];
@@ -346,9 +348,9 @@ if ( ! empty( $axiom_blocks_block_supports['class'] ) ) {
 if ( ! empty( $axiom_blocks_a['className'] ) ) {
 	$axiom_blocks_wrap_classes[] = $axiom_blocks_a['className'];
 }
-/* Responsive alignment — Tablet/Mobile overrides via media queries (Desktop stays
-   inline below). `full` maps the button to width:100%; left/center/right reset it
-   to auto and set the wrapper's text-align, so switching off full per device works. */
+// Responsive alignment: Tablet/Mobile overrides via media queries (Desktop stays
+// inline below). `full` maps the button to width:100%; left/center/right reset it
+// to auto and set the wrapper's text-align, so switching off full per device works.
 $axiom_blocks_align_specs = array(
 	array(
 		'prop'     => 'text-align',
@@ -378,8 +380,8 @@ if ( Responsive::props_has_overrides( $axiom_blocks_a, $axiom_blocks_align_specs
 	ResponsiveStyles::add( Responsive::props_css( $axiom_blocks_align_class, $axiom_blocks_a, $axiom_blocks_align_specs ) );
 }
 
-/* Block Spacing (padding + margin) lives on the WRAPPER — space AROUND the button.
-   Responsive Tablet/Mobile via a media-query class on the wrapper. */
+// Block Spacing (padding + margin) lives on the WRAPPER: space AROUND the button.
+// Responsive Tablet/Mobile via a media-query class on the wrapper.
 $axiom_blocks_sp_map = Responsive::spacing_map();
 if ( Responsive::has_overrides( $axiom_blocks_a, $axiom_blocks_sp_map ) ) {
 	$axiom_blocks_rsp_class      = Responsive::instance_class( $axiom_blocks_a, $axiom_blocks_sp_map );
@@ -388,11 +390,11 @@ if ( Responsive::has_overrides( $axiom_blocks_a, $axiom_blocks_sp_map ) ) {
 }
 
 $axiom_blocks_wrap_class_attr = trim( implode( ' ', array_filter( $axiom_blocks_wrap_classes ) ) );
-$axiom_blocks_wrap_style = (string) ( $axiom_blocks_block_supports['style'] ?? '' );
-$axiom_blocks_wrap_style = Spacing::merge( $axiom_blocks_wrap_style, $axiom_blocks_a );
-/* Left/center/right position the inline button within the block wrapper (Desktop). */
+$axiom_blocks_wrap_style      = (string) ( $axiom_blocks_block_supports['style'] ?? '' );
+$axiom_blocks_wrap_style      = Spacing::merge( $axiom_blocks_wrap_style, $axiom_blocks_a );
+// Left/center/right position the inline button within the block wrapper (Desktop).
 if ( in_array( $axiom_blocks_align, array( 'left', 'center', 'right' ), true ) ) {
-	$axiom_blocks_wrap_style = rtrim( trim( $axiom_blocks_wrap_style ), ';' );
+	$axiom_blocks_wrap_style  = rtrim( trim( $axiom_blocks_wrap_style ), ';' );
 	$axiom_blocks_wrap_style .= ( '' !== $axiom_blocks_wrap_style ? '; ' : '' ) . 'text-align: ' . $axiom_blocks_align;
 }
 $axiom_blocks_wrap_style_attr = safecss_filter_attr( rtrim( trim( $axiom_blocks_wrap_style ), ';' ) );
@@ -414,11 +416,11 @@ $axiom_blocks_rel = implode( ' ', $axiom_blocks_rel_parts );
 $axiom_blocks_aria_label = $axiom_blocks_icon_only ? wp_strip_all_tags( $axiom_blocks_text ) : '';
 $axiom_blocks_href       = '' !== $axiom_blocks_url ? $axiom_blocks_url : '#';
 
-/* Content wrapper alignment — applied directly so it doesn't rely on CSS var
-   inheritance from the button element. */
+// Content wrapper alignment: applied directly so it doesn't rely on CSS var
+// inheritance from the button element.
 $axiom_blocks_content_style_parts = array();
 if ( '' !== $axiom_blocks_text_align ) {
-	$axiom_blocks_align_map = array(
+	$axiom_blocks_align_map             = array(
 		'left'   => 'flex-start',
 		'center' => 'center',
 		'right'  => 'flex-end',

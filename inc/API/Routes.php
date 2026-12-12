@@ -8,6 +8,7 @@
 
 namespace AxiomBlocks\API;
 
+use AxiomBlocks\Admin\AiAgents;
 use AxiomBlocks\Admin\Settings;
 use AxiomBlocks\Blocks\Blocks;
 use AxiomBlocks\Blocks\CustomIcons;
@@ -92,6 +93,22 @@ class Routes {
 					'methods'             => 'DELETE',
 					'callback'            => array( self::class, 'reset_settings' ),
 					'permission_callback' => array( self::class, 'permission_check' ),
+				),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/ai-agents',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( self::class, 'save_ai_agents' ),
+				'permission_callback' => array( self::class, 'permission_check' ),
+				'args'                => array(
+					'enabled' => array(
+						'required' => true,
+						'type'     => 'boolean',
+					),
 				),
 			)
 		);
@@ -320,7 +337,7 @@ class Routes {
 		$result = Mailer::send(
 			array(
 				'to'      => $to,
-				/* translators: %s: site title. */
+				// translators: %s: site title.
 				'subject' => sprintf( __( 'Test email from %s', 'axiom-blocks' ), $site ),
 				'html'    => '<p style="font-family:sans-serif">' . esc_html( $text ) . '</p>',
 				'text'    => $text,
@@ -507,10 +524,10 @@ class Routes {
 			return new \WP_Error(
 				'axiom_icon_in_use',
 				sprintf(
-					/* translators: %d: number of blocks using the icon. */
+					// translators: %d: number of blocks using the icon.
 					_n(
-						'Can’t delete — %d block is using this icon. Remove it from that block first.',
-						'Can’t delete — %d blocks are using this icon. Remove it from those blocks first.',
+						'Can’t delete: %d block is using this icon. Remove it from that block first.',
+						'Can’t delete: %d blocks are using this icon. Remove it from those blocks first.',
 						$usage,
 						'axiom-blocks'
 					),
@@ -552,7 +569,7 @@ class Routes {
 
 	/**
 	 * Live snapshot for the Free Shipping Progress block.
-	 * Public endpoint — reflects the caller's WC session/cart only.
+	 * Public endpoint: reflects the caller's WC session/cart only.
 	 *
 	 * @param \WP_REST_Request $request REST request object.
 	 * @return \WP_REST_Response Snapshot response.
@@ -627,6 +644,17 @@ class Routes {
 	 */
 	public static function reset_settings(): \WP_REST_Response {
 		return rest_ensure_response( Settings::reset() );
+	}
+
+	/**
+	 * Turn AI agent access on or off.
+	 *
+	 * @param \WP_REST_Request $request REST request object.
+	 * @return \WP_REST_Response State of the AI agents card.
+	 */
+	public static function save_ai_agents( \WP_REST_Request $request ): \WP_REST_Response {
+		AiAgents::set_enabled( (bool) $request['enabled'] );
+		return rest_ensure_response( AiAgents::state() );
 	}
 
 	/**

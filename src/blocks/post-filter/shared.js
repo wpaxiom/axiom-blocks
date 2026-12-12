@@ -345,3 +345,51 @@ export function resetBtnVars( attributes ) {
 		bgHoverKey: 'btnBgHover',
 	} );
 }
+
+/**
+ * The bar box for the editor canvas: background, border, radius, shadow and
+ * padding. Mirrors render.php, which adds the same properties on the frontend;
+ * save() leaves them out.
+ *
+ * @param {Object} attributes Block attributes.
+ * @return {Object} Style object.
+ */
+export function barBoxVars( attributes ) {
+	const vars = {};
+	const set = ( cssVar, key ) => {
+		if ( attributes[ key ] ) {
+			vars[ cssVar ] = attributes[ key ];
+		}
+	};
+	set( '--ab-pf-bg', 'barBg' );
+	set( '--ab-pf-shadow', 'barShadow' );
+	set( '--ab-pf-bc', 'barBorderColor' );
+	let anyWidth = false;
+	[ 'Top', 'Right', 'Bottom', 'Left' ].forEach( ( side ) => {
+		const width = attributes[ `barBorder${ side }Width` ];
+		if ( width ) {
+			anyWidth = true;
+			vars[ `--ab-pf-bw-${ side.toLowerCase() }` ] = width;
+		}
+	} );
+	if ( anyWidth || attributes.barBorderStyle ) {
+		vars[ '--ab-pf-bs' ] = attributes.barBorderStyle || 'solid';
+	}
+	[
+		[ 'tl', 'TopLeft' ],
+		[ 'tr', 'TopRight' ],
+		[ 'br', 'BottomRight' ],
+		[ 'bl', 'BottomLeft' ],
+	].forEach( ( [ corner, key ] ) =>
+		set( `--ab-pf-radius-${ corner }`, `barRadius${ key }` )
+	);
+	[
+		[ 'pt', 'Top' ],
+		[ 'pr', 'Right' ],
+		[ 'pb', 'Bottom' ],
+		[ 'pl', 'Left' ],
+	].forEach( ( [ edge, key ] ) =>
+		set( `--ab-pf-${ edge }`, `barPadding${ key }` )
+	);
+	return vars;
+}

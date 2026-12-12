@@ -38,6 +38,7 @@ final class Links {
 		'path-store'            => '', // /store is not published yet.
 		'path-blog'             => '', // /blog is not published yet.
 		'path-site'             => '', // /site is not published yet.
+		'ai-agents'             => '/ai-agents',
 		'support'               => 'https://wordpress.org/support/plugin/axiom-blocks/',
 		'review'                => 'https://wordpress.org/support/plugin/axiom-blocks/reviews/#new-post',
 		'bug'                   => 'https://github.com/wpaxiom/axiom-blocks/issues/new',

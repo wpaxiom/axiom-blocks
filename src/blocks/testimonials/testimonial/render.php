@@ -1,6 +1,6 @@
 <?php
 /**
- * Testimonial Item — frontend render (single card).
+ * Testimonial Item: frontend render (single card).
  *
  * @package AxiomBlocks
  * @var array    $attributes
@@ -30,28 +30,28 @@ $axiom_blocks_avatar_alt   = (string) ( $axiom_blocks_a['avatarAlt'] ?? '' );
 $axiom_blocks_use_initials = ! empty( $axiom_blocks_a['useInitials'] );
 $axiom_blocks_avatar_bg    = (string) ( $axiom_blocks_a['avatarBg'] ?? '' );
 $axiom_blocks_avatar_color = (string) ( $axiom_blocks_a['avatarColor'] ?? '' );
-$axiom_blocks_rating     = max( 0, min( 5, (float) ( $axiom_blocks_a['rating'] ?? 5 ) ) );
-$axiom_blocks_date_raw   = (string) ( $axiom_blocks_a['reviewDate'] ?? '' );
-$axiom_blocks_platform   = (string) ( $axiom_blocks_a['sourcePlatform'] ?? 'none' );
-$axiom_blocks_src_label  = (string) ( $axiom_blocks_a['sourceLabel'] ?? '' );
-$axiom_blocks_verified   = ! empty( $axiom_blocks_a['verified'] );
-$axiom_blocks_link       = esc_url( (string) ( $axiom_blocks_a['linkUrl'] ?? '' ) );
-$axiom_blocks_new_tab    = ! empty( $axiom_blocks_a['linkNewTab'] );
+$axiom_blocks_rating       = max( 0, min( 5, (float) ( $axiom_blocks_a['rating'] ?? 5 ) ) );
+$axiom_blocks_date_raw     = (string) ( $axiom_blocks_a['reviewDate'] ?? '' );
+$axiom_blocks_platform     = (string) ( $axiom_blocks_a['sourcePlatform'] ?? 'none' );
+$axiom_blocks_src_label    = (string) ( $axiom_blocks_a['sourceLabel'] ?? '' );
+$axiom_blocks_verified     = ! empty( $axiom_blocks_a['verified'] );
+$axiom_blocks_link         = esc_url( (string) ( $axiom_blocks_a['linkUrl'] ?? '' ) );
+$axiom_blocks_new_tab      = ! empty( $axiom_blocks_a['linkNewTab'] );
 
-/* ── Quote icon (decorative; parent toggles visibility via class) ──────────── */
+// ── Quote icon (decorative; parent toggles visibility via class) ────────────
 $axiom_blocks_quote_svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 7C5.6 7 4 8.6 4 10.5S5.6 14 7.5 14c.2 0 .4 0 .6-.1-.3 1.3-1.4 2.5-2.9 3-.4.1-.6.5-.5.9.1.3.4.5.7.5.1 0 .2 0 .3-.1 2.6-1 4.3-3.4 4.3-6.2V10.5C10 8.6 8.4 7 6.5 7h1zm9 0C14.6 7 13 8.6 13 10.5S14.6 14 16.5 14c.2 0 .4 0 .6-.1-.3 1.3-1.4 2.5-2.9 3-.4.1-.6.5-.5.9.1.3.4.5.7.5.1 0 .2 0 .3-.1 2.6-1 4.3-3.4 4.3-6.2V10.5C19 8.6 17.4 7 15.5 7h1z"/></svg>';
 
-/* ── Star rating (empty + filled overlay → half-star precision) ────────────── */
-$axiom_blocks_star = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+// ── Star rating (empty + filled overlay → half-star precision) ──────────────
+$axiom_blocks_star         = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
 $axiom_blocks_stars_row    = str_repeat( $axiom_blocks_star, 5 );
 $axiom_blocks_fill_percent = ( $axiom_blocks_rating / 5 ) * 100;
 $axiom_blocks_rating_label = sprintf(
-	/* translators: %s: rating value out of 5 */
+	// translators: %s: rating value out of 5.
 	__( 'Rated %s out of 5', 'axiom-blocks' ),
 	number_format_i18n( $axiom_blocks_rating, 1 )
 );
 
-/* ── Avatar / initials fallback ────────────────────────────────────────────── */
+// ── Avatar / initials fallback ──────────────────────────────────────────────
 $axiom_blocks_show_initials = ( $axiom_blocks_use_initials && '' !== trim( $axiom_blocks_name ) );
 $axiom_blocks_initials      = '';
 if ( $axiom_blocks_show_initials ) {
@@ -60,9 +60,9 @@ if ( $axiom_blocks_show_initials ) {
 		$axiom_blocks_initials .= mb_strtoupper( mb_substr( $axiom_blocks_part, 0, 1 ) );
 	}
 }
-/* Monogram cascade — this card's own colors are inline (they win), then the
-   block-level Monogram part's --ab-tst-mono-*, then the hue derived from the
-   name, which style.scss reads as the last fallback. */
+// Monogram cascade: this card's own colors are inline (they win), then the
+// block-level Monogram part's --ab-tst-mono-*, then the hue derived from the
+// name, which style.scss reads as the last fallback.
 $axiom_blocks_hue        = abs( crc32( $axiom_blocks_name ) ) % 360;
 $axiom_blocks_init_parts = array(
 	'--ab-tst-mono-bg-auto:hsl(' . $axiom_blocks_hue . ',55%,52%)',
@@ -73,8 +73,8 @@ if ( '' !== $axiom_blocks_avatar_bg ) {
 if ( '' !== $axiom_blocks_avatar_color ) {
 	$axiom_blocks_init_parts[] = 'color:' . $axiom_blocks_avatar_color;
 }
-/* The retired per-card size/weight controls — still honoured for content saved
-   before the block-level Monogram part existed. */
+// The retired per-card size/weight controls: still honoured for content saved
+// before the block-level Monogram part existed.
 $axiom_blocks_mono_map = array(
 	'font-size'   => 'monoFontSize',
 	'font-weight' => 'monoFontWeight',
@@ -87,7 +87,7 @@ foreach ( $axiom_blocks_mono_map as $axiom_blocks_css => $axiom_blocks_key ) {
 }
 $axiom_blocks_init_style = safecss_filter_attr( implode( ';', $axiom_blocks_init_parts ) );
 
-/* ── Source / verified badge ───────────────────────────────────────────────── */
+// ── Source / verified badge ─────────────────────────────────────────────────
 $axiom_blocks_platform_names = array(
 	'google'     => 'Google',
 	'trustpilot' => 'Trustpilot',
@@ -102,7 +102,7 @@ if ( 'custom' === $axiom_blocks_platform ) {
 }
 $axiom_blocks_check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V5z"/><path d="m9 12 2 2 4-4"/></svg>';
 
-/* ── Date ──────────────────────────────────────────────────────────────────── */
+// ── Date ────────────────────────────────────────────────────────────────────
 $axiom_blocks_date_display = '';
 $axiom_blocks_date_iso     = '';
 if ( '' !== $axiom_blocks_date_raw ) {
@@ -174,7 +174,7 @@ $axiom_blocks_class_attr = trim( implode( ' ', array_filter( $axiom_blocks_class
 					<?php if ( '' !== $axiom_blocks_platform_label ) : ?>
 						<span class="ab-testimonial__via">
 							<?php
-							/* translators: %s: review source platform name (e.g. Google) */
+							// translators: %s: review source platform name, such as Google.
 							echo esc_html( sprintf( __( 'via %s', 'axiom-blocks' ), $axiom_blocks_platform_label ) );
 							?>
 						</span>

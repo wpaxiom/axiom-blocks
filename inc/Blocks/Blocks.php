@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Blocks {
 
 	/**
-	 * Block catalog — only blocks that actually have a build folder.
+	 * Block catalog: only blocks that actually have a build folder.
 	 * Roadmap entries live in axiom-blocks-block-tracker.csv, not here.
 	 *
 	 * @var array
@@ -90,6 +90,22 @@ class Blocks {
 			'tier'        => 'free',
 			'description' => 'Button that copies text or code snippets',
 			'icon'        => 'clipboard',
+		),
+		array(
+			'id'          => 'team',
+			'name'        => 'Team Members',
+			'category'    => 'content',
+			'tier'        => 'free',
+			'description' => 'A grid of people with photos, roles, short bios and links',
+			'icon'        => 'groups',
+		),
+		array(
+			'id'          => 'cta',
+			'name'        => 'Call to Action',
+			'category'    => 'content',
+			'tier'        => 'free',
+			'description' => 'Message and buttons, centered or side by side, with an optional whole-box link',
+			'icon'        => 'megaphone',
 		),
 		array(
 			'id'          => 'social-share',

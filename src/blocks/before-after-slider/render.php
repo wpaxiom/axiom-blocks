@@ -1,6 +1,6 @@
 <?php
 /**
- * Before/After Slider — server-side render.
+ * Before/After Slider: server-side render.
  *
  * @package AxiomBlocks
  * @var array $attributes Block attributes.
@@ -35,10 +35,10 @@ if ( 'auto' !== $axiom_blocks_aspect_ratio && ! preg_match( '/^\d{1,3}\/\d{1,3}$
 	$axiom_blocks_aspect_ratio = 'auto';
 }
 
-/* Design-system vars — emitted on the wrapper and inherited by __frame/__label
-   (mirrors getBasVars() in index.js). Desktop-only; Tablet/Mobile overrides
-   arrive via the central ResponsiveProps/ResponsiveTypography filters. */
-$axiom_blocks_var_map = array(
+// Design-system vars: emitted on the wrapper and inherited by __frame/__label
+// (mirrors getBasVars() in index.js). Desktop-only; Tablet/Mobile overrides
+// arrive via the central ResponsiveProps/ResponsiveTypography filters.
+$axiom_blocks_var_map     = array(
 	'--ab-bas-bs'              => 'borderStyle',
 	'--ab-bas-bc'              => 'borderColor',
 	'--ab-bas-bw-top'          => 'borderTopWidth',
@@ -95,7 +95,7 @@ if ( 'hover' === $axiom_blocks_interaction ) {
 $axiom_blocks_frame_class_attr = trim( implode( ' ', array_filter( $axiom_blocks_frame_classes ) ) );
 $axiom_blocks_frame_style_attr = safecss_filter_attr( implode( '; ', $axiom_blocks_frame_styles ) );
 
-// Wrapper attributes — assemble id/class/style from block supports + our own values.
+// Wrapper attributes: assemble id/class/style from block supports + our own values.
 $axiom_blocks_spacing_style  = Spacing::inline_style( $attributes );
 $axiom_blocks_block_supports = WP_Block_Supports::get_instance()->apply_block_supports();
 

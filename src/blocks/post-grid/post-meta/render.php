@@ -1,6 +1,6 @@
 <?php
 /**
- * Post Meta — frontend render.
+ * Post Meta: frontend render.
  *
  * Author / date / updated / comments / read time, each optional, each with its
  * own label. Per-field labels ("By", "on") are Kadence's idea and nobody else's;
@@ -73,7 +73,7 @@ if ( ! function_exists( 'axiom_blocks_pc_meta_item' ) ) {
 
 $axiom_blocks_items = array();
 
-/* Author, optionally with avatar and a link to the archive. */
+// Author, optionally with avatar and a link to the archive.
 if ( ! empty( $axiom_blocks_a['showAuthor'] ) ) {
 	$axiom_blocks_author_id   = (int) $axiom_blocks_post->post_author;
 	$axiom_blocks_author_name = get_the_author_meta( 'display_name', $axiom_blocks_author_id );
@@ -113,7 +113,7 @@ if ( ! empty( $axiom_blocks_a['showAuthor'] ) ) {
 	}
 }
 
-/* Published date. */
+// Published date.
 if ( ! empty( $axiom_blocks_a['showDate'] ) ) {
 	$axiom_blocks_items[] = axiom_blocks_pc_meta_item(
 		'date',
@@ -128,7 +128,7 @@ if ( ! empty( $axiom_blocks_a['showDate'] ) ) {
 	);
 }
 
-/* Last-updated date, only when it differs from publication. */
+// Last-updated date, only when it differs from publication.
 if ( ! empty( $axiom_blocks_a['showUpdated'] ) ) {
 	$axiom_blocks_pub = (string) get_the_date( 'Ymd', $axiom_blocks_post_id );
 	$axiom_blocks_mod = (string) get_the_modified_date( 'Ymd', $axiom_blocks_post_id );
@@ -147,7 +147,7 @@ if ( ! empty( $axiom_blocks_a['showUpdated'] ) ) {
 	}
 }
 
-/* Comment count. */
+// Comment count.
 if ( ! empty( $axiom_blocks_a['showComments'] ) ) {
 	$axiom_blocks_count   = (int) get_comments_number( $axiom_blocks_post_id );
 	$axiom_blocks_items[] = axiom_blocks_pc_meta_item(
@@ -156,7 +156,7 @@ if ( ! empty( $axiom_blocks_a['showComments'] ) ) {
 		(string) ( $axiom_blocks_a['commentsLabel'] ?? '' ),
 		'<span class="ab-pc__meta-value">' . esc_html(
 			sprintf(
-				/* translators: %s: number of comments. */
+				// translators: %s: number of comments.
 				_n( '%s comment', '%s comments', $axiom_blocks_count, 'axiom-blocks' ),
 				number_format_i18n( $axiom_blocks_count )
 			)
@@ -165,7 +165,7 @@ if ( ! empty( $axiom_blocks_a['showComments'] ) ) {
 	);
 }
 
-/* Read time, derived from the content's word count. */
+// Read time, derived from the content's word count.
 if ( ! empty( $axiom_blocks_a['showReadTime'] ) ) {
 	$axiom_blocks_wpm = max( 50, (int) ( $axiom_blocks_a['wordsPerMinute'] ?? 200 ) );
 	$axiom_blocks_wc  = str_word_count( wp_strip_all_tags( strip_shortcodes( $axiom_blocks_post->post_content ) ) );
@@ -177,7 +177,7 @@ if ( ! empty( $axiom_blocks_a['showReadTime'] ) ) {
 		(string) ( $axiom_blocks_a['readTimeLabel'] ?? '' ),
 		'<span class="ab-pc__meta-value">' . esc_html(
 			sprintf(
-				/* translators: %s: number of minutes. */
+				// translators: %s: number of minutes.
 				_n( '%s min read', '%s min read', $axiom_blocks_min, 'axiom-blocks' ),
 				number_format_i18n( $axiom_blocks_min )
 			)
@@ -190,7 +190,7 @@ if ( empty( $axiom_blocks_items ) ) {
 	return;
 }
 
-/* ── Styles ───────────────────────────────────────────────────────────────── */
+// ── Styles ─────────────────────────────────────────────────────────────────
 $axiom_blocks_style_parts = array();
 foreach ( array(
 	'--ab-pc-meta-author'      => 'authorColor',

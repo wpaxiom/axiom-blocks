@@ -1,6 +1,6 @@
 <?php
 /**
- * Slider — frontend render.
+ * Slider: frontend render.
  *
  * Slides render server-side as a plain track (first slide visible with JS off);
  * assets/content-slider.js upgrades it to a slide/fade/coverflow carousel.
@@ -53,22 +53,22 @@ if ( ! in_array( $axiom_blocks_pag_type, array( 'bullets', 'fraction', 'progress
 	$axiom_blocks_pag_type = 'bullets';
 }
 
-/* ── Wrapper CSS custom properties + spacing ──────────────────────────────── */
+// ── Wrapper CSS custom properties + spacing ────────────────────────────────
 $axiom_blocks_var_map     = array(
-	'--ab-slider-gap'          => 'gap',
-	'--ab-slider-arrow-color'  => 'arrowColor',
-	'--ab-slider-arrow-bg'     => 'arrowBg',
-	'--ab-slider-arrow-offset' => 'arrowOffset',
-	'--ab-slider-dot-color'    => 'dotColor',
-	'--ab-slider-dot-active'   => 'dotActiveColor',
-	'--ab-slider-pagination-gap' => 'paginationGap',
-	'--ab-slider-dot-gap'      => 'dotGap',
-	'--ab-slider-bc'           => 'borderColor',
-	'--ab-slider-bw'           => 'borderWidth',
-	'--ab-slider-radius'       => 'borderRadius',
-	'--ab-slider-height'       => 'sliderHeight',
-	'--ab-slider-bs'           => 'borderStyle',
-	'--ab-slider-shadow'       => 'containerShadow',
+	'--ab-slider-gap'               => 'gap',
+	'--ab-slider-arrow-color'       => 'arrowColor',
+	'--ab-slider-arrow-bg'          => 'arrowBg',
+	'--ab-slider-arrow-offset'      => 'arrowOffset',
+	'--ab-slider-dot-color'         => 'dotColor',
+	'--ab-slider-dot-active'        => 'dotActiveColor',
+	'--ab-slider-pagination-gap'    => 'paginationGap',
+	'--ab-slider-dot-gap'           => 'dotGap',
+	'--ab-slider-bc'                => 'borderColor',
+	'--ab-slider-bw'                => 'borderWidth',
+	'--ab-slider-radius'            => 'borderRadius',
+	'--ab-slider-height'            => 'sliderHeight',
+	'--ab-slider-bs'                => 'borderStyle',
+	'--ab-slider-shadow'            => 'containerShadow',
 	'--ab-slider-arrow-color-hover' => 'arrowColorHover',
 	'--ab-slider-arrow-bg-hover'    => 'arrowBgHover',
 );
@@ -79,18 +79,18 @@ foreach ( $axiom_blocks_var_map as $axiom_blocks_css_var => $axiom_blocks_attr_k
 	}
 }
 
-/* Max width is a real inline declaration (not a CSS var): unset must inherit
- * the layout width, and a var with a `none` fallback would force full width.
- * Tablet/Mobile overrides arrive via ResponsiveProps media queries. */
+// Max width is a real inline declaration (not a CSS var): unset must inherit
+// the layout width, and a var with a `none` fallback would force full width.
+// Tablet/Mobile overrides arrive via ResponsiveProps media queries.
 if ( ! empty( $axiom_blocks_a['maxWidth'] ) ) {
 	$axiom_blocks_style_parts[] = 'max-width: ' . $axiom_blocks_a['maxWidth'];
 }
 
-/* Per-side border widths / per-corner radii (L3 upgrade). Emitted only when
- * set; style.scss falls back to the legacy single-value vars so saved
- * single-width borders render on every side until the longhands are edited.
- * Var names avoid the substring "border-width" (core's [style*=border-width]
- * rule would force border-style: solid on the wrapper). */
+// Per-side border widths / per-corner radii (L3 upgrade). Emitted only when
+// set; style.scss falls back to the legacy single-value vars so saved
+// single-width borders render on every side until the longhands are edited.
+// Var names avoid the substring "border-width" (core's [style*=border-width]
+// rule would force border-style: solid on the wrapper).
 $axiom_blocks_side_map = array(
 	'top'    => 'borderTopWidth',
 	'right'  => 'borderRightWidth',
@@ -127,7 +127,7 @@ foreach ( $axiom_blocks_arrow_radius_map as $axiom_blocks_suffix => $axiom_block
 $axiom_blocks_wrapper_style = implode( '; ', $axiom_blocks_style_parts );
 $axiom_blocks_wrapper_style = Spacing::merge( $axiom_blocks_wrapper_style, $axiom_blocks_a );
 
-/* ── Wrapper attributes ───────────────────────────────────────────────────── */
+// ── Wrapper attributes ─────────────────────────────────────────────────────
 $axiom_blocks_classes = array(
 	'ab-slider',
 	'ab-slider--' . $axiom_blocks_effect,
@@ -196,10 +196,10 @@ $axiom_blocks_id_attr            = $axiom_blocks_block_supports['id'] ?? '';
 					$axiom_blocks_slide_body .= ( new WP_Block( $axiom_blocks_inner ) )->render();
 				}
 
-				/* Background: a slide with no background type keeps the legacy
-				 * inline `background-color` byte-for-byte; gradient/image/overlay
-				 * (bgType set) render via the shared --ab-slide-bg var + layer
-				 * vars consumed by style.scss. */
+				// Background: a slide with no background type keeps the legacy
+				// inline `background-color` byte-for-byte; gradient/image/overlay
+				// (bgType set) render via the shared --ab-slide-bg var + layer
+				// vars consumed by style.scss.
 				$axiom_blocks_slide_bg_type = (string) ( $axiom_blocks_slide_attrs['bgType'] ?? '' );
 				$axiom_blocks_slide_styles  = array();
 				if ( '' !== $axiom_blocks_slide_bg_type ) {

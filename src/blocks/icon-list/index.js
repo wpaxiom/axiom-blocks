@@ -1,8 +1,5 @@
 import { __ } from '@wordpress/i18n';
-import {
-	useBlockProps,
-	RichText,
-} from '@wordpress/block-editor';
+import { useBlockProps, RichText } from '@wordpress/block-editor';
 import { PanelBody, Dropdown } from '@wordpress/components';
 import {
 	ABSelectControl,
@@ -235,7 +232,9 @@ export function getIconListVars( attributes ) {
 			colorKey: 'itemBgHover',
 		} ),
 		'--ab-il-item-bc': itemBorderColor || undefined,
-		'--ab-il-item-bs': anyBw ? itemBorderStyle || 'solid' : itemBorderStyle || undefined,
+		'--ab-il-item-bs': anyBw
+			? itemBorderStyle || 'solid'
+			: itemBorderStyle || undefined,
 		'--ab-il-item-bw-top': itemBorderTopWidth || undefined,
 		'--ab-il-item-bw-right': itemBorderRightWidth || undefined,
 		'--ab-il-item-bw-bottom': itemBorderBottomWidth || undefined,
@@ -270,13 +269,7 @@ function IconListEdit( { attributes, setAttributes } ) {
 
 	const resolveIcon = useIconNode();
 
-	const {
-		items,
-		layout,
-		iconPosition,
-		itemsAlign,
-		showDivider,
-	} = attributes;
+	const { items, layout, iconPosition, itemsAlign, showDivider } = attributes;
 
 	const list = Array.isArray( items ) ? items : [];
 

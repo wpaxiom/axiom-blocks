@@ -1,5 +1,5 @@
 /**
- * Testimonials — frontend behaviour (progressive enhancement).
+ * Testimonials: frontend behaviour (progressive enhancement).
  *
  * The cards render server-side as a plain grid, so nothing is lost with JS off.
  * This script upgrades a group to a carousel or a continuous marquee, and adds
@@ -160,8 +160,10 @@
 		}
 
 		/* Arrows */
+		/* eslint-disable no-var -- Hoisted: functions above read these before this line runs. */
 		var prevBtn = null;
 		var nextBtn = null;
+		/* eslint-enable no-var */
 		if ( showArrows && total > visible ) {
 			prevBtn = document.createElement( 'button' );
 			prevBtn.type = 'button';
@@ -204,6 +206,7 @@
 			}
 			dotsWrap.style.display = '';
 			for ( let i = 0; i < count; i++ ) {
+				// eslint-disable-next-line no-shadow -- Each dot keeps its own index.
 				( function ( i ) {
 					const dot = document.createElement( 'button' );
 					dot.type = 'button';
@@ -379,6 +382,7 @@
 			initReadMore( root );
 		}
 
+		// eslint-disable-next-line @wordpress/no-unused-vars-before-return -- Cheap attribute read.
 		const layout = root.getAttribute( 'data-layout' );
 		const count = root.querySelectorAll(
 			':scope > .ab-testimonial'

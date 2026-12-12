@@ -20,8 +20,8 @@ $axiom_blocks_row_start = max( 0, (int) ( $axiom_blocks_a['rowStart'] ?? 0 ) );
 $axiom_blocks_row_span  = max( 1, min( 24, (int) ( $axiom_blocks_a['rowSpan'] ?? 1 ) ) );
 
 $axiom_blocks_vars       = array(
-	'--ab-gi-col'   => ( $axiom_blocks_col_start ? $axiom_blocks_col_start . ' / ' : '' ) . 'span ' . $axiom_blocks_col_span,
-	'--ab-gi-row'   => ( $axiom_blocks_row_start ? $axiom_blocks_row_start . ' / ' : '' ) . 'span ' . $axiom_blocks_row_span,
+	'--ab-gi-col'   => ( $axiom_blocks_col_start ? $axiom_blocks_col_start : 'auto' ) . ' / span ' . $axiom_blocks_col_span,
+	'--ab-gi-row'   => ( $axiom_blocks_row_start ? $axiom_blocks_row_start : 'auto' ) . ' / span ' . $axiom_blocks_row_span,
 	'--ab-gi-order' => (int) ( $axiom_blocks_a['itemOrder'] ?? 0 ),
 );
 $axiom_blocks_self_align = array( 'auto', 'stretch', 'start', 'center', 'end' );

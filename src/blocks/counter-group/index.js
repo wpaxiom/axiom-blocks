@@ -94,7 +94,11 @@ const DESIGN = {
 				colorKey: 'cardBorderColor',
 				max: 10,
 			},
-			radius: { keys: CARD_RADIUS, legacyRadius: 'cardBorderRadius', max: 60 },
+			radius: {
+				keys: CARD_RADIUS,
+				legacyRadius: 'cardBorderRadius',
+				max: 60,
+			},
 			shadow: { bind: 'cardShadowCustom' },
 			size: {
 				bind: 'cardMinHeight',
@@ -336,17 +340,25 @@ export function getCounterGroupVars( attributes, device = 'Desktop' ) {
 			? iconChipBorderStyle || 'solid'
 			: undefined,
 		'--ab-counter-icon-chip-bw-top': iconChipBorderTopWidth || undefined,
-		'--ab-counter-icon-chip-bw-right': iconChipBorderRightWidth || undefined,
-		'--ab-counter-icon-chip-bw-bottom': iconChipBorderBottomWidth || undefined,
+		'--ab-counter-icon-chip-bw-right':
+			iconChipBorderRightWidth || undefined,
+		'--ab-counter-icon-chip-bw-bottom':
+			iconChipBorderBottomWidth || undefined,
 		'--ab-counter-icon-chip-bw-left': iconChipBorderLeftWidth || undefined,
-		'--ab-counter-icon-chip-h-bw-top': iconChipBorderTopWidthHover || undefined,
-		'--ab-counter-icon-chip-h-bw-right': iconChipBorderRightWidthHover || undefined,
-		'--ab-counter-icon-chip-h-bw-bottom': iconChipBorderBottomWidthHover || undefined,
-		'--ab-counter-icon-chip-h-bw-left': iconChipBorderLeftWidthHover || undefined,
+		'--ab-counter-icon-chip-h-bw-top':
+			iconChipBorderTopWidthHover || undefined,
+		'--ab-counter-icon-chip-h-bw-right':
+			iconChipBorderRightWidthHover || undefined,
+		'--ab-counter-icon-chip-h-bw-bottom':
+			iconChipBorderBottomWidthHover || undefined,
+		'--ab-counter-icon-chip-h-bw-left':
+			iconChipBorderLeftWidthHover || undefined,
 		'--ab-counter-icon-chip-radius-tl': iconChipRadiusTopLeft || undefined,
 		'--ab-counter-icon-chip-radius-tr': iconChipRadiusTopRight || undefined,
-		'--ab-counter-icon-chip-radius-br': iconChipRadiusBottomRight || undefined,
-		'--ab-counter-icon-chip-radius-bl': iconChipRadiusBottomLeft || undefined,
+		'--ab-counter-icon-chip-radius-br':
+			iconChipRadiusBottomRight || undefined,
+		'--ab-counter-icon-chip-radius-bl':
+			iconChipRadiusBottomLeft || undefined,
 		'--ab-counter-icon-chip-pt': iconChipPaddingTop || undefined,
 		'--ab-counter-icon-chip-pr': iconChipPaddingRight || undefined,
 		'--ab-counter-icon-chip-pb': iconChipPaddingBottom || undefined,
@@ -375,14 +387,22 @@ export function getCounterGroupVars( attributes, device = 'Desktop' ) {
 		// Per-side/corner fall back to the legacy single value so old blocks
 		// (which only set cardBorderWidth / cardBorderRadius) preview the same
 		// as the frontend's render.php fallback.
-		'--ab-counter-card-bw-top': cardBorderTopWidth || cardBorderWidth || undefined,
-		'--ab-counter-card-bw-right': cardBorderRightWidth || cardBorderWidth || undefined,
-		'--ab-counter-card-bw-bottom': cardBorderBottomWidth || cardBorderWidth || undefined,
-		'--ab-counter-card-bw-left': cardBorderLeftWidth || cardBorderWidth || undefined,
-		'--ab-counter-card-radius-tl': cardRadiusTopLeft || cardBorderRadius || undefined,
-		'--ab-counter-card-radius-tr': cardRadiusTopRight || cardBorderRadius || undefined,
-		'--ab-counter-card-radius-br': cardRadiusBottomRight || cardBorderRadius || undefined,
-		'--ab-counter-card-radius-bl': cardRadiusBottomLeft || cardBorderRadius || undefined,
+		'--ab-counter-card-bw-top':
+			cardBorderTopWidth || cardBorderWidth || undefined,
+		'--ab-counter-card-bw-right':
+			cardBorderRightWidth || cardBorderWidth || undefined,
+		'--ab-counter-card-bw-bottom':
+			cardBorderBottomWidth || cardBorderWidth || undefined,
+		'--ab-counter-card-bw-left':
+			cardBorderLeftWidth || cardBorderWidth || undefined,
+		'--ab-counter-card-radius-tl':
+			cardRadiusTopLeft || cardBorderRadius || undefined,
+		'--ab-counter-card-radius-tr':
+			cardRadiusTopRight || cardBorderRadius || undefined,
+		'--ab-counter-card-radius-br':
+			cardRadiusBottomRight || cardBorderRadius || undefined,
+		'--ab-counter-card-radius-bl':
+			cardRadiusBottomLeft || cardBorderRadius || undefined,
 		'--ab-counter-card-radius': cardBorderRadius || undefined,
 		'--ab-counter-card-shadow': cardShadowCustom || undefined,
 		'--ab-counter-card-minh': responsiveVarValue(
@@ -397,7 +417,7 @@ export function getCounterGroupVars( attributes, device = 'Desktop' ) {
 	};
 }
 
-/* Hover background flat color — only when no hover bgType is set (gradient/
+/* Hover background flat color, only when no hover bgType is set (gradient/
  * image override via getBackgroundVars above). */
 function cardBackgroundHover( attributes ) {
 	if ( attributes.cardHoverBgType ) {
@@ -434,7 +454,6 @@ function CounterGroupEdit( { attributes, setAttributes } ) {
 	}
 
 	const {
-		columns,
 		stackOnMobile,
 		showDivider,
 		duration,
@@ -511,16 +530,12 @@ function CounterGroupEdit( { attributes, setAttributes } ) {
 				<ABToggleControl
 					label={ __( 'Stack on mobile', 'axiom-blocks' ) }
 					checked={ !! stackOnMobile }
-					onChange={ ( v ) =>
-						setAttributes( { stackOnMobile: v } )
-					}
+					onChange={ ( v ) => setAttributes( { stackOnMobile: v } ) }
 				/>
 				<ABToggleControl
 					label={ __( 'Dividers between stats', 'axiom-blocks' ) }
 					checked={ !! showDivider }
-					onChange={ ( v ) =>
-						setAttributes( { showDivider: v } )
-					}
+					onChange={ ( v ) => setAttributes( { showDivider: v } ) }
 				/>
 			</PanelBody>
 
@@ -531,9 +546,7 @@ function CounterGroupEdit( { attributes, setAttributes } ) {
 				<ABRangeControl
 					label={ __( 'Duration', 'axiom-blocks' ) }
 					value={ duration ?? 2000 }
-					onChange={ ( v ) =>
-						setAttributes( { duration: v ?? 0 } )
-					}
+					onChange={ ( v ) => setAttributes( { duration: v ?? 0 } ) }
 					min={ 0 }
 					max={ 6000 }
 					step={ 100 }
@@ -564,10 +577,7 @@ function CounterGroupEdit( { attributes, setAttributes } ) {
 				/>
 				<ABToggleControl
 					label={ __( 'Thousands separator', 'axiom-blocks' ) }
-					help={ __(
-						'Group digits, e.g. 1,250.',
-						'axiom-blocks'
-					) }
+					help={ __( 'Group digits, e.g. 1,250.', 'axiom-blocks' ) }
 					checked={ !! thousandsSeparator }
 					onChange={ ( v ) =>
 						setAttributes( { thousandsSeparator: v } )
@@ -633,9 +643,7 @@ function CounterGroupEdit( { attributes, setAttributes } ) {
 						{ label: __( 'Top', 'axiom-blocks' ), value: 'top' },
 						{ label: __( 'Left', 'axiom-blocks' ), value: 'left' },
 					] }
-					onChange={ ( v ) =>
-						setAttributes( { iconPosition: v } )
-					}
+					onChange={ ( v ) => setAttributes( { iconPosition: v } ) }
 				/>
 			</PanelBody>
 
@@ -664,9 +672,7 @@ function CounterGroupEdit( { attributes, setAttributes } ) {
 							value: 'right',
 						},
 					] }
-					onChange={ ( v ) =>
-						setAttributes( { labelPosition: v } )
-					}
+					onChange={ ( v ) => setAttributes( { labelPosition: v } ) }
 				/>
 			</PanelBody>
 		</>

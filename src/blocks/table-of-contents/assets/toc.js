@@ -1,5 +1,5 @@
 /**
- * Table of Contents — frontend behaviour (progressive enhancement).
+ * Table of Contents: frontend behavior (progressive enhancement).
  *
  * The list markup + heading ids are rendered server-side. This script layers on
  * smooth scroll, active-section highlight, a sliding reading-progress rail,
@@ -22,7 +22,7 @@
 
 	/* Scroll the window so `target` sits `offset` px below the top, then keep it
 	 * anchored while the layout settles. The first jump after load routinely
-	 * mis-lands because content above the target shifts *after* we measured it —
+	 * mis-lands because content above the target shifts *after* we measured it:
 	 * lazy-loaded images, a web-font swap, or the panel's own collapse. We
 	 * re-measure a few times and correct, but bail the instant the visitor
 	 * scrolls so we never yank them back. */
@@ -191,6 +191,7 @@
 					history.replaceState( null, '', '#' + s.id );
 				}
 				s.target.setAttribute( 'tabindex', '-1' );
+				s.target.setAttribute( 'data-ab-toc-target', '' );
 				s.target.focus( { preventScroll: true } );
 
 				/* Get out of the way of the content just jumped to. */

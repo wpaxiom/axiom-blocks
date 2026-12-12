@@ -12,7 +12,8 @@
 	border-right-width: var(--ab-acc-cont-bw-right, var(--ab-acc-cont-bw, 0));
 	border-bottom-width: var(--ab-acc-cont-bw-bottom, var(--ab-acc-cont-bw, 0));
 	border-left-width: var(--ab-acc-cont-bw-left, var(--ab-acc-cont-bw, 0));
-	border-radius: var(--ab-acc-cont-radius-tl, var(--ab-acc-cont-radius, 0))
+	border-radius:
+		var(--ab-acc-cont-radius-tl, var(--ab-acc-cont-radius, 0))
 		var(--ab-acc-cont-radius-tr, var(--ab-acc-cont-radius, 0))
 		var(--ab-acc-cont-radius-br, var(--ab-acc-cont-radius, 0))
 		var(--ab-acc-cont-radius-bl, var(--ab-acc-cont-radius, 0));
@@ -29,7 +30,8 @@
 	border-right-width: var(--ab-acc-bw-right, var(--ab-acc-border-width, 1px));
 	border-bottom-width: var(--ab-acc-bw-bottom, var(--ab-acc-border-width, 1px));
 	border-left-width: var(--ab-acc-bw-left, var(--ab-acc-border-width, 1px));
-	border-radius: var(--ab-acc-radius-tl, var(--ab-acc-radius, 8px))
+	border-radius:
+		var(--ab-acc-radius-tl, var(--ab-acc-radius, 8px))
 		var(--ab-acc-radius-tr, var(--ab-acc-radius, 8px))
 		var(--ab-acc-radius-br, var(--ab-acc-radius, 8px))
 		var(--ab-acc-radius-bl, var(--ab-acc-radius, 8px));
@@ -51,7 +53,8 @@
 	align-items: center;
 	gap: 12px;
 	margin: 0;
-	padding: var(--ab-acc-header-pt, 16px) var(--ab-acc-header-pr, 20px)
+	padding:
+		var(--ab-acc-header-pt, 16px) var(--ab-acc-header-pr, 20px)
 		var(--ab-acc-header-pb, 16px) var(--ab-acc-header-pl, 20px);
 	background: var(--ab-acc-header-bg, #f6f7f8);
 	color: var(--ab-acc-header-color, inherit);
@@ -140,7 +143,8 @@
 	box-sizing: border-box;
 	max-width: var(--ab-acc-body-maxw, none);
 	margin-inline: auto;
-	padding: var(--ab-acc-body-pt, 16px) var(--ab-acc-body-pr, 16px)
+	padding:
+		var(--ab-acc-body-pt, 16px) var(--ab-acc-body-pr, 16px)
 		var(--ab-acc-body-pb, 16px) var(--ab-acc-body-pl, 16px);
 	background: var(--ab-acc-body-bg, #fff);
 	color: var(--ab-acc-body-color, inherit);
@@ -150,7 +154,8 @@
 	border-right-width: var(--ab-acc-body-bw-right, 0);
 	border-bottom-width: var(--ab-acc-body-bw-bottom, 0);
 	border-left-width: var(--ab-acc-body-bw-left, 0);
-	border-radius: var(--ab-acc-body-radius-tl, 0)
+	border-radius:
+		var(--ab-acc-body-radius-tl, 0)
 		var(--ab-acc-body-radius-tr, 0) var(--ab-acc-body-radius-br, 0)
 		var(--ab-acc-body-radius-bl, 0);
 

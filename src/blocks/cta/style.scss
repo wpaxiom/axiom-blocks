@@ -1,0 +1,252 @@
+/**
+ * Call to Action: shared styles (editor + frontend).
+ *
+ * Every custom property the block emits has its default declared on the root, so
+ * a Call to Action nested inside another never inherits the outer one's values.
+ * Width, max-width and min-height are inline only: a max-width here would outrank
+ * the theme's content width.
+ */
+
+@mixin ab-cta-stacked {
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: var(--ab-cta-valign);
+
+	> .ab-cta__content {
+		flex: 0 1 auto;
+	}
+
+	> .axiom-blocks-button-group {
+		order: 2;
+	}
+
+	&.ab-cta--actions-first > .axiom-blocks-button-group {
+		order: 0;
+	}
+}
+
+.ab-cta {
+	--ab-cta-bg: #71717a14;
+	--ab-cta-bg-h: var(--ab-cta-bg);
+	--ab-cta-attach: scroll;
+	--ab-cta-h-attach: var(--ab-cta-attach);
+	--ab-cta-overlay-bg: transparent;
+	--ab-cta-overlay-opacity: 0;
+	--ab-cta-overlay-blend: normal;
+	--ab-cta-h-overlay-bg: var(--ab-cta-overlay-bg);
+	--ab-cta-h-overlay-opacity: var(--ab-cta-overlay-opacity);
+	--ab-cta-h-overlay-blend: var(--ab-cta-overlay-blend);
+	--ab-cta-bs: solid;
+	--ab-cta-bc: currentcolor;
+	--ab-cta-bc-h: var(--ab-cta-bc);
+	--ab-cta-bw-top: 0;
+	--ab-cta-bw-right: 0;
+	--ab-cta-bw-bottom: 0;
+	--ab-cta-bw-left: 0;
+	--ab-cta-radius-tl: 12px;
+	--ab-cta-radius-tr: 12px;
+	--ab-cta-radius-br: 12px;
+	--ab-cta-radius-bl: 12px;
+	--ab-cta-shadow: none;
+	--ab-cta-shadow-h: var(--ab-cta-shadow);
+	--ab-cta-lift: 0;
+	--ab-cta-gap: 24px;
+	--ab-cta-valign: center;
+	--ab-cta-content-align: center;
+	--ab-cta-content-self: center;
+	--ab-cta-content-mw: 640px;
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: var(--ab-cta-valign);
+	gap: var(--ab-cta-gap);
+	box-sizing: border-box;
+	padding: 48px 40px;
+	background: var(--ab-cta-bg);
+	background-attachment: var(--ab-cta-attach);
+	border-style: var(--ab-cta-bs);
+	border-color: var(--ab-cta-bc);
+	border-top-width: var(--ab-cta-bw-top);
+	border-right-width: var(--ab-cta-bw-right);
+	border-bottom-width: var(--ab-cta-bw-bottom);
+	border-left-width: var(--ab-cta-bw-left);
+	border-radius:
+		var(--ab-cta-radius-tl) var(--ab-cta-radius-tr)
+		var(--ab-cta-radius-br) var(--ab-cta-radius-bl);
+	box-shadow: var(--ab-cta-shadow);
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		box-shadow 0.2s ease,
+		transform 0.2s ease;
+
+	@media (max-width: 780px) {
+		padding: 32px 24px;
+	}
+
+	// Overlay layer, between the background and the content.
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		background: var(--ab-cta-overlay-bg);
+		opacity: var(--ab-cta-overlay-opacity);
+		mix-blend-mode: var(--ab-cta-overlay-blend);
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	&:hover,
+	&.is-linked:focus-within {
+		background: var(--ab-cta-bg-h);
+		background-attachment: var(--ab-cta-h-attach);
+		border-color: var(--ab-cta-bc-h);
+		box-shadow: var(--ab-cta-shadow-h);
+
+		&::after {
+			background: var(--ab-cta-h-overlay-bg);
+			opacity: var(--ab-cta-h-overlay-opacity);
+			mix-blend-mode: var(--ab-cta-h-overlay-blend);
+		}
+	}
+
+	&.has-hover-lift:hover,
+	&.has-hover-lift.is-linked:focus-within {
+		transform: translateY(var(--ab-cta-lift));
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none;
+
+		&.has-hover-lift:hover,
+		&.has-hover-lift.is-linked:focus-within {
+			transform: none;
+		}
+	}
+
+	> .ab-cta__content,
+	> .axiom-blocks-button-group {
+		position: relative;
+		z-index: 1;
+		box-sizing: border-box;
+		margin-top: 0;
+		margin-bottom: 0;
+	}
+
+	> .ab-cta__content {
+		order: 1;
+		align-self: var(--ab-cta-content-self);
+		width: 100%;
+		min-width: 0;
+		max-width: var(--ab-cta-content-mw);
+		text-align: var(--ab-cta-content-align);
+	}
+
+	// Full width, so the group's own Alignment setting places the buttons.
+	> .axiom-blocks-button-group {
+		order: 2;
+		align-self: stretch;
+	}
+}
+
+.ab-cta__content > * {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.ab-cta__content > * + * {
+	margin-top: 12px;
+}
+
+.ab-cta--valign-start {
+	--ab-cta-valign: flex-start;
+}
+
+.ab-cta--valign-end {
+	--ab-cta-valign: flex-end;
+}
+
+.ab-cta--split {
+	--ab-cta-content-align: left;
+	--ab-cta-content-self: auto;
+	--ab-cta-content-mw: none;
+
+	flex-direction: row;
+	align-items: var(--ab-cta-valign);
+	justify-content: space-between;
+
+	> .ab-cta__content {
+		flex: 1 1 auto;
+		align-self: auto;
+		width: auto;
+	}
+
+	> .axiom-blocks-button-group {
+		flex: 0 0 auto;
+		align-self: auto;
+		max-width: 100%;
+	}
+
+	&.ab-cta--actions-start > .axiom-blocks-button-group {
+		order: 0;
+	}
+
+	// The editor stacks by its preview device, so it sets this class itself.
+	&.is-stacked {
+
+		@include ab-cta-stacked;
+	}
+
+	&.ab-cta--stack-tablet {
+
+		@media (max-width: 780px) {
+
+			@include ab-cta-stacked;
+		}
+	}
+
+	&.ab-cta--stack-mobile {
+
+		@media (max-width: 360px) {
+
+			@include ab-cta-stacked;
+		}
+	}
+}
+
+// Whole-box link. It is a sibling of the content, never a parent, so inner
+// buttons stay valid HTML. The content lets clicks through to it, and anything
+// interactive inside takes them back.
+.ab-cta > .ab-cta__link {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: inherit;
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
+}
+
+.ab-cta.is-linked > .ab-cta__content,
+.ab-cta.is-linked > .axiom-blocks-button-group {
+	pointer-events: none;
+
+	a,
+	button,
+	input,
+	select,
+	textarea,
+	label,
+	summary,
+	audio,
+	video,
+	iframe,
+	[tabindex] {
+		pointer-events: auto;
+	}
+}

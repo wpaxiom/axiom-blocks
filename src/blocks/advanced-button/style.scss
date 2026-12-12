@@ -1,5 +1,5 @@
 /**
- * Advanced Button — frontend styles.
+ * Advanced Button: frontend styles.
  *
  * All dynamic values arrive as CSS custom properties set inline by render.php
  * (and mirrored by edit). Hover colors are vars consumed here, and the
@@ -9,17 +9,17 @@
 $advbtn-purple: #7c3aed;
 $advbtn-purple-dark: #6d28d9;
 
-// Plain block-level wrapper — same shape as Advanced Heading's `.ab-ah`, so the
+// Plain block-level wrapper, same shape as Advanced Heading's `.ab-ah`, so the
 // constrained layout (editor AND frontend) places the block in the content column,
 // lined up with paragraphs. The inline button sits at the start; native align
 // (Wide / Full) is theme-sized on this wrapper. (display:flex here broke the
-// editor's content-width constraint — keep it a normal block.)
+// editor's content-width constraint. Keep it a normal block.)
 .ab-adv-btn-wrap {
 	display: block;
 
 	// The button is inline-flex, so this wrapper would otherwise build a line
 	// box sized by the inherited line-height strut and pin the button to its
-	// top — leaving phantom space below it and knocking the button off-centre
+	// top, leaving phantom space below it and knocking the button off-centre
 	// against its siblings in a flex row. Zeroing the strut makes the wrapper
 	// hug the button; `.ab-adv-btn` re-establishes its own line-height below.
 	line-height: 0;
@@ -59,8 +59,12 @@ $advbtn-purple-dark: #6d28d9;
 	line-height: 1.2;
 	text-decoration: none;
 	cursor: pointer;
-	transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease,
-		box-shadow 0.2s ease, transform 0.2s ease;
+	transition:
+		color 0.2s ease,
+		background 0.2s ease,
+		border-color 0.2s ease,
+		box-shadow 0.2s ease,
+		transform 0.2s ease;
 
 	// ── Size presets (fallback for old content; granular controls override) ──
 	&--sm {
@@ -95,7 +99,7 @@ $advbtn-purple-dark: #6d28d9;
 		// Feed the shared var chain rather than setting border-width directly.
 		// As a raw property this rule (0,1,0) beat the base longhands at rest but
 		// lost to `.ab-adv-btn:hover` (0,2,0), so an outline button with its own
-		// borderWidth rendered 2px at rest and its configured width on hover —
+		// borderWidth rendered 2px at rest and its configured width on hover,
 		// a size change that re-centred the flex row, slid the button out from
 		// under the cursor and flickered. Inline vars still override these.
 		--ab-advbtn-bw-top: 2px;
@@ -154,10 +158,7 @@ $advbtn-purple-dark: #6d28d9;
 	}
 
 	&:hover &__sub {
-		color: var(
-			--ab-advbtn-sub-h-color,
-			var(--ab-advbtn-sub-color, inherit)
-		);
+		color: var(--ab-advbtn-sub-h-color, var(--ab-advbtn-sub-color, inherit));
 	}
 
 	&__icon {
@@ -173,10 +174,7 @@ $advbtn-purple-dark: #6d28d9;
 	}
 
 	&:hover &__icon {
-		color: var(
-			--ab-advbtn-icon-h-color,
-			var(--ab-advbtn-icon-color, inherit)
-		);
+		color: var(--ab-advbtn-icon-h-color, var(--ab-advbtn-icon-color, inherit));
 	}
 
 	&.is-icon-only &__content {
@@ -220,6 +218,7 @@ button.ab-adv-btn {
 }
 
 @keyframes ab-advbtn-pulse {
+
 	0% {
 		transform: scale(1);
 	}
@@ -244,12 +243,7 @@ button.ab-adv-btn {
 		left: -80%;
 		width: 50%;
 		height: 100%;
-		background: linear-gradient(
-			100deg,
-			transparent,
-			rgba(255, 255, 255, 0.35),
-			transparent
-		);
+		background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
 		transform: skewX(-20deg);
 		pointer-events: none;
 	}
@@ -260,6 +254,7 @@ button.ab-adv-btn {
 }
 
 @keyframes ab-advbtn-shine {
+
 	to {
 		left: 130%;
 	}

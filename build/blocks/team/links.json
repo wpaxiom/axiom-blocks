@@ -1,0 +1,162 @@
+{
+	"facebook.com": {
+		"label": "Facebook",
+		"icon": "brand-facebook",
+		"color": "#0866ff"
+	},
+	"x.com": {
+		"label": "X",
+		"icon": "brand-x",
+		"color": "#000000"
+	},
+	"linkedin.com": {
+		"label": "LinkedIn",
+		"icon": "brand-linkedin",
+		"color": "#0a66c2"
+	},
+	"instagram.com": {
+		"label": "Instagram",
+		"icon": "brand-instagram",
+		"color": "#e4405f"
+	},
+	"youtube.com": {
+		"label": "YouTube",
+		"icon": "brand-youtube",
+		"color": "#ff0000"
+	},
+	"tiktok.com": {
+		"label": "TikTok",
+		"icon": "brand-tiktok",
+		"color": "#000000"
+	},
+	"github.com": {
+		"label": "GitHub",
+		"icon": "brand-github",
+		"color": "#24292f"
+	},
+	"bsky.app": {
+		"label": "Bluesky",
+		"icon": "brand-bluesky",
+		"color": "#1185fe"
+	},
+	"threads.com": {
+		"label": "Threads",
+		"icon": "brand-threads",
+		"color": "#000000"
+	},
+	"threads.net": {
+		"label": "Threads",
+		"icon": "brand-threads",
+		"color": "#000000"
+	},
+	"mastodon.social": {
+		"label": "Mastodon",
+		"icon": "brand-mastodon",
+		"color": "#6364ff"
+	},
+	"pinterest.com": {
+		"label": "Pinterest",
+		"icon": "brand-pinterest",
+		"color": "#bd081c"
+	},
+	"reddit.com": {
+		"label": "Reddit",
+		"icon": "brand-reddit",
+		"color": "#ff4500"
+	},
+	"t.me": {
+		"label": "Telegram",
+		"icon": "brand-telegram",
+		"color": "#26a5e4"
+	},
+	"wa.me": {
+		"label": "WhatsApp",
+		"icon": "brand-whatsapp",
+		"color": "#25d366"
+	},
+	"discord.gg": {
+		"label": "Discord",
+		"icon": "brand-discord",
+		"color": "#5865f2"
+	},
+	"discord.com": {
+		"label": "Discord",
+		"icon": "brand-discord",
+		"color": "#5865f2"
+	},
+	"twitch.tv": {
+		"label": "Twitch",
+		"icon": "brand-twitch",
+		"color": "#9146ff"
+	},
+	"spotify.com": {
+		"label": "Spotify",
+		"icon": "brand-spotify",
+		"color": "#1ed760"
+	},
+	"dribbble.com": {
+		"label": "Dribbble",
+		"icon": "brand-dribbble",
+		"color": "#ea4c89"
+	},
+	"behance.net": {
+		"label": "Behance",
+		"icon": "brand-behance",
+		"color": "#1769ff"
+	},
+	"medium.com": {
+		"label": "Medium",
+		"icon": "brand-medium",
+		"color": "#000000"
+	},
+	"snapchat.com": {
+		"label": "Snapchat",
+		"icon": "brand-snapchat",
+		"color": "#fffc00"
+	},
+	"tumblr.com": {
+		"label": "Tumblr",
+		"icon": "brand-tumblr",
+		"color": "#36465d"
+	},
+	"vk.com": {
+		"label": "VK",
+		"icon": "brand-vk",
+		"color": "#0077ff"
+	},
+	"xing.com": {
+		"label": "Xing",
+		"icon": "brand-xing",
+		"color": "#006567"
+	},
+	"line.me": {
+		"label": "LINE",
+		"icon": "brand-line",
+		"color": "#00c300"
+	},
+	"wordpress.org": {
+		"label": "WordPress",
+		"icon": "brand-wordpress",
+		"color": "#21759b"
+	},
+	"twitter.com": {
+		"label": "X",
+		"icon": "brand-x",
+		"color": "#000000"
+	},
+	"mailto": {
+		"label": "Email",
+		"icon": "mail",
+		"color": ""
+	},
+	"tel": {
+		"label": "Phone",
+		"icon": "phone",
+		"color": ""
+	},
+	"*": {
+		"label": "Website",
+		"icon": "globe",
+		"color": ""
+	}
+}

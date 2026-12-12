@@ -1,6 +1,6 @@
 <?php
 /**
- * Testimonials (group) — frontend render (wrapper + optional review schema).
+ * Testimonials (group): frontend render (wrapper + optional review schema).
  *
  * @package AxiomBlocks
  * @var array    $attributes
@@ -37,46 +37,46 @@ $axiom_blocks_show_rate  = ! isset( $axiom_blocks_a['showRating'] ) || ! empty( 
 $axiom_blocks_show_quote = ! isset( $axiom_blocks_a['showQuoteIcon'] ) || ! empty( $axiom_blocks_a['showQuoteIcon'] );
 $axiom_blocks_readmore   = ! empty( $axiom_blocks_a['readMore'] );
 
-/* ── Cascading CSS custom properties ──────────────────────────────────────── */
+// ── Cascading CSS custom properties ────────────────────────────────────────
 $axiom_blocks_var_map     = array(
-	'--ab-tst-cols'         => 'columns',
-	'--ab-tst-gap'          => 'gap',
-	'--ab-tst-card-bc'      => 'cardBorderColor',
-	'--ab-tst-card-bw'      => 'cardBorderWidth',
-	'--ab-tst-card-radius'  => 'cardRadius',
-	'--ab-tst-card-gap'     => 'cardGap',
-	'--ab-tst-card-pt'      => 'cardPaddingTop',
-	'--ab-tst-card-pr'      => 'cardPaddingRight',
-	'--ab-tst-card-pb'      => 'cardPaddingBottom',
-	'--ab-tst-card-pl'      => 'cardPaddingLeft',
-	'--ab-tst-avatar-size'  => 'avatarSize',
-	'--ab-tst-avatar-bc'    => 'avatarBorderColor',
+	'--ab-tst-cols'             => 'columns',
+	'--ab-tst-gap'              => 'gap',
+	'--ab-tst-card-bc'          => 'cardBorderColor',
+	'--ab-tst-card-bw'          => 'cardBorderWidth',
+	'--ab-tst-card-radius'      => 'cardRadius',
+	'--ab-tst-card-gap'         => 'cardGap',
+	'--ab-tst-card-pt'          => 'cardPaddingTop',
+	'--ab-tst-card-pr'          => 'cardPaddingRight',
+	'--ab-tst-card-pb'          => 'cardPaddingBottom',
+	'--ab-tst-card-pl'          => 'cardPaddingLeft',
+	'--ab-tst-avatar-size'      => 'avatarSize',
+	'--ab-tst-avatar-bc'        => 'avatarBorderColor',
 	'--ab-tst-avatar-bw-top'    => 'avatarBorderTopWidth',
 	'--ab-tst-avatar-bw-right'  => 'avatarBorderRightWidth',
 	'--ab-tst-avatar-bw-bottom' => 'avatarBorderBottomWidth',
 	'--ab-tst-avatar-bw-left'   => 'avatarBorderLeftWidth',
-	'--ab-tst-mono-bg'      => 'monoBg',
-	'--ab-tst-mono-color'   => 'monoColor',
-	'--ab-tst-rating'       => 'ratingColor',
-	'--ab-tst-quote-icon'   => 'quoteIconColor',
-	'--ab-tst-nav'          => 'navColor',
-	'--ab-tst-clamp'        => 'readMoreLines',
-	'--ab-tst-marquee-time' => 'marqueeSpeed',
-	'--ab-tst-name-color'   => 'nameColor',
-	'--ab-tst-role-color'   => 'roleColor',
-	'--ab-tst-comp-color'   => 'companyColor',
-	'--ab-tst-quote-color'  => 'quoteColor',
-	'--ab-tst-card-shadow'   => 'cardShadowCustom',
-	'--ab-tst-card-shadow-h' => 'cardShadowCustomHover',
+	'--ab-tst-mono-bg'          => 'monoBg',
+	'--ab-tst-mono-color'       => 'monoColor',
+	'--ab-tst-rating'           => 'ratingColor',
+	'--ab-tst-quote-icon'       => 'quoteIconColor',
+	'--ab-tst-nav'              => 'navColor',
+	'--ab-tst-clamp'            => 'readMoreLines',
+	'--ab-tst-marquee-time'     => 'marqueeSpeed',
+	'--ab-tst-name-color'       => 'nameColor',
+	'--ab-tst-role-color'       => 'roleColor',
+	'--ab-tst-comp-color'       => 'companyColor',
+	'--ab-tst-quote-color'      => 'quoteColor',
+	'--ab-tst-card-shadow'      => 'cardShadowCustom',
+	'--ab-tst-card-shadow-h'    => 'cardShadowCustomHover',
 );
 $axiom_blocks_typo_groups = array(
-	'name'    => 'name',
-	'role'    => 'role',
-	'comp'    => 'company',
-	'quote'   => 'quote',
-	'mono'    => 'mono',
+	'name'  => 'name',
+	'role'  => 'role',
+	'comp'  => 'company',
+	'quote' => 'quote',
+	'mono'  => 'mono',
 );
-$axiom_blocks_typo_props = array(
+$axiom_blocks_typo_props  = array(
 	'ff' => 'FontFamily',
 	'fw' => 'FontWeight',
 	'fs' => 'FontSize',
@@ -99,13 +99,13 @@ foreach ( $axiom_blocks_var_map as $axiom_blocks_css_var => $axiom_blocks_attr_k
 	}
 }
 
-/* Card background — flat color (legacy `cardBg`, cardBgType empty) is the
-   fallback; gradient/image (cardBgType set) win. Mirrors getTestimonialsVars(). */
+// Card background: flat color (legacy `cardBg`, cardBgType empty) is the
+// fallback; gradient/image (cardBgType set) win. Mirrors getTestimonialsVars().
 $axiom_blocks_card_bg = Background::value( $axiom_blocks_a, 'card', 'cardBg' );
 if ( '' !== $axiom_blocks_card_bg ) {
 	$axiom_blocks_style_parts[] = '--ab-tst-card-bg: ' . $axiom_blocks_card_bg;
 }
-$axiom_blocks_style_parts = array_merge(
+$axiom_blocks_style_parts   = array_merge(
 	$axiom_blocks_style_parts,
 	Background::layer_vars( $axiom_blocks_a, 'card', 'ab-tst-card' )
 );
@@ -118,9 +118,9 @@ $axiom_blocks_style_parts = array_merge(
 	Background::layer_vars( $axiom_blocks_a, 'cardHover', 'ab-tst-card-h' )
 );
 
-/* Card border — per-side widths fall back to the legacy single `cardBorderWidth`;
-   style + color are single-value. */
-$axiom_blocks_card_bw_map = array(
+// Card border: per-side widths fall back to the legacy single `cardBorderWidth`;
+// style + color are single-value.
+$axiom_blocks_card_bw_map      = array(
 	'top'    => 'cardBorderTopWidth',
 	'right'  => 'cardBorderRightWidth',
 	'bottom' => 'cardBorderBottomWidth',
@@ -134,7 +134,7 @@ foreach ( $axiom_blocks_card_bw_map as $axiom_blocks_side => $axiom_blocks_attr_
 		$axiom_blocks_val = $axiom_blocks_card_bw_fallback;
 	}
 	if ( '' !== $axiom_blocks_val ) {
-		$axiom_blocks_any_card_bw     = true;
+		$axiom_blocks_any_card_bw   = true;
 		$axiom_blocks_style_parts[] = '--ab-tst-card-bw-' . $axiom_blocks_side . ': ' . $axiom_blocks_val;
 	}
 }
@@ -145,8 +145,8 @@ if ( $axiom_blocks_any_card_bw ) {
 	$axiom_blocks_style_parts[] = '--ab-tst-card-bs: ' . $axiom_blocks_card_border_style;
 }
 
-/* Card radius — per-corner falls back to the legacy single `cardRadius`. */
-$axiom_blocks_card_radius_map = array(
+// Card radius: per-corner falls back to the legacy single `cardRadius`.
+$axiom_blocks_card_radius_map      = array(
 	'tl' => 'cardRadiusTopLeft',
 	'tr' => 'cardRadiusTopRight',
 	'br' => 'cardRadiusBottomRight',
@@ -163,8 +163,8 @@ foreach ( $axiom_blocks_card_radius_map as $axiom_blocks_corner => $axiom_blocks
 	}
 }
 
-/* Avatar border — per-side widths; style + color single-value. Unset ⇒ no ring
-   (box-sizing keeps the ring inside the size). */
+// Avatar border: per-side widths; style + color single-value. Unset ⇒ no ring
+// (box-sizing keeps the ring inside the size).
 $axiom_blocks_avatar_bw_map = array(
 	'top'    => 'avatarBorderTopWidth',
 	'right'  => 'avatarBorderRightWidth',
@@ -174,7 +174,7 @@ $axiom_blocks_avatar_bw_map = array(
 $axiom_blocks_any_avatar_bw = false;
 foreach ( $axiom_blocks_avatar_bw_map as $axiom_blocks_side => $axiom_blocks_attr_key ) {
 	if ( ! empty( $axiom_blocks_a[ $axiom_blocks_attr_key ] ) ) {
-		$axiom_blocks_any_avatar_bw   = true;
+		$axiom_blocks_any_avatar_bw = true;
 		$axiom_blocks_style_parts[] = '--ab-tst-avatar-bw-' . $axiom_blocks_side . ': ' . $axiom_blocks_a[ $axiom_blocks_attr_key ];
 	}
 }
@@ -182,13 +182,13 @@ if ( $axiom_blocks_any_avatar_bw ) {
 	$axiom_blocks_style_parts[] = '--ab-tst-avatar-bs: ' . ( '' !== (string) ( $axiom_blocks_a['avatarBorderStyle'] ?? '' ) ? $axiom_blocks_a['avatarBorderStyle'] : 'solid' );
 }
 
-/* Card min-height is responsive — the desktop value is inline-only (unset ⇒
-   auto), and ResponsiveProps adds the per-device media rules. */
+// Card min-height is responsive: the desktop value is inline-only (unset ⇒
+// auto), and ResponsiveProps adds the per-device media rules.
 if ( ! empty( $axiom_blocks_a['cardMinHeight'] ) ) {
 	$axiom_blocks_style_parts[] = '--ab-tst-card-minh: ' . $axiom_blocks_a['cardMinHeight'];
 }
 
-/* Hover lift — stored negative (upward); 0/unset ⇒ no transform. */
+// Hover lift: stored negative (upward); 0/unset ⇒ no transform.
 $axiom_blocks_lift = (int) ( $axiom_blocks_a['hoverLift'] ?? 0 );
 if ( $axiom_blocks_lift > 0 ) {
 	$axiom_blocks_style_parts[] = '--ab-tst-lift: -' . $axiom_blocks_lift . 'px';
@@ -197,7 +197,7 @@ if ( $axiom_blocks_lift > 0 ) {
 $axiom_blocks_wrapper_style = implode( '; ', $axiom_blocks_style_parts );
 $axiom_blocks_wrapper_style = Spacing::merge( $axiom_blocks_wrapper_style, $axiom_blocks_a );
 
-/* ── Wrapper classes ──────────────────────────────────────────────────────── */
+// ── Wrapper classes ────────────────────────────────────────────────────────
 $axiom_blocks_classes = array(
 	'ab-testimonials',
 	'ab-testimonials--' . $axiom_blocks_layout,
@@ -235,10 +235,10 @@ $axiom_blocks_merged_style_parts = array_filter(
 		rtrim( trim( $axiom_blocks_wrapper_style ), ';' ),
 	)
 );
-$axiom_blocks_style_attr = safecss_filter_attr( implode( ';', $axiom_blocks_merged_style_parts ) );
-$axiom_blocks_id_attr    = $axiom_blocks_block_supports['id'] ?? '';
+$axiom_blocks_style_attr         = safecss_filter_attr( implode( ';', $axiom_blocks_merged_style_parts ) );
+$axiom_blocks_id_attr            = $axiom_blocks_block_supports['id'] ?? '';
 
-/* ── Behaviour data attributes (read by the viewScript) ───────────────────── */
+// ── Behaviour data attributes (read by the viewScript) ─────────────────────
 $axiom_blocks_data = array(
 	'data-layout'  => $axiom_blocks_layout,
 	'data-columns' => (string) (int) ( $axiom_blocks_a['columns'] ?? 3 ),
@@ -270,7 +270,7 @@ if ( $axiom_blocks_readmore ) {
 	<?php echo wp_kses( $content, AllowedHtml::post_with_svg() ); ?>
 </div>
 <?php
-/* ── Opt-in review schema (schema.org Review + AggregateRating) ────────────── */
+// ── Opt-in review schema (schema.org Review + AggregateRating) ──────────────
 if ( empty( $axiom_blocks_a['reviewSchema'] ) ) {
 	return;
 }
@@ -301,8 +301,8 @@ foreach ( $axiom_blocks_items as $axiom_blocks_item ) {
 		),
 		'reviewBody'   => $axiom_blocks_ibody,
 	);
-	$axiom_blocks_irole = trim( (string) ( $axiom_blocks_iattr['role'] ?? '' ) );
-	$axiom_blocks_icomp = trim( (string) ( $axiom_blocks_iattr['company'] ?? '' ) );
+	$axiom_blocks_irole  = trim( (string) ( $axiom_blocks_iattr['role'] ?? '' ) );
+	$axiom_blocks_icomp  = trim( (string) ( $axiom_blocks_iattr['company'] ?? '' ) );
 	if ( '' !== $axiom_blocks_irole ) {
 		$axiom_blocks_review['author']['jobTitle'] = $axiom_blocks_irole;
 	}
@@ -326,9 +326,9 @@ if ( empty( $axiom_blocks_reviews ) ) {
 	return;
 }
 
-$axiom_blocks_count    = count( $axiom_blocks_reviews );
-$axiom_blocks_item_nm  = trim( (string) ( $axiom_blocks_a['itemName'] ?? '' ) );
-$axiom_blocks_schema   = array(
+$axiom_blocks_count   = count( $axiom_blocks_reviews );
+$axiom_blocks_item_nm = trim( (string) ( $axiom_blocks_a['itemName'] ?? '' ) );
+$axiom_blocks_schema  = array(
 	'@context'        => 'https://schema.org',
 	'@type'           => '' !== $axiom_blocks_item_nm ? 'Product' : 'Organization',
 	'name'            => '' !== $axiom_blocks_item_nm ? $axiom_blocks_item_nm : get_bloginfo( 'name' ),

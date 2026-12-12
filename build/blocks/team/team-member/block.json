@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "axiom-blocks/team-member",
+	"version": "1.0.0",
+	"title": "Team Member",
+	"category": "axiom-blocks",
+	"description": "One person in a Team Members block.",
+	"textdomain": "axiom-blocks",
+	"icon": "admin-users",
+	"parent": ["axiom-blocks/team"],
+	"usesContext": ["axiom-blocks/teamNameTag", "axiom-blocks/teamShowRole", "axiom-blocks/teamShowCaption", "axiom-blocks/teamShowBio", "axiom-blocks/teamShowLinks", "axiom-blocks/teamShowDivider", "axiom-blocks/teamLinksPosition", "axiom-blocks/teamLinkColors", "axiom-blocks/teamMoreText"],
+	"attributes": {
+		"name": { "type": "string", "default": "" },
+		"role": { "type": "string", "default": "" },
+		"caption": { "type": "string", "default": "" },
+		"bio": { "type": "string", "default": "" },
+		"fullBio": { "type": "string", "default": "" },
+		"photoId": { "type": "number", "default": 0 },
+		"photoUrl": { "type": "string", "default": "" },
+		"photoAlt": { "type": "string", "default": "" },
+		"photoFocus": { "type": "string", "default": "" },
+		"linkUrl": { "type": "string", "default": "" },
+		"linkNewTab": { "type": "boolean", "default": false },
+		"links": { "type": "array", "default": [] }
+	},
+	"supports": {"html": false, "reusable": false},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

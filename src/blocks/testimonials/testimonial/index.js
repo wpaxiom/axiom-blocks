@@ -26,7 +26,7 @@ const QUOTE_SVG = (
 	</svg>
 );
 
-/* The source row's shield-check — same path data as render.php. */
+/* The source row's shield-check, same path data as render.php. */
 const CHECK_SVG = (
 	<svg
 		viewBox="0 0 24 24"
@@ -78,6 +78,7 @@ function hueOf( name ) {
 	let hash = 0;
 	const str = name || '';
 	for ( let i = 0; i < str.length; i++ ) {
+		// eslint-disable-next-line no-bitwise -- Keeps the hash an unsigned 32-bit integer.
 		hash = ( hash * 31 + str.charCodeAt( i ) ) >>> 0;
 	}
 	return hash % 360;
@@ -112,7 +113,7 @@ function TestimonialEdit( { attributes, setAttributes } ) {
 	const showInitials = useInitials && !! initials;
 	const showImage = !! avatarUrl && ! useInitials;
 
-	// Source row — mirrors render.php so the card is the same height here.
+	// Source row: mirrors render.php so the card is the same height here.
 	const platformLabel =
 		'custom' === sourcePlatform
 			? sourceLabel || ''
@@ -120,7 +121,7 @@ function TestimonialEdit( { attributes, setAttributes } ) {
 	const dateDisplay = reviewDate
 		? dateI18n( getSettings().formats.date, reviewDate )
 		: '';
-	// Monogram cascade — this card's own colors are inline (they win), then the
+	// Monogram cascade: this card's own colors are inline (they win), then the
 	// block-level Monogram part's --ab-tst-mono-*, then the hue derived from the
 	// name. monoFontSize/monoFontWeight are the retired per-card controls: still
 	// honoured for content saved before the Monogram part existed.

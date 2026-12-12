@@ -89,7 +89,7 @@ foreach ( (array) ( $axiom_blocks_a['items'] ?? array() ) as $axiom_blocks_item 
 	if ( ! empty( $axiom_blocks_net['instance'] ) ) {
 		$axiom_blocks_extra .= ' data-ab-ss-instance="1"';
 	}
-	/* translators: %s: social network name, e.g. "Facebook". */
+	// translators: %s: social network name, e.g. "Facebook".
 	$axiom_blocks_label = sprintf( __( 'Share on %s', 'axiom-blocks' ), $axiom_blocks_name );
 	if ( 'email' === $axiom_blocks_key ) {
 		$axiom_blocks_label = __( 'Share by email', 'axiom-blocks' );

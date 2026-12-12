@@ -283,7 +283,7 @@ function StarRatingEdit( { attributes, setAttributes } ) {
 							] }
 							onChange={ setValue }
 							help={ __(
-								'Aligns the whole row — stars and labels together.',
+								'Aligns the stars and labels together.',
 								'axiom-blocks'
 							) }
 						/>

@@ -299,7 +299,7 @@ final class ContactFormHandler {
 
 			$max = (int) ( $field['max_length'] ?? 0 );
 			if ( $max > 0 && self::length( $text ) > $max ) {
-				/* translators: %d: maximum number of characters. */
+				// translators: %d: maximum number of characters.
 				$errors[ $key ] = sprintf( __( 'Keep this under %d characters.', 'axiom-blocks' ), $max );
 				$values[ $key ] = self::clip( $text, $max );
 				continue;
@@ -347,11 +347,11 @@ final class ContactFormHandler {
 					return __( 'Enter a valid date.', 'axiom-blocks' );
 				}
 				if ( '' !== ( $field['min_date'] ?? '' ) && $date < $field['min_date'] ) {
-					/* translators: %s: earliest allowed date. */
+					// translators: %s: earliest allowed date.
 					return sprintf( __( 'Choose a date on or after %s.', 'axiom-blocks' ), $field['min_date'] );
 				}
 				if ( '' !== ( $field['max_date'] ?? '' ) && $date > $field['max_date'] ) {
-					/* translators: %s: latest allowed date. */
+					// translators: %s: latest allowed date.
 					return sprintf( __( 'Choose a date on or before %s.', 'axiom-blocks' ), $field['max_date'] );
 				}
 				return '';
@@ -359,7 +359,7 @@ final class ContactFormHandler {
 			case 'text':
 				$min = (int) ( $field['min_length'] ?? 0 );
 				if ( $min > 0 && self::length( $text ) < $min ) {
-					/* translators: %d: minimum number of characters. */
+					// translators: %d: minimum number of characters.
 					return sprintf( __( 'Enter at least %d characters.', 'axiom-blocks' ), $min );
 				}
 				if ( 'url' === ( $field['input_type'] ?? '' ) ) {
@@ -372,11 +372,11 @@ final class ContactFormHandler {
 						return __( 'Enter a number.', 'axiom-blocks' );
 					}
 					if ( null !== ( $field['min'] ?? null ) && (float) $text < (float) $field['min'] ) {
-						/* translators: %s: smallest allowed number. */
+						// translators: %s: smallest allowed number.
 						return sprintf( __( 'Enter %s or more.', 'axiom-blocks' ), (string) $field['min'] );
 					}
 					if ( null !== ( $field['max'] ?? null ) && (float) $text > (float) $field['max'] ) {
-						/* translators: %s: largest allowed number. */
+						// translators: %s: largest allowed number.
 						return sprintf( __( 'Enter %s or less.', 'axiom-blocks' ), (string) $field['max'] );
 					}
 				}
@@ -438,7 +438,7 @@ final class ContactFormHandler {
 		}
 		$html .= '</table>';
 		if ( '' !== $page ) {
-			/* translators: %s: page URL. */
+			// translators: %s: page URL.
 			$footer = sprintf( __( 'Sent from %s', 'axiom-blocks' ), $page );
 			$html  .= '<p style="font-family:sans-serif;font-size:12px;color:#6b7280">' . esc_html( $footer ) . '</p>';
 			$text  .= $footer . "\n";
@@ -478,7 +478,7 @@ final class ContactFormHandler {
 		return $out;
 	}
 
-	/* ── Entry points ───────────────────────────────────────────────────────── */
+	// ── Entry points ─────────────────────────────────────────────────────────
 
 	/**
 	 * REST callback (the view script).
@@ -571,7 +571,7 @@ final class ContactFormHandler {
 		return $state;
 	}
 
-	/* ── Helpers ────────────────────────────────────────────────────────────── */
+	// ── Helpers ──────────────────────────────────────────────────────────────
 
 	/**
 	 * The success result: the author's message, or their redirect.

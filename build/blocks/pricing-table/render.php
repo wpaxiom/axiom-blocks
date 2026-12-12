@@ -1,6 +1,6 @@
 <?php
 /**
- * Pricing Table — frontend render (wrapper only; cards come from inner blocks).
+ * Pricing Table: frontend render (wrapper only; cards come from inner blocks).
  *
  * @package AxiomBlocks
  * @var array    $attributes
@@ -38,10 +38,10 @@ $axiom_blocks_style_parts = array(
 	'--ab-pt-accent: ' . $axiom_blocks_accent,
 );
 
-/* Card defaults (§25.4) — every plan card reads these through
-   `var(--plan-card-x, var(--ab-pt-card-x, <shipped default>))`, so an unset row
-   emits nothing and style.scss's shipped default paints.
-   Mirrors getPricingTableVars() in index.js. */
+// Card defaults (§25.4), every plan card reads these through
+// `var(--plan-card-x, var(--ab-pt-card-x, <shipped default>))`, so an unset row
+// emits nothing and style.scss's shipped default paints.
+// Mirrors getPricingTableVars() in index.js.
 $axiom_blocks_card_var_map = array(
 	'--ab-pt-heading-color'   => 'headingColor',
 	'--ab-pt-card-bg'         => 'cardBg',
@@ -118,10 +118,10 @@ $axiom_blocks_card_var_map = array(
 	'--ab-pt-cardf-bc'        => 'cardBorderColorFeatured',
 );
 
-/* Plan-component typography — set on the table, applied to that component in
-   every plan. A plan's own shipped typography is still written inline by
-   pricing-plan/render.php, so individually-styled content keeps winning.
-   Mirrors TYPO_SHORT / TYPO_PROPS in index.js. */
+// Plan-component typography: set on the table, applied to that component in
+// every plan. A plan's own shipped typography is still written inline by
+// pricing-plan/render.php, so individually-styled content keeps winning.
+// Mirrors TYPO_SHORT / TYPO_PROPS in index.js.
 $axiom_blocks_typo_groups = array(
 	'name'     => 'name',
 	'price'    => 'price',
@@ -129,8 +129,8 @@ $axiom_blocks_typo_groups = array(
 	'period'   => 'period',
 	'badge'    => 'badge',
 	'desc'     => 'desc',
-	'feat'  => 'feature',
-	'cta'   => 'cta',
+	'feat'     => 'feature',
+	'cta'      => 'cta',
 );
 $axiom_blocks_typo_props  = array(
 	'ff' => 'FontFamily',

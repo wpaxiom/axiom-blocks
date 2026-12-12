@@ -89,7 +89,11 @@ const DESIGN = {
 				colorKey: 'barColor',
 				image: false,
 			},
-			radius: { keys: BAR_RADIUS, legacyRadius: 'borderRadius', max: 999 },
+			radius: {
+				keys: BAR_RADIUS,
+				legacyRadius: 'borderRadius',
+				max: 999,
+			},
 			ranges: [
 				{
 					bind: 'barHeight',
@@ -173,7 +177,9 @@ export function getFspVars( attributes, device = 'Desktop' ) {
 		'--ab-fsp-radius-bl': radiusBottomLeft || `${ borderRadius ?? 999 }px`,
 		// Container box.
 		'--ab-fsp-bc': borderColor || undefined,
-		'--ab-fsp-bs': anyBw ? borderStyle || 'solid' : borderStyle || undefined,
+		'--ab-fsp-bs': anyBw
+			? borderStyle || 'solid'
+			: borderStyle || undefined,
 		'--ab-fsp-bw-top': borderTopWidth || undefined,
 		'--ab-fsp-bw-right': borderRightWidth || undefined,
 		'--ab-fsp-bw-bottom': borderBottomWidth || undefined,
@@ -186,7 +192,8 @@ export function getFspVars( attributes, device = 'Desktop' ) {
 		// Max width is inline-only (mirrors content-slider): emit the real
 		// `max-width` property when set, nothing when unset, so the editor
 		// canvas keeps its natural full width.
-		maxWidth: responsiveVarValue( attributes, 'maxWidth', device ) || undefined,
+		maxWidth:
+			responsiveVarValue( attributes, 'maxWidth', device ) || undefined,
 		// Messages text.
 		'--ab-fsp-msg-color': messageColor || undefined,
 		'--ab-fsp-msg-ff': messageFontFamily || undefined,
@@ -274,9 +281,7 @@ function FreeShippingProgressEdit( { attributes, setAttributes } ) {
 							value: 'custom',
 						},
 					] }
-					onChange={ ( v ) =>
-						setAttributes( { thresholdMode: v } )
-					}
+					onChange={ ( v ) => setAttributes( { thresholdMode: v } ) }
 				/>
 				{ thresholdMode === 'custom' && (
 					<ABTextControl
@@ -304,9 +309,7 @@ function FreeShippingProgressEdit( { attributes, setAttributes } ) {
 				<ABTextareaControl
 					label={ __( 'Before qualifying', 'axiom-blocks' ) }
 					value={ messageBefore }
-					onChange={ ( v ) =>
-						setAttributes( { messageBefore: v } )
-					}
+					onChange={ ( v ) => setAttributes( { messageBefore: v } ) }
 					rows={ 2 }
 					help={ __(
 						'Use {amount_left} for the remaining amount.',
@@ -328,14 +331,9 @@ function FreeShippingProgressEdit( { attributes, setAttributes } ) {
 				initialOpen={ false }
 			>
 				<ABToggleControl
-					label={ __(
-						'Hide when cart is empty',
-						'axiom-blocks'
-					) }
+					label={ __( 'Hide when cart is empty', 'axiom-blocks' ) }
 					checked={ hideWhenEmpty }
-					onChange={ ( v ) =>
-						setAttributes( { hideWhenEmpty: v } )
-					}
+					onChange={ ( v ) => setAttributes( { hideWhenEmpty: v } ) }
 				/>
 				<ABToggleControl
 					label={ __(

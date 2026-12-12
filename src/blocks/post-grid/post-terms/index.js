@@ -13,6 +13,7 @@ import { ABInspectorGroups } from '../../../components/ABInspectorGroups';
 import { useTypographyStyle } from '../../../components/TypographyPanel';
 import { useSpacingStyle } from '../../../components/SpacingPanel';
 import { BlockIcon } from '../../../blockIcons';
+import { boxVars } from '../boxVars';
 
 const CHIP_BW = [
 	'chipBorderTopWidth',
@@ -64,8 +65,7 @@ const DESIGN = {
 };
 
 function PostTermsEdit( { attributes, setAttributes, context } ) {
-	const { taxonomy, limit, separator, isLink, termColor, termBg } =
-		attributes;
+	const { taxonomy, limit, separator, isLink } = attributes;
 	const postId = context?.postId;
 	const postType = context?.postType;
 
@@ -107,8 +107,18 @@ function PostTermsEdit( { attributes, setAttributes, context } ) {
 		style: {
 			...typographyStyle,
 			...spacingStyle,
-			'--ab-pc-term-color': termColor || undefined,
-			'--ab-pc-term-bg': termBg || undefined,
+			...boxVars( attributes, {
+				attr: 'chip',
+				cssVar: '--ab-pc-term',
+				pairs: {
+					'--ab-pc-term-color': 'termColor',
+					'--ab-pc-term-color-h': 'termColorHover',
+					'--ab-pc-term-bg': 'termBg',
+					'--ab-pc-term-bg-h': 'termBgHover',
+					'--ab-pc-term-bc': 'chipBorderColor',
+					'--ab-pc-term-gap': 'chipGap',
+				},
+			} ),
 		},
 	} );
 

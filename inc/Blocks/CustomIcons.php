@@ -1,6 +1,6 @@
 <?php
 /**
- * CustomIcons — site-wide library of user-added SVG icons.
+ * CustomIcons: site-wide library of user-added SVG icons.
  *
  * Stored once in a single option and surfaced through the shared icon picker, so
  * a custom icon added in one block is available to every block. Blocks save a
@@ -82,7 +82,7 @@ class CustomIcons {
 		$label = sanitize_text_field( $label );
 		if ( '' === $label ) {
 			$label = sprintf(
-				/* translators: %d: next custom-icon number. */
+				// translators: %d: next custom-icon number.
 				__( 'Custom %d', 'axiom-blocks' ),
 				count( $icons ) + 1
 			);

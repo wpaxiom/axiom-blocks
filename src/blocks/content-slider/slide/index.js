@@ -81,25 +81,18 @@ function SlideEdit( { attributes, setAttributes } ) {
 	);
 
 	const leading = (
-		<PanelBody
-			title={ __( 'Slide', 'axiom-blocks' ) }
-			initialOpen={ true }
-		>
+		<PanelBody title={ __( 'Slide', 'axiom-blocks' ) } initialOpen={ true }>
 			<ABSelectControl
 				label={ __( 'Content alignment', 'axiom-blocks' ) }
 				value={ contentAlign || 'center' }
 				options={ ALIGN_OPTIONS }
-				onChange={ ( v ) =>
-					setAttributes( { contentAlign: v } )
-				}
+				onChange={ ( v ) => setAttributes( { contentAlign: v } ) }
 			/>
 			<ABSelectControl
 				label={ __( 'Vertical alignment', 'axiom-blocks' ) }
 				value={ verticalAlign || 'center' }
 				options={ VALIGN_OPTIONS }
-				onChange={ ( v ) =>
-					setAttributes( { verticalAlign: v } )
-				}
+				onChange={ ( v ) => setAttributes( { verticalAlign: v } ) }
 			/>
 		</PanelBody>
 	);

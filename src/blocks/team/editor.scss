@@ -1,0 +1,18 @@
+/**
+ * Team Members: editor-only styles.
+ */
+.editor-styles-wrapper .ab-team__more {
+	display: inline-block;
+}
+
+.editor-styles-wrapper .ab-team--reveal .ab-team__body,
+.editor-styles-wrapper .ab-team--reveal .ab-team__photo::after {
+	opacity: 1;
+}
+
+// Core places the appender over the last card; give it a row of its own.
+.editor-styles-wrapper .ab-team > .block-list-appender {
+	position: static;
+	grid-column: 1 / -1;
+	justify-self: center;
+}

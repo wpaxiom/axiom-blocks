@@ -1,5 +1,5 @@
 /**
- * Table of Contents — shared frontend + editor styles.
+ * Table of Contents: shared frontend + editor styles.
  * Adapted from the BlockSuite design-system handoff. The look ships as the
  * default; per-block color/typography controls override the tokens inline
  * (see render.php / index.js). Dynamic values arrive as --ab-toc-* props.
@@ -7,7 +7,7 @@
 
 .ab-toc {
 
-	/* Tokens — light defaults. Controls override these inline. */
+	/* Tokens: light defaults. Controls override these inline. */
 	--ab-toc-bg: #fff;
 	--ab-toc-border: #e2e8f0;
 	--ab-toc-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
@@ -30,6 +30,7 @@
 
 	font-family: "DM Sans", system-ui, -apple-system, sans-serif;
 	background: var(--ab-toc-bg);
+
 	/* Per-side border width falls back to the legacy single `--ab-toc-bw`. */
 	border-top-width: var(--ab-toc-bw-top, var(--ab-toc-bw, 1px));
 	border-right-width: var(--ab-toc-bw-right, var(--ab-toc-bw, 1px));
@@ -37,6 +38,7 @@
 	border-left-width: var(--ab-toc-bw-left, var(--ab-toc-bw, 1px));
 	border-style: var(--ab-toc-bs, solid);
 	border-color: var(--ab-toc-border);
+
 	/* Per-corner radius falls back to the legacy single `--ab-toc-radius`. */
 	border-top-left-radius: var(--ab-toc-radius-tl, var(--ab-toc-radius, 12px));
 	border-top-right-radius: var(--ab-toc-radius-tr, var(--ab-toc-radius, 12px));
@@ -102,6 +104,7 @@
 	font-weight: 600;
 	letter-spacing: -0.01em;
 	line-height: 1.3;
+
 	/* Additive title color falls back to the shipped title token. */
 	color: var(--ab-toc-title-color, var(--ab-toc-title));
 }
@@ -162,6 +165,13 @@
 }
 
 /* ── List + rail ───────────────────────────────────────────────────────── */
+.ab-toc__list,
+.ab-toc__body > .ab-toc__list-ul {
+	font-size: 14px;
+	line-height: 1.4;
+	font-weight: 500;
+}
+
 .ab-toc__list-ul {
 	list-style: none;
 	margin: 0;
@@ -209,17 +219,19 @@
 	align-items: baseline;
 	gap: 9px;
 	padding: 7px 30px 7px calc(16px + var(--ab-toc-depth, 0) * var(--ab-toc-indent));
-	font-size: 14px;
-	line-height: 1.4;
-	font-weight: 500;
+	font-size: inherit;
+	line-height: inherit;
+	font-weight: inherit;
 	color: var(--ab-toc-link);
 	text-decoration: none;
+	background: var(--ab-toc-link-bg, transparent);
 	border-radius: 7px;
 	cursor: pointer;
 	transition: color 0.15s ease, background 0.15s ease;
 
 	&:hover {
 		color: var(--ab-toc-link-hover);
+		background: var(--ab-toc-link-hover-bg, var(--ab-toc-link-bg, transparent));
 	}
 
 	&:focus-visible {
@@ -239,13 +251,13 @@
 .ab-toc__item--h4 .ab-toc__link,
 .ab-toc__item--h5 .ab-toc__link,
 .ab-toc__item--h6 .ab-toc__link {
-	font-size: 13.5px;
+	font-size: calc(1em - 0.5px);
 }
 
 .ab-toc__item--h4 .ab-toc__link,
 .ab-toc__item--h5 .ab-toc__link,
 .ab-toc__item--h6 .ab-toc__link {
-	font-size: 13px;
+	font-size: calc(1em - 1px);
 }
 
 .ab-toc__text {
@@ -415,7 +427,7 @@
 		display: block;
 		margin-bottom: 2px;
 		font-weight: 600;
-		color: var(--ab-toc-title);
+		color: var(--ab-toc-title-color, var(--ab-toc-title));
 	}
 }
 
@@ -464,7 +476,7 @@
 	border-radius: 11px;
 	box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
 	padding: 12px 14px;
-	color: var(--ab-toc-title);
+	color: var(--ab-toc-title-color, var(--ab-toc-title));
 	cursor: pointer;
 	font: inherit;
 
@@ -484,7 +496,7 @@
 .ab-toc__bar-label {
 	font-size: 13px;
 	font-weight: 600;
-	color: var(--ab-toc-title);
+	color: var(--ab-toc-title-color, var(--ab-toc-title));
 }
 
 .ab-toc__bar-meta {
@@ -511,21 +523,43 @@
 		}
 	}
 
-	/* Dock: the panel becomes a bottom sheet; a pill bar summons it. */
+	/* Dock: the panel becomes a bottom sheet; a pill bar summons it. The sheet
+	 * slides on `bottom`, never `transform`: a transformed sheet becomes the
+	 * containing block of the fixed bar and scrim and carries them off-screen.
+	 * Its surface is a `::before` layer so the scrim can sit between the
+	 * surface and the page without covering the sheet's own links. */
 	.ab-toc--dock {
 		position: fixed;
-		inset: auto 0 0 0;
-		top: auto;
+		inset: auto 0 -100% 0;
 		z-index: 1000;
 		margin: 0;
 		max-height: 76vh;
-		border-radius: 16px 16px 0 0;
-		box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.22);
-		transform: translateY(100%);
-		transition: transform 0.26s ease;
+		background: transparent;
+		border-width: 0;
+		box-shadow: none;
+		visibility: hidden;
+		transition: bottom 0.26s ease, visibility 0s linear 0.26s;
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: 999;
+			background: var(--ab-toc-bg);
+			border-radius: 16px 16px 0 0;
+			box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.22);
+		}
 
 		&.is-open {
-			transform: translateY(0);
+			bottom: 0;
+			visibility: visible;
+			transition: bottom 0.26s ease, visibility 0s;
+		}
+
+		.ab-toc__head,
+		.ab-toc__body {
+			position: relative;
+			z-index: 1000;
 		}
 
 		.ab-toc__body {
@@ -537,7 +571,9 @@
 			display: flex;
 			position: fixed;
 			inset: auto 16px 16px 16px;
+			width: auto;
 			z-index: 999;
+			visibility: visible;
 		}
 
 		&.is-open .ab-toc__bar {
@@ -560,6 +596,11 @@
 			visibility: visible;
 		}
 	}
+}
+
+/* A heading the view script focused after a jump draws a ring for keyboard focus only. */
+[data-ab-toc-target]:focus:not(:focus-visible) {
+	outline: none;
 }
 
 /* ── Back-to-top floating button (appended to <body> by the view script) ── */
@@ -599,6 +640,7 @@
 @media ( prefers-reduced-motion: reduce ) {
 
 	.ab-toc *,
+	.ab-toc--dock,
 	.ab-toc__body,
 	.ab-toc__progress,
 	.ab-toc__toggle svg,

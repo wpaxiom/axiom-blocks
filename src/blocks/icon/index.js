@@ -13,7 +13,6 @@ import {
 	useDeviceType,
 	resolveResponsiveAttrs,
 } from '../../components/responsive';
-import { ABResponsive } from '../../components/ABResponsive';
 import {
 	responsiveAlignValue,
 	responsiveVarValue,
@@ -41,7 +40,7 @@ const SHAPE_RADIUS = [
 	'shapeRadiusBottomLeft',
 ];
 
-/* Anatomy-as-declaration — the part-first (Option C) Styles UI is rendered from
+/* Anatomy-as-declaration: the part-first (Option C) Styles UI is rendered from
  * this config by ABInspectorGroups/TargetSection. The block ships iconHoverColor
  * + bgHoverColor, so both parts are hover-ready (state pills), not P2. Every
  * binding maps to a shipped or additive attribute; save() is dynamic (render.php)
@@ -92,14 +91,18 @@ const DESIGN = {
 				colorKey: 'borderColor',
 				max: 10,
 			},
-			radius: { keys: SHAPE_RADIUS, legacyRadius: 'shapeRadius', max: 60 },
+			radius: {
+				keys: SHAPE_RADIUS,
+				legacyRadius: 'shapeRadius',
+				max: 60,
+			},
 			shadow: { bind: 'shapeShadow' },
 			padding: { type: 'shapePadding' },
 		},
 	],
 };
 
-/* CSS vars for the wrapper — consumed by style.scss (loaded in editor AND
+/* CSS vars for the wrapper, consumed by style.scss (loaded in editor AND
  * frontend) so the preview matches the render exactly. Flat background color
  * (legacy `bgColor`/`bgHoverColor`, bgType empty) is emitted first so the editor
  * matches the frontend's Background::value() fallback; gradient/image (bgType
@@ -144,14 +147,14 @@ export function getIconVars( attributes ) {
 		'--ab-icon-color': iconColor || undefined,
 		'--ab-icon-color-h': iconHoverColor || undefined,
 		'--ab-icon-rotate': rotation ? `${ rotation }deg` : undefined,
-		// Shape padding — per-side (Styles ▸ Shape) with the legacy single-value
+		// Shape padding: per-side (Styles ▸ Shape) with the legacy single-value
 		// `shapePadding` kept for old blocks (style.scss falls back per side).
 		'--ab-icon-pad': shapePadding || undefined,
 		'--ab-icon-pad-top': shapePaddingTop || undefined,
 		'--ab-icon-pad-right': shapePaddingRight || undefined,
 		'--ab-icon-pad-bottom': shapePaddingBottom || undefined,
 		'--ab-icon-pad-left': shapePaddingLeft || undefined,
-		// Shape background — flat color fallback, then gradient/image override.
+		// Shape background: flat color fallback, then gradient/image override.
 		'--ab-icon-bg': bgColor || undefined,
 		'--ab-icon-bg-h': bgHoverColor || undefined,
 		...getBackgroundVars( attributes, {
@@ -165,18 +168,22 @@ export function getIconVars( attributes ) {
 			varName: '--ab-icon-bg-h',
 			colorKey: 'bgHoverColor',
 		} ),
-		// Border — per-side widths fall back to the legacy single `borderWidth`.
+		// Border: per-side widths fall back to the legacy single `borderWidth`.
 		'--ab-icon-bc': borderColor || undefined,
-		'--ab-icon-bs': anyBw ? borderStyle || 'solid' : borderStyle || undefined,
+		'--ab-icon-bs': anyBw
+			? borderStyle || 'solid'
+			: borderStyle || undefined,
 		'--ab-icon-bw-top': borderTopWidth || borderWidth || undefined,
 		'--ab-icon-bw-right': borderRightWidth || borderWidth || undefined,
 		'--ab-icon-bw-bottom': borderBottomWidth || borderWidth || undefined,
 		'--ab-icon-bw-left': borderLeftWidth || borderWidth || undefined,
-		// Radius — per-corner falls back to the legacy single `shapeRadius`.
+		// Radius: per-corner falls back to the legacy single `shapeRadius`.
 		'--ab-icon-radius-tl': shapeRadiusTopLeft || shapeRadius || undefined,
 		'--ab-icon-radius-tr': shapeRadiusTopRight || shapeRadius || undefined,
-		'--ab-icon-radius-br': shapeRadiusBottomRight || shapeRadius || undefined,
-		'--ab-icon-radius-bl': shapeRadiusBottomLeft || shapeRadius || undefined,
+		'--ab-icon-radius-br':
+			shapeRadiusBottomRight || shapeRadius || undefined,
+		'--ab-icon-radius-bl':
+			shapeRadiusBottomLeft || shapeRadius || undefined,
 		'--ab-icon-radius': shapeRadius || undefined,
 		'--ab-icon-shadow': shapeShadow || undefined,
 	};
@@ -276,10 +283,7 @@ function IconEdit( { attributes, setAttributes } ) {
 				{ url && (
 					<>
 						<ABToggleControl
-							label={ __(
-								'Open in new tab',
-								'axiom-blocks'
-							) }
+							label={ __( 'Open in new tab', 'axiom-blocks' ) }
 							checked={ !! opensInNewTab }
 							onChange={ ( v ) =>
 								setAttributes( { opensInNewTab: v } )

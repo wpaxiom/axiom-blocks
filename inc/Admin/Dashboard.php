@@ -166,8 +166,9 @@ class Dashboard {
 					'new'   => Entries::new_count(),
 					'url'   => Entries::list_url(),
 				),
+				'aiAgents'   => AiAgents::state(),
 				'newPageUrl' => admin_url( 'post-new.php?post_type=page' ),
-				'videoThumb' => AXIOM_BLOCKS_PLUGIN_URL . 'assets/admin/video-getting-started.jpg',
+				'videosUrl'  => AXIOM_BLOCKS_PLUGIN_URL . 'assets/admin/videos/',
 				'systemInfo' => SystemInfo::rows(),
 			)
 		);

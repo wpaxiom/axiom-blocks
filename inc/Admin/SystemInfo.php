@@ -52,7 +52,7 @@ final class SystemInfo {
 			__( 'WooCommerce', 'axiom-blocks' )            => defined( 'WC_VERSION' ) ? (string) constant( 'WC_VERSION' ) : __( 'Not active', 'axiom-blocks' ),
 			__( 'Multisite', 'axiom-blocks' )              => is_multisite() ? $yes : $no,
 			__( 'Language', 'axiom-blocks' )               => get_locale(),
-			/* translators: 1: enabled blocks, 2: all blocks. */
+			// translators: 1: enabled blocks, 2: all blocks.
 			__( 'Blocks enabled', 'axiom-blocks' )         => sprintf( __( '%1$d of %2$d', 'axiom-blocks' ), $enabled, count( $all ) ),
 			__( 'Conditional assets', 'axiom-blocks' )     => Settings::is_assets_conditional() ? $yes : $no,
 			__( 'Form email route', 'axiom-blocks' )       => 'resend' === $mail['route'] ? 'Resend' : __( 'WordPress mail', 'axiom-blocks' ),

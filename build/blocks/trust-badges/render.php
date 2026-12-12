@@ -1,6 +1,6 @@
 <?php
 /**
- * Trust Badges — frontend render.
+ * Trust Badges: frontend render.
  *
  * @package AxiomBlocks\Blocks
  * @var array $attributes
@@ -43,15 +43,15 @@ $axiom_blocks_card_radius            = (int) ( $axiom_blocks_a['cardRadius'] ?? 
 $axiom_blocks_show_border            = ! empty( $axiom_blocks_a['showBorder'] );
 
 // An emptied color row means "the shipped default", which is what the picker
-// advertises — so fall back on '' too, not only on a missing key.
+// advertises, so fall back on '' too, not only on a missing key.
 $axiom_blocks_icon_color = '' !== (string) ( $axiom_blocks_a['iconColor'] ?? '' ) ? $axiom_blocks_a['iconColor'] : '#1e1e1e';
 $axiom_blocks_card_color = '' !== (string) ( $axiom_blocks_a['cardColor'] ?? '' ) ? $axiom_blocks_a['cardColor'] : '#ffffff';
 $axiom_blocks_border_col = '' !== (string) ( $axiom_blocks_a['borderColor'] ?? '' ) ? $axiom_blocks_a['borderColor'] : '#e5e7eb';
 
-/* Card background. The shipped `showCard` toggle was retired from the UI — it
-   survives only as the fallback here, so an untouched block paints exactly what
-   it did before, while the Styles ▸ Card ▸ Background row (the NEW `cardBg`)
-   wins whenever it is set. Mirrors shippedCardBg()/hasCardBg() in index.js. */
+// Card background. The shipped `showCard` toggle was retired from the UI, it
+// survives only as the fallback here, so an untouched block paints exactly what
+// it did before, while the Styles ▸ Card ▸ Background row (the NEW `cardBg`)
+// wins whenever it is set. Mirrors shippedCardBg()/hasCardBg() in index.js.
 $axiom_blocks_shipped_card_bg = $axiom_blocks_show_card ? $axiom_blocks_card_color : 'transparent';
 $axiom_blocks_card_bg         = '' !== (string) ( $axiom_blocks_a['cardBg'] ?? '' ) ? $axiom_blocks_a['cardBg'] : $axiom_blocks_shipped_card_bg;
 $axiom_blocks_has_card        = 'transparent' !== $axiom_blocks_card_bg;
@@ -96,9 +96,9 @@ if ( ! empty( $axiom_blocks_a['labelColor'] ) ) {
 	$axiom_blocks_css_vars['--ab-tb-label-opacity'] = '1';
 }
 
-/* Design-layer card (2026-08-05). Every var is optional: an unset attribute
-   emits nothing, so style.scss falls back to the shipped value. Mirrors
-   getTrustBadgesVars() in index.js — keep the two in step. */
+// Design-layer card (2026-08-05). Every var is optional: an unset attribute
+// emits nothing, so style.scss falls back to the shipped value. Mirrors
+// getTrustBadgesVars() in index.js, keep the two in step.
 $axiom_blocks_var_map = array(
 	'--ab-tb-card-radius-tl' => 'cardRadiusTopLeft',
 	'--ab-tb-card-radius-tr' => 'cardRadiusTopRight',
@@ -120,9 +120,9 @@ foreach ( $axiom_blocks_var_map as $axiom_blocks_css_var => $axiom_blocks_attr_k
 	}
 }
 
-/* Border. The retired "Show border" toggle survives as `.has-border`, which sets
-   the shipped 1px as `--ab-tb-bw-def` — so the per-side widths below are the live
-   control and an explicit `0px` is what turns a legacy border off. */
+// Border. The retired "Show border" toggle survives as `.has-border`, which sets
+// the shipped 1px as `--ab-tb-bw-def`, so the per-side widths below are the live
+// control and an explicit `0px` is what turns a legacy border off.
 $axiom_blocks_css_vars['--ab-tb-bc'] = $axiom_blocks_border_col;
 
 $axiom_blocks_any_width  = false;
@@ -147,7 +147,7 @@ foreach ( $axiom_blocks_css_vars as $axiom_blocks_k => $axiom_blocks_v ) {
 	$axiom_blocks_var_decls[] = $axiom_blocks_k . ': ' . $axiom_blocks_v;
 }
 
-// Wrapper attributes — assemble id/class/style from block supports + our own values.
+// Wrapper attributes: assemble id/class/style from block supports + our own values.
 $axiom_blocks_spacing_style  = Spacing::inline_style( $axiom_blocks_a );
 $axiom_blocks_block_supports = WP_Block_Supports::get_instance()->apply_block_supports();
 

@@ -172,7 +172,10 @@ function NoticeEdit( { attributes, setAttributes } ) {
 
 	const leading = (
 		<>
-			<PanelBody title={ __( 'Type', 'axiom-blocks' ) } initialOpen={ true }>
+			<PanelBody
+				title={ __( 'Type', 'axiom-blocks' ) }
+				initialOpen={ true }
+			>
 				<ABSelectControl
 					label={ __( 'Notice type', 'axiom-blocks' ) }
 					value={ noticeType }

@@ -114,7 +114,9 @@ function buildOverlayBackground( get ) {
 		const stops = `${ from } 0%, ${ to } 100%`;
 		return ( get( 'bgOverlayGradType' ) || 'linear' ) === 'radial'
 			? `radial-gradient(circle, ${ stops })`
-			: `linear-gradient(${ get( 'bgOverlayGradAngle' ) ?? 180 }deg, ${ stops })`;
+			: `linear-gradient(${
+					get( 'bgOverlayGradAngle' ) ?? 180
+			  }deg, ${ stops })`;
 	}
 	return get( 'bgOverlay' ) || '';
 }
@@ -167,7 +169,10 @@ export function backgroundAttrs( prefix = '' ) {
 		[ k( 'bgOverlayGradType' ) ]: { type: 'string', default: 'linear' },
 		[ k( 'bgOverlayGradAngle' ) ]: { type: 'number', default: 180 },
 		[ k( 'bgOverlayGradFrom' ) ]: { type: 'string', default: '#000000' },
-		[ k( 'bgOverlayGradTo' ) ]: { type: 'string', default: 'rgba(0,0,0,0)' },
+		[ k( 'bgOverlayGradTo' ) ]: {
+			type: 'string',
+			default: 'rgba(0,0,0,0)',
+		},
 		[ k( 'bgOverlayOpacity' ) ]: { type: 'number', default: 0 },
 		[ k( 'bgOverlayBlend' ) ]: { type: 'string', default: 'normal' },
 	};
@@ -190,7 +195,10 @@ function buildGradient( type, angle, stops ) {
  * `colorKey` overrides the color attribute (default `${prefix}bgColor`) so a
  * block can point the color at a legacy attr; `varName` overrides the emitted
  * var name (default `${varPrefix}-bg`). */
-export function getBackgroundVars( attrs, { prefix = '', varPrefix, varName, colorKey } ) {
+export function getBackgroundVars(
+	attrs,
+	{ prefix = '', varPrefix, varName, colorKey }
+) {
 	const g = ( key ) => attrs[ camel( prefix, key ) ];
 	const type = g( 'bgType' );
 	const ck = colorKey || camel( prefix, 'bgColor' );
@@ -221,9 +229,10 @@ export function getBackgroundVars( attrs, { prefix = '', varPrefix, varName, col
 		// (how accordion / advanced-button render it today) unless the richer
 		// layer below (gradient / opacity / blend) is active.
 		const overlay = g( 'bgOverlay' );
-		bg = overlay && ! useLayer
-			? `linear-gradient(${ overlay }, ${ overlay }), ${ layer }`
-			: layer;
+		bg =
+			overlay && ! useLayer
+				? `linear-gradient(${ overlay }, ${ overlay }), ${ layer }`
+				: layer;
 	}
 
 	const vars = bg ? { [ varName || `${ varPrefix }-bg` ]: bg } : {};
@@ -237,7 +246,8 @@ export function getBackgroundVars( attrs, { prefix = '', varPrefix, varName, col
 		if ( g( 'bgParallax' ) ) {
 			vars[ `${ varPrefix }-parallax` ] = '1';
 			vars[ `${ varPrefix }-parallax-speed` ] = String(
-				Math.max( 0, Math.min( 100, g( 'bgParallaxSpeed' ) ?? 30 ) ) / 100
+				Math.max( 0, Math.min( 100, g( 'bgParallaxSpeed' ) ?? 30 ) ) /
+					100
 			);
 		}
 	}
@@ -289,11 +299,14 @@ export function BackgroundControl( {
 	overlay = true,
 	image = true,
 	colorKey,
+	colorDefault = '',
 } ) {
 	const k = ( key ) => camel( prefix, key );
 	const colorAttr = colorKey || k( 'bgColor' );
 	const set = ( key, value ) => onChange( { [ k( key ) ]: value } );
 	const type = attrs[ k( 'bgType' ) ];
+	// A color picked before any type is chosen saves without a type and still paints.
+	const summaryType = type || ( attrs[ colorAttr ] ? 'color' : '' );
 	const stops = attrs[ k( 'bgGradStops' ) ] || [];
 	const gradType = attrs[ k( 'bgGradType' ) ] || 'linear';
 
@@ -348,9 +361,10 @@ export function BackgroundControl( {
 			label={ label }
 			title={ label }
 			glyph={ <BackgroundIcon /> }
-			summary={ summarize( type, attrs, k, colorAttr ) }
-			isDefault={ ! type }
-			onReset={ type ? reset : undefined }
+			summary={ summarize( summaryType, attrs, k, colorAttr ) }
+			isDefault={ ! summaryType }
+			placeholder={ colorDefault || undefined }
+			onReset={ summaryType ? reset : undefined }
 		>
 			<StateTabs
 				options={ typeOptions }
@@ -618,7 +632,9 @@ export function BackgroundControl( {
 										'Parallax speed',
 										'axiom-blocks'
 									) }
-									value={ attrs[ k( 'bgParallaxSpeed' ) ] ?? 30 }
+									value={
+										attrs[ k( 'bgParallaxSpeed' ) ] ?? 30
+									}
 									onChange={ ( v ) =>
 										set(
 											'bgParallaxSpeed',
@@ -660,7 +676,8 @@ export function BackgroundControl( {
 							<ABSelectControl
 								label={ __( 'Gradient type', 'axiom-blocks' ) }
 								value={
-									attrs[ k( 'bgOverlayGradType' ) ] || 'linear'
+									attrs[ k( 'bgOverlayGradType' ) ] ||
+									'linear'
 								}
 								onChange={ ( v ) =>
 									set( 'bgOverlayGradType', v )
@@ -672,7 +689,8 @@ export function BackgroundControl( {
 								<ABRangeControl
 									label={ __( 'Angle', 'axiom-blocks' ) }
 									value={
-										attrs[ k( 'bgOverlayGradAngle' ) ] ?? 180
+										attrs[ k( 'bgOverlayGradAngle' ) ] ??
+										180
 									}
 									onChange={ ( v ) =>
 										set( 'bgOverlayGradAngle', v ?? 0 )
@@ -686,7 +704,8 @@ export function BackgroundControl( {
 							<ABColorControl
 								label={ __( 'From', 'axiom-blocks' ) }
 								color={
-									attrs[ k( 'bgOverlayGradFrom' ) ] || '#000000'
+									attrs[ k( 'bgOverlayGradFrom' ) ] ||
+									'#000000'
 								}
 								onChange={ ( v ) =>
 									set( 'bgOverlayGradFrom', v || '' )

@@ -1,6 +1,6 @@
 <?php
 /**
- * Tabs Block — server-side render.
+ * Tabs Block: server-side render.
  *
  * @package AxiomBlocks
  * @var array    $attributes Block attributes.
@@ -18,18 +18,18 @@ use AxiomBlocks\Blocks\Spacing;
 use AxiomBlocks\Blocks\Typography;
 use AxiomBlocks\Blocks\UIIcons;
 
-/* Retired `tabStyle` presets → Styles-row attributes.
- *
- * The presets were deleted 2026-08-05. The editor bakes a saved preset into the
- * rows once, on load; this is the read-only twin for content nobody has reopened
- * yet, so the front end is right immediately. Applied to `$attributes` before
- * anything reads it, so every var below picks the baked values up for free.
- *
- * Mirrors TAB_STYLE_BAKE / bakeTabStyle() in index.js — keep the two in step.
- * Values transcribed from the v1.0.5 stylesheet; hex (8-digit for alpha) because
- * safecss strips `rgba()`. `underline` + vertical is absent on purpose: the old
- * vertical rules came last at equal specificity and beat the preset, so that
- * combination already rendered as plain vertical. */
+// Retired `tabStyle` presets → Styles-row attributes.
+//
+// The presets were deleted 2026-08-05. The editor bakes a saved preset into the
+// rows once, on load; this is the read-only twin for content nobody has reopened
+// yet, so the front end is right immediately. Applied to `$attributes` before
+// anything reads it, so every var below picks the baked values up for free.
+//
+// Mirrors TAB_STYLE_BAKE / bakeTabStyle() in index.js, keep the two in step.
+// Values transcribed from the v1.0.5 stylesheet; hex (8-digit for alpha) because
+// safecss strips `rgba()`. `underline` + vertical is absent on purpose: the old
+// vertical rules came last at equal specificity and beat the preset, so that
+// combination already rendered as plain vertical.
 $axiom_blocks_tab_style = (string) ( $attributes['tabStyle'] ?? '' );
 if ( '' !== $axiom_blocks_tab_style ) {
 	$axiom_blocks_bake_vertical = 'vertical' === ( $attributes['tabOrientation'] ?? 'horizontal' );
@@ -220,10 +220,10 @@ if ( '' !== $axiom_blocks_tab_style ) {
 		}
 	}
 
-	/* Derived — the preset repurposed an author color instead of leaving it where
-	   the new rows expect it, so these are computed and always written. Pills
-	   painted the active tab's BACKGROUND with `activeColor` and forced white
-	   text; boxed used `contentBackgroundColor` and kept `activeColor` as text. */
+	// Derived: the preset repurposed an author color instead of leaving it where
+	// the new rows expect it, so these are computed and always written. Pills
+	// painted the active tab's BACKGROUND with `activeColor` and forced white
+	// text; boxed used `contentBackgroundColor` and kept `activeColor` as text.
 	if ( $axiom_blocks_bake ) {
 		if ( 'pills' === $axiom_blocks_tab_style ) {
 			$axiom_blocks_attr_active  = (string) ( $attributes['activeColor'] ?? '' );
@@ -297,9 +297,9 @@ if ( $axiom_blocks_content_gap > 0 ) {
 	$axiom_blocks_style_vars[] = '--axiom-blocks-tabs-content-gap: ' . $axiom_blocks_content_gap . 'px';
 }
 
-/* Design-layer boxes (2026-08-05). Every var is optional: an unset attribute
-   emits nothing, so style.scss falls back to the `*-def` value carrying the
-   shipped look. Mirrors getTabsVars() in index.js — keep the two in step. */
+// Design-layer boxes (2026-08-05). Every var is optional: an unset attribute
+// emits nothing, so style.scss falls back to the `*-def` value carrying the
+// shipped look. Mirrors getTabsVars() in index.js, keep the two in step.
 $axiom_blocks_var_map = array(
 	'--ab-tabs-gap'             => 'tabGap',
 	'--ab-tabs-tab-icon-gap'    => 'tabIconGap',
@@ -397,14 +397,14 @@ if ( ! empty( $attributes['inactiveColor'] ) ) {
 	$axiom_blocks_style_vars[] = '--ab-tabs-tab-op: 1';
 }
 
-// Panel background — a flat color resolves to the shipped `contentBackgroundColor`,
+// Panel background: a flat color resolves to the shipped `contentBackgroundColor`,
 // so old tabs are unchanged; gradient / image / overlay are additive.
 $axiom_blocks_panel_bg = Background::value( $attributes, 'panel', 'contentBackgroundColor' );
 if ( '' !== $axiom_blocks_panel_bg ) {
 	$axiom_blocks_style_vars[] = '--ab-tabs-panel-bg: ' . $axiom_blocks_panel_bg;
 }
 
-// Tab bar background — flat color resolves to the shipped `backgroundColor`, so
+// Tab bar background: flat color resolves to the shipped `backgroundColor`, so
 // old tabs are unchanged; the gradient is additive (no image on a bar).
 $axiom_blocks_bar_bg = Background::value( $attributes, 'bar', 'backgroundColor' );
 if ( '' !== $axiom_blocks_bar_bg ) {

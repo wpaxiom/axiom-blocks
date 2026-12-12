@@ -1,6 +1,6 @@
 <?php
 /**
- * Accordion — frontend render.
+ * Accordion: frontend render.
  *
  * @package AxiomBlocks
  * @var array    $attributes
@@ -42,7 +42,7 @@ if ( ! in_array( $axiom_blocks_heading_tag, array( 'h2', 'h3', 'h4', 'h5', 'h6' 
 	$axiom_blocks_heading_tag = 'h3';
 }
 
-/* ── Wrapper CSS custom properties + spacing ──────────────────────────────── */
+// ── Wrapper CSS custom properties + spacing ────────────────────────────────
 $axiom_blocks_var_map     = array(
 	'--ab-acc-header-color'        => 'headerColor',
 	'--ab-acc-header-color-hover'  => 'headerColorHover',
@@ -115,8 +115,8 @@ foreach ( $axiom_blocks_var_map as $axiom_blocks_css_var => $axiom_blocks_attr_k
 	}
 }
 
-/* Item background — full BackgroundControl (color / gradient / image); legacy
-   itemBg / itemBgHover stay the color attr. */
+// Item background: full BackgroundControl (color / gradient / image); legacy
+// itemBg / itemBgHover stay the color attr.
 $axiom_blocks_item_bg = Background::value( $axiom_blocks_a, 'item', 'itemBg' );
 if ( '' !== $axiom_blocks_item_bg ) {
 	$axiom_blocks_style_parts[] = '--ab-acc-item-bg: ' . $axiom_blocks_item_bg;
@@ -126,7 +126,7 @@ if ( '' !== $axiom_blocks_item_bg_hover ) {
 	$axiom_blocks_style_parts[] = '--ab-acc-item-bg-hover: ' . $axiom_blocks_item_bg_hover;
 }
 
-/* Header background — full (color / gradient / image), Normal + Hover + Active. */
+// Header background: full (color / gradient / image), Normal + Hover + Active.
 $axiom_blocks_header_bg = Background::value( $axiom_blocks_a, 'header', 'headerBg' );
 if ( '' !== $axiom_blocks_header_bg ) {
 	$axiom_blocks_style_parts[] = '--ab-acc-header-bg: ' . $axiom_blocks_header_bg;
@@ -140,7 +140,7 @@ if ( '' !== $axiom_blocks_header_bg_active ) {
 	$axiom_blocks_style_parts[] = '--ab-acc-active-header-bg: ' . $axiom_blocks_header_bg_active;
 }
 
-/* Body background — full (color / gradient / image). */
+// Body background: full (color / gradient / image).
 $axiom_blocks_body_bg = Background::value( $axiom_blocks_a, 'body', 'bodyBg' );
 if ( '' !== $axiom_blocks_body_bg ) {
 	$axiom_blocks_style_parts[] = '--ab-acc-body-bg: ' . $axiom_blocks_body_bg;
@@ -149,7 +149,7 @@ if ( '' !== $axiom_blocks_body_bg ) {
 $axiom_blocks_wrapper_style = implode( '; ', $axiom_blocks_style_parts );
 $axiom_blocks_wrapper_style = Spacing::merge( $axiom_blocks_wrapper_style, $axiom_blocks_a );
 
-/* ── Wrapper attributes ───────────────────────────────────────────────────── */
+// ── Wrapper attributes ─────────────────────────────────────────────────────
 $axiom_blocks_classes = array(
 	'ab-accordion',
 	$axiom_blocks_show_icon ? 'has-icon' : 'no-icon',

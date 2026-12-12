@@ -1,6 +1,6 @@
 <?php
 /**
- * Post Pagination — frontend render.
+ * Post Pagination: frontend render.
  *
  * Numbered pagination is plain server-rendered links, so it works with JS off.
  * Load more is progressive enhancement on top: the button is a real link to
@@ -41,7 +41,7 @@ if ( $axiom_blocks_total < 2 ) {
 	return;
 }
 
-/* ── Styles ───────────────────────────────────────────────────────────────── */
+// ── Styles ─────────────────────────────────────────────────────────────────
 $axiom_blocks_style_parts = array();
 foreach ( array(
 	'--ab-pg-pag-color'   => 'pagColor',

@@ -98,8 +98,8 @@ class ChildOrder {
 			return $block_content;
 		}
 
-		$attrs   = $block['attrs'] ?? array();
-		$desktop = $attrs['abOrder'] ?? '';
+		$attrs    = $block['attrs'] ?? array();
+		$desktop  = $attrs['abOrder'] ?? '';
 		$has_resp = Responsive::props_has_overrides( $attrs, self::SPECS );
 		if ( ( '' === (string) $desktop && ! $has_resp ) || '' === trim( $block_content ) ) {
 			return $block_content;

@@ -1,6 +1,6 @@
 <?php
 /**
- * Icon — frontend render.
+ * Icon: frontend render.
  *
  * @package AxiomBlocks
  * @var array    $attributes
@@ -39,7 +39,7 @@ if ( ! in_array( $axiom_blocks_shape, array( 'none', 'circle', 'square', 'rounde
 
 $axiom_blocks_rotation = (int) ( $axiom_blocks_a['rotation'] ?? 0 );
 
-/* ── Wrapper CSS custom properties + spacing ──────────────────────────────── */
+// ── Wrapper CSS custom properties + spacing ────────────────────────────────
 $axiom_blocks_var_map     = array(
 	'--ab-icon-size'       => 'iconSize',
 	'--ab-icon-color'      => 'iconColor',
@@ -59,8 +59,8 @@ foreach ( $axiom_blocks_var_map as $axiom_blocks_css_var => $axiom_blocks_attr_k
 	}
 }
 
-/* Shape background — flat color (legacy `bgColor`/`bgHoverColor`, bgType empty)
-   is the fallback; gradient/image (bgType set) win. Mirrors getIconVars(). */
+// Shape background: flat color (legacy `bgColor`/`bgHoverColor`, bgType empty)
+// is the fallback; gradient/image (bgType set) win. Mirrors getIconVars().
 $axiom_blocks_bg = Background::value( $axiom_blocks_a, 'shapeBg', 'bgColor' );
 if ( '' !== $axiom_blocks_bg ) {
 	$axiom_blocks_style_parts[] = '--ab-icon-bg: ' . $axiom_blocks_bg;
@@ -69,7 +69,7 @@ $axiom_blocks_style_parts = array_merge(
 	$axiom_blocks_style_parts,
 	Background::layer_vars( $axiom_blocks_a, 'shapeBg', 'ab-icon' )
 );
-$axiom_blocks_bg_hover = Background::value( $axiom_blocks_a, 'bgHover', 'bgHoverColor' );
+$axiom_blocks_bg_hover    = Background::value( $axiom_blocks_a, 'bgHover', 'bgHoverColor' );
 if ( '' !== $axiom_blocks_bg_hover ) {
 	$axiom_blocks_style_parts[] = '--ab-icon-bg-h: ' . $axiom_blocks_bg_hover;
 }
@@ -78,9 +78,9 @@ $axiom_blocks_style_parts = array_merge(
 	Background::layer_vars( $axiom_blocks_a, 'bgHover', 'ab-icon-h' )
 );
 
-/* Border — per-side widths fall back to the legacy single `borderWidth`; style +
-   color are single-value. */
-$axiom_blocks_bw_map = array(
+// Border: per-side widths fall back to the legacy single `borderWidth`; style +
+// color are single-value.
+$axiom_blocks_bw_map      = array(
 	'top'    => 'borderTopWidth',
 	'right'  => 'borderRightWidth',
 	'bottom' => 'borderBottomWidth',
@@ -105,8 +105,8 @@ if ( $axiom_blocks_any_bw ) {
 	$axiom_blocks_style_parts[] = '--ab-icon-bs: ' . $axiom_blocks_border_style;
 }
 
-/* Radius — per-corner falls back to the legacy single `shapeRadius`. */
-$axiom_blocks_radius_map = array(
+// Radius: per-corner falls back to the legacy single `shapeRadius`.
+$axiom_blocks_radius_map      = array(
 	'tl' => 'shapeRadiusTopLeft',
 	'tr' => 'shapeRadiusTopRight',
 	'br' => 'shapeRadiusBottomRight',
@@ -123,7 +123,7 @@ foreach ( $axiom_blocks_radius_map as $axiom_blocks_corner => $axiom_blocks_attr
 	}
 }
 
-/* Shadow (L4). */
+// Shadow (L4).
 if ( ! empty( $axiom_blocks_a['shapeShadow'] ) ) {
 	$axiom_blocks_style_parts[] = '--ab-icon-shadow: ' . $axiom_blocks_a['shapeShadow'];
 }
@@ -134,7 +134,7 @@ if ( 0 !== $axiom_blocks_rotation ) {
 $axiom_blocks_wrapper_style = implode( '; ', $axiom_blocks_style_parts );
 $axiom_blocks_wrapper_style = Spacing::merge( $axiom_blocks_wrapper_style, $axiom_blocks_a );
 
-/* ── Wrapper attributes (class / style / id) ──────────────────────────────── */
+// ── Wrapper attributes (class / style / id) ────────────────────────────────
 $axiom_blocks_classes        = array( 'ab-icon', 'ab-icon--align-' . $axiom_blocks_align );
 $axiom_blocks_block_supports = WP_Block_Supports::get_instance()->apply_block_supports();
 
@@ -155,7 +155,7 @@ $axiom_blocks_merged_style_parts = array_filter(
 $axiom_blocks_style_attr         = safecss_filter_attr( implode( ';', $axiom_blocks_merged_style_parts ) );
 $axiom_blocks_id_attr            = $axiom_blocks_block_supports['id'] ?? '';
 
-/* ── Link + accessibility ─────────────────────────────────────────────────── */
+// ── Link + accessibility ───────────────────────────────────────────────────
 $axiom_blocks_url       = (string) ( $axiom_blocks_a['url'] ?? '' );
 $axiom_blocks_is_link   = '' !== $axiom_blocks_url;
 $axiom_blocks_has_label = '' !== $axiom_blocks_label;

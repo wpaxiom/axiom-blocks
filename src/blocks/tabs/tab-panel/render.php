@@ -1,6 +1,6 @@
 <?php
 /**
- * Tab Panel Block — server-side render.
+ * Tab Panel Block: server-side render.
  *
  * @package AxiomBlocks
  * @var array    $attributes

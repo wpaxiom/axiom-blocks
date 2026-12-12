@@ -115,7 +115,7 @@ const DESIGN = {
 	],
 };
 
-/* CSS vars for the wrapper — consumed by style.scss (loaded in editor AND
+/* CSS vars for the wrapper, consumed by style.scss (loaded in editor AND
  * frontend) so the unit boxes preview identically in both. The digit box
  * background reuses the shipped `backgroundColor` as the flat-color key, so
  * gradient/image (`digitBg*`) are additive and unset ⇒ byte-identical. */
@@ -218,8 +218,6 @@ export const CountdownTimer = {
 				expiredMessage,
 				redirectUrl,
 				layout,
-				alignment,
-				gap,
 			} = attributes;
 
 			const [ timeRemaining, setTimeRemaining ] = useState(
@@ -387,10 +385,7 @@ export const CountdownTimer = {
 						) }
 						{ showMinutes && (
 							<ABTextControl
-								label={ __(
-									'Minutes Label',
-									'axiom-blocks'
-								) }
+								label={ __( 'Minutes Label', 'axiom-blocks' ) }
 								value={ labelMinutes }
 								onChange={ ( v ) =>
 									setAttributes( { labelMinutes: v } )
@@ -399,10 +394,7 @@ export const CountdownTimer = {
 						) }
 						{ showSeconds && (
 							<ABTextControl
-								label={ __(
-									'Seconds Label',
-									'axiom-blocks'
-								) }
+								label={ __( 'Seconds Label', 'axiom-blocks' ) }
 								value={ labelSeconds }
 								onChange={ ( v ) =>
 									setAttributes( { labelSeconds: v } )
@@ -420,10 +412,7 @@ export const CountdownTimer = {
 							value={ layout }
 							options={ [
 								{
-									label: __(
-										'Horizontal',
-										'axiom-blocks'
-									),
+									label: __( 'Horizontal', 'axiom-blocks' ),
 									value: 'horizontal',
 								},
 								{
@@ -431,9 +420,7 @@ export const CountdownTimer = {
 									value: 'vertical',
 								},
 							] }
-							onChange={ ( v ) =>
-								setAttributes( { layout: v } )
-							}
+							onChange={ ( v ) => setAttributes( { layout: v } ) }
 						/>
 						<ABResponsive
 							attributes={ attributes }
@@ -442,10 +429,7 @@ export const CountdownTimer = {
 						>
 							{ ( { value, setValue, inherited } ) => (
 								<ABSelectControl
-									label={ __(
-										'Alignment',
-										'axiom-blocks'
-									) }
+									label={ __( 'Alignment', 'axiom-blocks' ) }
 									value={
 										value !== '' && value != null
 											? value
@@ -453,10 +437,7 @@ export const CountdownTimer = {
 									}
 									options={ [
 										{
-											label: __(
-												'Left',
-												'axiom-blocks'
-											),
+											label: __( 'Left', 'axiom-blocks' ),
 											value: 'left',
 										},
 										{
@@ -505,17 +486,11 @@ export const CountdownTimer = {
 						initialOpen={ false }
 					>
 						<ABSelectControl
-							label={ __(
-								'When Timer Expires',
-								'axiom-blocks'
-							) }
+							label={ __( 'When Timer Expires', 'axiom-blocks' ) }
 							value={ expiredAction }
 							options={ [
 								{
-									label: __(
-										'Show Message',
-										'axiom-blocks'
-									),
+									label: __( 'Show Message', 'axiom-blocks' ),
 									value: 'showMessage',
 								},
 								{
@@ -548,10 +523,7 @@ export const CountdownTimer = {
 						) }
 						{ expiredAction === 'redirect' && (
 							<ABTextControl
-								label={ __(
-									'Redirect URL',
-									'axiom-blocks'
-								) }
+								label={ __( 'Redirect URL', 'axiom-blocks' ) }
 								value={ redirectUrl }
 								onChange={ ( v ) =>
 									setAttributes( { redirectUrl: v } )
@@ -590,16 +562,12 @@ export const CountdownTimer = {
 							>
 								{ showDays &&
 									renderUnit(
-										timeRemaining
-											? timeRemaining.days
-											: 0,
+										timeRemaining ? timeRemaining.days : 0,
 										labelDays
 									) }
 								{ showHours &&
 									renderUnit(
-										timeRemaining
-											? timeRemaining.hours
-											: 0,
+										timeRemaining ? timeRemaining.hours : 0,
 										labelHours
 									) }
 								{ showMinutes &&

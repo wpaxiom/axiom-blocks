@@ -17,6 +17,7 @@ const PAGES = {
 	'path-store': '', // /store is not published yet.
 	'path-blog': '', // /blog is not published yet.
 	'path-site': '', // /site is not published yet.
+	'ai-agents': '/ai-agents',
 	support: 'https://wordpress.org/support/plugin/axiom-blocks/',
 	review: 'https://wordpress.org/support/plugin/axiom-blocks/reviews/#new-post',
 	bug: 'https://github.com/wpaxiom/axiom-blocks/issues/new',
@@ -43,8 +44,17 @@ export const link = ( page, place ) => {
 	return tag( path.startsWith( 'https://' ) ? path : DOCS + path, place );
 };
 
+/**
+ * A tagged YouTube link.
+ *
+ * @param {string} id    YouTube video id.
+ * @param {string} place Where the link sits.
+ * @return {string} URL.
+ */
+export const video = ( id, place ) => tag( `https://youtu.be/${ id }`, place );
+
 // Blocks whose docs page is not published yet; they link to the docs home.
-const NO_DOCS = [ 'contact-form', 'social-share' ];
+const NO_DOCS = [ 'contact-form', 'social-share', 'cta', 'team' ];
 
 /**
  * The docs page for one block.

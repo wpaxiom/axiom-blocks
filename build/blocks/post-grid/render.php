@@ -56,7 +56,7 @@ if ( null === $axiom_blocks_card ) {
 	return;
 }
 
-/* ── Query ────────────────────────────────────────────────────────────────── */
+// ── Query ──────────────────────────────────────────────────────────────────
 $axiom_blocks_post_type = (string) ( $axiom_blocks_a['postType'] ?? 'post' );
 if ( ! post_type_exists( $axiom_blocks_post_type ) ) {
 	$axiom_blocks_post_type = 'post';
@@ -173,10 +173,10 @@ $axiom_blocks_base_key = substr( md5( wp_json_encode( array( $axiom_blocks_card,
 // available once the grid has rendered, so empty whenever the bar sits above the
 // grid). Either signal identifies this grid; neither can widen the query, since
 // the tokens are still applied to THIS grid's own saved args.
-$axiom_blocks_filter         = array();
-$axiom_blocks_filtered_args  = $axiom_blocks_args;
-$axiom_blocks_req_base       = '';
-$axiom_blocks_anchor         = (string) ( $axiom_blocks_a['anchor'] ?? '' );
+$axiom_blocks_filter        = array();
+$axiom_blocks_filtered_args = $axiom_blocks_args;
+$axiom_blocks_req_base      = '';
+$axiom_blocks_anchor        = (string) ( $axiom_blocks_a['anchor'] ?? '' );
 if ( class_exists( '\AxiomBlocks\Blocks\PostFilterResolver' ) ) {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only public filter state; the tokens are whitelisted and validated in PostFilterResolver.
 	$axiom_blocks_req_base = isset( $_GET['ab_f_base'] ) ? sanitize_key( wp_unslash( $_GET['ab_f_base'] ) ) : '';
@@ -195,8 +195,8 @@ if ( class_exists( '\AxiomBlocks\Blocks\PostFilterResolver' ) ) {
 	}
 }
 
-$axiom_blocks_variant_key  = substr( md5( wp_json_encode( array( $axiom_blocks_card, $axiom_blocks_feat, $axiom_blocks_filtered_args ) ) ), 0, 16 );
-$axiom_blocks_is_filtered  = $axiom_blocks_filtered_args !== $axiom_blocks_args;
+$axiom_blocks_variant_key = substr( md5( wp_json_encode( array( $axiom_blocks_card, $axiom_blocks_feat, $axiom_blocks_filtered_args ) ) ), 0, 16 );
+$axiom_blocks_is_filtered = $axiom_blocks_filtered_args !== $axiom_blocks_args;
 
 // If this grid is filtered, the rendered key is the variant; otherwise it is
 // the base. Pagination then matches whichever key the request actually targets.
@@ -243,7 +243,7 @@ if ( class_exists( '\AxiomBlocks\Blocks\PostGridTemplates' ) ) {
 	);
 }
 
-/* ── Wrapper CSS custom properties + spacing ──────────────────────────────── */
+// ── Wrapper CSS custom properties + spacing ────────────────────────────────
 $axiom_blocks_var_map     = array(
 	'--ab-pg-col-gap' => 'columnGap',
 	'--ab-pg-row-gap' => 'rowGap',
@@ -259,7 +259,7 @@ $axiom_blocks_style_parts[] = '--ab-pg-cols: ' . max( 1, (int) ( $axiom_blocks_a
 // Alignment. `left|center|right` maps to a flex value for the card's own
 // cross-axis and passes straight through as text-align; an unset value emits
 // nothing, so a grid saved before these controls is byte-identical.
-$axiom_blocks_align_flex = array(
+$axiom_blocks_align_flex    = array(
 	'left'   => 'flex-start',
 	'center' => 'center',
 	'right'  => 'flex-end',
@@ -281,7 +281,7 @@ if ( ! empty( $axiom_blocks_a['featuredEnabled'] ) ) {
 	$axiom_blocks_style_parts[] = '--ab-pg-feat-span: ' . min( $axiom_blocks_span, $axiom_blocks_cols );
 }
 
-/* Grid box - background / shadow / border color, then per-side and per-corner. */
+// Grid box - background / shadow / border color, then per-side and per-corner.
 foreach ( array(
 	'--ab-pg-bg'     => 'gridBg',
 	'--ab-pg-shadow' => 'gridShadow',
@@ -336,7 +336,7 @@ foreach ( array(
 $axiom_blocks_wrapper_style = implode( '; ', $axiom_blocks_style_parts );
 $axiom_blocks_wrapper_style = Spacing::merge( $axiom_blocks_wrapper_style, $axiom_blocks_a );
 
-/* ── Wrapper attributes ───────────────────────────────────────────────────── */
+// ── Wrapper attributes ─────────────────────────────────────────────────────
 $axiom_blocks_layout = 'list' === ( $axiom_blocks_a['layout'] ?? 'grid' ) ? 'list' : 'grid';
 
 $axiom_blocks_classes = array(
@@ -373,7 +373,7 @@ if ( class_exists( '\AxiomBlocks\Blocks\PostFilterResolver' ) ) {
 	\AxiomBlocks\Blocks\PostFilterResolver::record_anchor( $axiom_blocks_id_attr, $axiom_blocks_base_key );
 }
 
-/* ── Loop ─────────────────────────────────────────────────────────────────── */
+// ── Loop ───────────────────────────────────────────────────────────────────
 
 // Which post, if any, gets the featured template. "specific" falls back to the
 // first result when the chosen post is not in this query, so the featured slot

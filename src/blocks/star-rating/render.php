@@ -51,7 +51,7 @@ $axiom_blocks_star_svg = static function ( $axiom_blocks_color ) use ( $axiom_bl
 $axiom_blocks_empty_stars  = str_repeat( $axiom_blocks_star_svg( $axiom_blocks_empty_color ), $axiom_blocks_max_stars );
 $axiom_blocks_filled_stars = str_repeat( $axiom_blocks_star_svg( $axiom_blocks_filled_color ), $axiom_blocks_max_stars );
 
-// Wrapper attributes — assemble id/class/style from block supports + our own values.
+// Wrapper attributes: assemble id/class/style from block supports + our own values.
 $axiom_blocks_spacing_style  = Spacing::inline_style( $attributes );
 $axiom_blocks_block_supports = WP_Block_Supports::get_instance()->apply_block_supports();
 
@@ -82,7 +82,7 @@ $axiom_blocks_value_display = ( 'full' === $axiom_blocks_precision )
 	: number_format( $axiom_blocks_normalized, 1 );
 
 $axiom_blocks_aria_label = sprintf(
-	/* translators: 1: rating value, 2: max stars */
+	// translators: 1: rating value, 2: max stars.
 	__( 'Rating: %1$s out of %2$s', 'axiom-blocks' ),
 	$axiom_blocks_value_display,
 	$axiom_blocks_max_stars

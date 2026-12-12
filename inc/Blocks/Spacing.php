@@ -1,6 +1,6 @@
 <?php
 /**
- * Spacing helper — shared padding/margin attribute handling.
+ * Spacing helper: shared padding/margin attribute handling.
  *
  * @package AxiomBlocks\Blocks
  * @since 1.0.0
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Spacing helper class — shared padding/margin attribute handling.
+ * Spacing helper class: shared padding/margin attribute handling.
  *
  * @since 1.0.0
  */
