@@ -1,0 +1,718 @@
+/**
+ * Timeline: shared styles (editor + frontend).
+ *
+ * Each event is its own grid row. The line is drawn per event (.ab-tl__rail::before), from
+ * the event's top edge to its bottom edge, so consecutive segments join into one
+ * line whatever the card heights are; the first and last segments stop at their
+ * marker. .ab-tl__rail::after is the scroll fill. The rail is a span, not the li's own
+ * pseudo-elements: in the editor the li is the block wrapper, whose ::after WordPress uses for
+ * its focus outline. Events are spaced with padding, never
+ * margin, so the segments stay continuous.
+ */
+@import "../parts";
+
+/* Geometry, resolved per layout:
+   --_ms  marker size          --_col  marker column width
+   --_lt  line thickness       --_lx   line x from the event's left edge
+   --_cg  card-to-line gap     --_mc   marker center from the event's top
+   --_g   event spacing        --_dw   date column width (date opposite) */
+.ab-tl {
+	--_ms-def: 16px;
+	--_ms: var(--ab-tl-marker-size, var(--_ms-def));
+	--_lt: var(--ab-tl-line-thickness, 2px);
+	--_col: max(var(--_ms), var(--_lt));
+	--_cg: 24px;
+	--_g: var(--ab-tl-gap, 32px);
+	--_dw: 120px;
+	--_mo: var(--ab-tl-card-padding-top, 24px);
+	--_mc: max(calc(var(--_mo) + 12px), calc(var(--_ms) / 2));
+	--_lx: 50%;
+
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: ab-tl;
+}
+
+.ab-tl--m-icon,
+.ab-tl--m-number {
+	--_ms-def: 40px;
+}
+
+.ab-tl--m-none {
+	// stylelint-disable-next-line length-zero-no-unit -- used inside max(), which needs a unit.
+	--_ms: 0px;
+}
+
+.ab-tl__item {
+	position: relative;
+	display: grid;
+	align-items: start;
+	column-gap: var(--_cg);
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0 0 var(--_g);
+	list-style: none;
+	counter-increment: ab-tl;
+
+	--_gp: var(--_g);
+
+	&:last-of-type {
+		// stylelint-disable-next-line length-zero-no-unit -- used inside calc(), which needs a unit.
+		--_gp: 0px;
+
+		padding-bottom: 0;
+	}
+
+	> .ab-tl__rail::before,
+	> .ab-tl__rail::after {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: var(--_lx);
+		z-index: 0;
+		width: 0;
+		margin-left: calc(var(--_lt) / -2);
+		border-left: var(--_lt) var(--ab-tl-line-style, solid) var(--ab-tl-line-color, #e5e7eb);
+		pointer-events: none;
+	}
+
+	> .ab-tl__rail::after {
+		display: none;
+		border-left-color: var(--ab-tl-line-fill-color, #7c3aed);
+	}
+
+	&:first-of-type > .ab-tl__rail::before,
+	&:first-of-type > .ab-tl__rail::after {
+		top: var(--_c);
+	}
+
+	&:last-of-type > .ab-tl__rail::before,
+	&:last-of-type > .ab-tl__rail::after {
+		bottom: calc(100% - var(--_c));
+	}
+}
+
+.ab-tl__rail {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+}
+
+/* Where the marker's center sits, per marker position. */
+.ab-tl--marker-top .ab-tl__item {
+	--_c: var(--_mc);
+}
+
+.ab-tl--marker-center .ab-tl__item {
+	--_c: calc((100% - var(--_gp)) / 2);
+}
+
+.ab-tl--marker-bottom .ab-tl__item {
+	--_c: calc(100% - var(--_gp) - var(--_mc));
+}
+
+/* ── Marker ─────────────────────────────────────────────────────────────── */
+.ab-tl__marker {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	grid-row: 1;
+	justify-self: center;
+	overflow: hidden;
+	box-sizing: border-box;
+	width: var(--_ms);
+	height: var(--_ms);
+	color: var(--ab-tl-i-marker-color, var(--ab-tl-marker-color, #fff));
+	background: var(--ab-tl-i-marker-bg, var(--ab-tl-marker-bg, #7c3aed));
+	box-shadow: var(--ab-tl-marker-shadow, none);
+
+	@include ab-edge("--ab-tl-marker");
+	@include ab-radius("--ab-tl-marker", 999px);
+	@include ab-type("--ab-tl-marker", 0.875rem, 700, 1);
+
+	text-align: center;
+
+	svg {
+		display: block;
+		width: var(--ab-tl-marker-icon-size, calc(var(--_ms) / 2));
+		height: var(--ab-tl-marker-icon-size, calc(var(--_ms) / 2));
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		margin: 0;
+		object-fit: cover;
+	}
+}
+
+.ab-tl--m-none .ab-tl__marker {
+	display: none;
+}
+
+.ab-tl--m-number .ab-tl__marker:empty::before {
+	content: counter(ab-tl);
+}
+
+.ab-tl__item.has-image .ab-tl__marker {
+	background: transparent;
+}
+
+.ab-tl--marker-top .ab-tl__marker {
+	align-self: start;
+	margin-top: calc(var(--_mc) - var(--_ms) / 2);
+}
+
+.ab-tl--marker-center .ab-tl__marker {
+	align-self: center;
+}
+
+.ab-tl--marker-bottom .ab-tl__marker {
+	align-self: end;
+	margin-bottom: calc(var(--_mc) - var(--_ms) / 2);
+}
+
+/* ── Date ───────────────────────────────────────────────────────────────── */
+.ab-tl__date {
+	box-sizing: border-box;
+	width: fit-content;
+	max-width: 100%;
+	margin: 0 0 8px;
+	color: var(--ab-tl-date-color, #6b7280);
+	background: var(--ab-tl-date-bg, transparent);
+
+	@include ab-type("--ab-tl-date", 0.875rem, 600, 1.5);
+	@include ab-radius("--ab-tl-date");
+	@include ab-pad("--ab-tl-date");
+}
+
+.ab-tl__item > .ab-tl__date {
+	grid-row: 1;
+	margin: 0;
+}
+
+.ab-tl--marker-top .ab-tl__item > .ab-tl__date {
+	align-self: start;
+	margin-top: max(0px, calc(var(--_mc) - 0.75em));
+}
+
+.ab-tl--marker-center .ab-tl__item > .ab-tl__date {
+	align-self: center;
+}
+
+.ab-tl--marker-bottom .ab-tl__item > .ab-tl__date {
+	align-self: end;
+	margin-bottom: max(0px, calc(var(--_mc) - 0.75em));
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────── */
+.ab-tl__card {
+	position: relative;
+	z-index: 1;
+	grid-row: 1;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--ab-tl-card-max-width, none);
+	min-width: 0;
+	background: var(--ab-tl-i-card-bg, var(--ab-tl-card-bg, #fff));
+	background-attachment: var(--ab-tl-card-attach, scroll);
+	box-shadow: var(--ab-tl-card-shadow, none);
+	overflow-wrap: break-word;
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		box-shadow 0.2s ease,
+		transform 0.2s ease;
+
+	@include ab-edge("--ab-tl-card", 1px, var(--ab-tl-i-card-bd-color, #e5e7eb));
+	@include ab-radius("--ab-tl-card", 12px);
+	@include ab-pad("--ab-tl-card", 24px);
+
+	border-color: var(--ab-tl-i-card-bd-color, var(--ab-tl-card-bd-color, #e5e7eb));
+
+	> * {
+		position: relative;
+		z-index: 1;
+		margin-block: 0;
+	}
+
+	> * + * {
+		margin-block-start: var(--ab-tl-card-gap, 8px);
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		background: var(--ab-tl-card-overlay-bg, transparent);
+		opacity: var(--ab-tl-card-overlay-opacity, 0);
+		mix-blend-mode: var(--ab-tl-card-overlay-blend, normal);
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	&:hover {
+		background: var(--ab-tl-card-hover-bg, var(--ab-tl-i-card-bg, var(--ab-tl-card-bg, #fff)));
+		border-color: var(--ab-tl-card-bd-color-hover, var(--ab-tl-i-card-bd-color, var(--ab-tl-card-bd-color, #e5e7eb)));
+		box-shadow: var(--ab-tl-card-shadow-hover, var(--ab-tl-card-shadow, none));
+	}
+}
+
+.ab-tl.has-hover-lift .ab-tl__card:hover {
+	transform: translateY(var(--ab-tl-lift, 0));
+}
+
+/* Arrow: a rotated square whose two outer edges carry the card border. */
+.ab-tl--arrow .ab-tl__card::before {
+	content: "";
+	position: absolute;
+	z-index: 0;
+	box-sizing: border-box;
+	width: 12px;
+	height: 12px;
+	background: inherit;
+	background-attachment: scroll;
+	border-style: var(--ab-tl-card-bd-style, solid);
+	border-color: inherit;
+	border-width: var(--_aw, 1px);
+	border-top-color: transparent;
+	border-right-color: transparent;
+	transform: rotate(var(--_ar, 45deg));
+}
+
+.ab-tl--arrow.ab-tl--marker-top .ab-tl__card::before {
+	top: calc(var(--_mc) - 6px);
+}
+
+.ab-tl--arrow.ab-tl--marker-center .ab-tl__card::before {
+	top: calc(50% - 6px);
+}
+
+.ab-tl--arrow.ab-tl--marker-bottom .ab-tl__card::before {
+	bottom: calc(var(--_mc) - 6px);
+}
+
+/* Card on the line's left: arrow on its right edge, pointing right. */
+@mixin ab-tl-card-left {
+	justify-self: end;
+
+	&::before {
+		right: -6px;
+		left: auto;
+
+		--_ar: 225deg;
+		--_aw: var(--ab-tl-card-bd-right-width, 1px);
+	}
+}
+
+/* Card on the line's right: arrow on its left edge, pointing left. */
+@mixin ab-tl-card-right {
+	justify-self: start;
+
+	&::before {
+		right: auto;
+		left: -6px;
+
+		--_ar: 45deg;
+		--_aw: var(--ab-tl-card-bd-left-width, 1px);
+	}
+}
+
+/* ── Vertical layouts ───────────────────────────────────────────────────── */
+@mixin ab-tl-start($opposite: false) {
+
+	.ab-tl__item {
+		grid-template-columns: var(--_col) minmax(0, 1fr);
+	}
+
+	.ab-tl__marker {
+		grid-column: 1;
+	}
+
+	.ab-tl__card {
+		grid-column: 2;
+
+		@include ab-tl-card-right;
+	}
+
+	@if $opposite {
+
+		.ab-tl__item {
+			grid-template-columns: var(--_dw) var(--_col) minmax(0, 1fr);
+		}
+
+		.ab-tl__marker {
+			grid-column: 2;
+		}
+
+		.ab-tl__card {
+			grid-column: 3;
+		}
+
+		.ab-tl__item > .ab-tl__date {
+			grid-column: 1;
+			justify-self: end;
+			text-align: end;
+		}
+	}
+}
+
+.ab-tl--alternate {
+
+	.ab-tl__item {
+		grid-template-columns: minmax(0, 1fr) var(--_col) minmax(0, 1fr);
+	}
+
+	.ab-tl__marker {
+		grid-column: 2;
+	}
+
+	.ab-tl__item:nth-of-type(odd) {
+
+		.ab-tl__card {
+			grid-column: 1;
+
+			@include ab-tl-card-left;
+		}
+
+		> .ab-tl__date {
+			grid-column: 3;
+			justify-self: start;
+		}
+	}
+
+	.ab-tl__item:nth-of-type(even) {
+
+		.ab-tl__card {
+			grid-column: 3;
+
+			@include ab-tl-card-right;
+		}
+
+		> .ab-tl__date {
+			grid-column: 1;
+			justify-self: end;
+			text-align: end;
+		}
+	}
+}
+
+.ab-tl--start {
+	--_lx: calc(var(--_col) / 2);
+
+	@include ab-tl-start;
+
+	&.ab-tl--date-opposite {
+		--_lx: calc(var(--_dw) + var(--_cg) + var(--_col) / 2);
+
+		@include ab-tl-start(true);
+	}
+}
+
+.ab-tl--end {
+	--_lx: calc(100% - var(--_col) / 2);
+
+	.ab-tl__item {
+		grid-template-columns: minmax(0, 1fr) var(--_col);
+	}
+
+	.ab-tl__marker {
+		grid-column: 2;
+	}
+
+	.ab-tl__card {
+		grid-column: 1;
+
+		@include ab-tl-card-left;
+	}
+
+	&.ab-tl--date-opposite {
+		--_lx: calc(100% - var(--_dw) - var(--_cg) - var(--_col) / 2);
+
+		.ab-tl__item {
+			grid-template-columns: minmax(0, 1fr) var(--_col) var(--_dw);
+		}
+
+		.ab-tl__item > .ab-tl__date {
+			grid-column: 3;
+			justify-self: start;
+		}
+	}
+}
+
+/* ── Horizontal ─────────────────────────────────────────────────────────── */
+@mixin ab-tl-horizontal {
+	display: flex;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: thin;
+
+	.ab-tl__item {
+		flex: 0 0 calc(var(--ab-tl-card-max-width, 280px) + var(--_g));
+		grid-template-rows: var(--_col) 1fr;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--_cg);
+		padding: 0 var(--_g) 0 0;
+		scroll-snap-align: start;
+
+		&:last-of-type {
+			flex-basis: var(--ab-tl-card-max-width, 280px);
+			padding-right: 0;
+		}
+
+		> .ab-tl__rail::before,
+		> .ab-tl__rail::after {
+			top: calc(var(--_col) / 2);
+			right: 0;
+			bottom: auto;
+			left: 0;
+			width: auto;
+			height: 0;
+			margin: calc(var(--_lt) / -2) 0 0;
+			border-top: var(--_lt) var(--ab-tl-line-style, solid) var(--ab-tl-line-color, #e5e7eb);
+			border-left: 0;
+		}
+
+		&:first-of-type > .ab-tl__rail::before {
+			top: calc(var(--_col) / 2);
+			left: calc((100% - var(--_g)) / 2);
+		}
+
+		&:last-of-type > .ab-tl__rail::before {
+			right: 50%;
+			bottom: auto;
+		}
+	}
+
+	.ab-tl__marker {
+		grid-row: 1;
+		grid-column: 1;
+		align-self: center;
+		justify-self: center;
+		margin: 0;
+	}
+
+	.ab-tl__card {
+		grid-row: 2;
+		grid-column: 1;
+		align-self: stretch;
+		justify-self: stretch;
+		max-width: none;
+	}
+
+	&.ab-tl--arrow .ab-tl__card::before {
+		top: -6px;
+		bottom: auto;
+		left: calc(50% - 6px);
+
+		--_ar: 135deg;
+		--_aw: var(--ab-tl-card-bd-top-width, 1px);
+	}
+}
+
+.ab-tl--horizontal {
+
+	@include ab-tl-horizontal;
+}
+
+/* ── Stacked (narrow screens) ───────────────────────────────────────────── */
+@mixin ab-tl-stacked {
+	display: block;
+	overflow: visible;
+
+	--_lx: calc(var(--_col) / 2);
+
+	.ab-tl__item {
+		--_c: var(--_mc);
+
+		flex: none;
+		grid-template-rows: none;
+		grid-template-columns: var(--_col) minmax(0, 1fr);
+		row-gap: 0;
+		padding: 0 0 var(--_g);
+
+		&:last-of-type {
+			padding-bottom: 0;
+		}
+
+		> .ab-tl__rail::before,
+		> .ab-tl__rail::after {
+			top: 0;
+			right: auto;
+			bottom: 0;
+			left: var(--_lx);
+			width: 0;
+			height: auto;
+			margin: 0 0 0 calc(var(--_lt) / -2);
+			border-top: 0;
+			border-left: var(--_lt) var(--ab-tl-line-style, solid) var(--ab-tl-line-color, #e5e7eb);
+		}
+
+		> .ab-tl__rail::after {
+			border-left-color: var(--ab-tl-line-fill-color, #7c3aed);
+		}
+
+		&:first-of-type > .ab-tl__rail::before,
+		&:first-of-type > .ab-tl__rail::after {
+			top: var(--_c);
+			left: var(--_lx);
+		}
+
+		&:last-of-type > .ab-tl__rail::before,
+		&:last-of-type > .ab-tl__rail::after {
+			right: auto;
+			bottom: calc(100% - var(--_c));
+		}
+	}
+
+	.ab-tl__marker {
+		grid-row: 1 / span 2;
+		grid-column: 1;
+	}
+
+	.ab-tl__item > .ab-tl__date {
+		grid-row: 1;
+		grid-column: 2;
+		justify-self: start;
+		margin: 0 0 8px;
+		text-align: start;
+	}
+
+	.ab-tl__card,
+	.ab-tl__item:nth-of-type(n) .ab-tl__card {
+		grid-row: 1;
+		grid-column: 2;
+		justify-self: start;
+		max-width: var(--ab-tl-card-max-width, none);
+
+		&::before {
+			top: calc(var(--_mc) - 6px);
+			right: auto;
+			bottom: auto;
+			left: -6px;
+
+			--_ar: 45deg;
+			--_aw: var(--ab-tl-card-bd-left-width, 1px);
+		}
+	}
+
+	&.ab-tl--date-opposite .ab-tl__card,
+	&.ab-tl--date-opposite .ab-tl__item:nth-of-type(n) .ab-tl__card {
+		grid-row: 2;
+	}
+
+	.ab-tl__marker,
+	&.ab-tl--marker-center .ab-tl__marker,
+	&.ab-tl--marker-bottom .ab-tl__marker {
+		align-self: start;
+		margin: calc(var(--_mc) - var(--_ms) / 2) 0 0;
+	}
+
+	/* Date opposite: the date becomes the marker's label above the card. */
+	&.ab-tl--date-opposite {
+
+		.ab-tl__item {
+			--_c: calc(var(--_ms) / 2);
+
+			grid-template-rows: minmax(var(--_ms), auto) auto;
+			row-gap: 8px;
+		}
+
+		.ab-tl__item .ab-tl__marker {
+			grid-row: 1;
+			align-self: center;
+			margin: 0;
+		}
+
+		.ab-tl__item > .ab-tl__date {
+			align-self: center;
+			margin: 0;
+		}
+
+		.ab-tl__item .ab-tl__card::before {
+			display: none;
+		}
+	}
+}
+
+.ab-tl--alternate,
+.ab-tl--horizontal {
+
+	&.is-stacked {
+
+		@include ab-tl-stacked;
+	}
+
+	&.ab-tl--stack-tablet {
+
+		@media (max-width: 780px) {
+
+			@include ab-tl-stacked;
+		}
+	}
+
+	&.ab-tl--stack-mobile {
+
+		@media (max-width: 360px) {
+
+			@include ab-tl-stacked;
+		}
+	}
+}
+
+/* ── Fill while scrolling ───────────────────────────────────────────────── */
+@keyframes ab-tl-fill {
+
+	from {
+		clip-path: inset(0 0 100% 0);
+	}
+
+	to {
+		clip-path: inset(0);
+	}
+}
+
+@keyframes ab-tl-reach {
+
+	to {
+		color: var(--ab-tl-marker-color-reached, var(--ab-tl-i-marker-color, var(--ab-tl-marker-color, #fff)));
+		background: var(--ab-tl-marker-bg-reached, var(--ab-tl-i-marker-bg, var(--ab-tl-marker-bg, #7c3aed)));
+		box-shadow: var(--ab-tl-marker-shadow-reached, var(--ab-tl-marker-shadow, none));
+	}
+}
+
+@supports (animation-timeline: view()) {
+
+	@media (prefers-reduced-motion: no-preference) {
+
+		.ab-tl--fill:not(.ab-tl--horizontal) .ab-tl__item {
+			view-timeline: --ab-tl-event block;
+
+			> .ab-tl__rail::after {
+				display: block;
+				animation: ab-tl-fill linear both;
+				// stylelint-disable-next-line property-no-unknown -- valid scroll-driven animation property, missing from stylelint's list.
+				animation-timeline: --ab-tl-event;
+				animation-range: cover 50vh cover calc(100% - 50vh);
+			}
+		}
+
+		.ab-tl--fill:not(.ab-tl--horizontal) .ab-tl__marker {
+			animation: ab-tl-reach step-end both;
+			// stylelint-disable-next-line property-no-unknown -- valid scroll-driven animation property, missing from stylelint's list.
+			animation-timeline: view();
+			animation-range: cover 0% cover 50%;
+		}
+	}
+}

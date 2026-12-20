@@ -12,6 +12,7 @@ use AxiomBlocks\Admin\AiAgents;
 use AxiomBlocks\Admin\Settings;
 use AxiomBlocks\Blocks\Blocks;
 use AxiomBlocks\Blocks\CustomIcons;
+use AxiomBlocks\Blocks\FormStyler;
 use AxiomBlocks\Blocks\PostFilterResolver;
 use AxiomBlocks\Blocks\PostGridTemplates;
 use AxiomBlocks\Email\EmailSettings;
@@ -45,6 +46,42 @@ class Routes {
 	 * @return void
 	 */
 	public static function register_routes(): void {
+		register_rest_route(
+			self::NAMESPACE,
+			'/form-styler/forms',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( self::class, 'form_styler_forms' ),
+				'permission_callback' => array( self::class, 'edit_permission_check' ),
+			)
+		);
+
+		register_rest_route(
+			self::NAMESPACE,
+			'/form-styler/preview',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( self::class, 'form_styler_preview' ),
+				'permission_callback' => array( self::class, 'edit_permission_check' ),
+				'args'                => array(
+					'plugin' => array(
+						'required' => true,
+						'type'     => 'string',
+						'enum'     => array_keys( FormStyler::plugins() ),
+					),
+					'id'     => array(
+						'required' => true,
+						'type'     => 'integer',
+						'minimum'  => 1,
+					),
+					'title'  => array(
+						'type'    => 'boolean',
+						'default' => false,
+					),
+				),
+			)
+		);
+
 		register_rest_route(
 			self::NAMESPACE,
 			'/blocks',
@@ -476,6 +513,44 @@ class Routes {
 	 */
 	public static function edit_permission_check(): bool {
 		return current_user_can( 'edit_posts' );
+	}
+
+	/**
+	 * Form Styler: the supported form plugins, whether each is active, and its forms.
+	 *
+	 * @return \WP_REST_Response
+	 */
+	public static function form_styler_forms(): \WP_REST_Response {
+		$out = array();
+		foreach ( FormStyler::plugins() as $key => $label ) {
+			$active = FormStyler::is_active( $key );
+			$out[]  = array(
+				'id'     => $key,
+				'label'  => $label,
+				'active' => $active,
+				'forms'  => $active ? FormStyler::forms( $key ) : array(),
+			);
+		}
+		return rest_ensure_response( array( 'plugins' => $out ) );
+	}
+
+	/**
+	 * Form Styler: one form's markup for the editor canvas. WPForms hides its anti-spam field
+	 * with a script that never runs in the canvas, so its container is hidden with a style here.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return \WP_REST_Response
+	 */
+	public static function form_styler_preview( \WP_REST_Request $request ): \WP_REST_Response {
+		$html = FormStyler::render(
+			(string) $request->get_param( 'plugin' ),
+			(int) $request->get_param( 'id' ),
+			(bool) $request->get_param( 'title' )
+		);
+		if ( preg_match_all( '/#wpforms-\d+-field_\d+-container/', $html, $hidden ) ) {
+			$html .= '<style>' . implode( ',', array_unique( $hidden[0] ) ) . '{display:none !important}</style>';
+		}
+		return rest_ensure_response( array( 'html' => $html ) );
 	}
 
 	/**

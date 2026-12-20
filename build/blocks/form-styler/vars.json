@@ -1,0 +1,23 @@
+{
+	"prefix": "--ab-fs",
+	"vars": [
+		"formBorderTopWidth",
+		"formBorderRightWidth",
+		"formBorderBottomWidth",
+		"formBorderLeftWidth",
+		"formBorderStyle",
+		"formBorderColor",
+		"formRadiusTopLeft",
+		"formRadiusTopRight",
+		"formRadiusBottomRight",
+		"formRadiusBottomLeft",
+		"formShadow",
+		"formPaddingTop",
+		"formPaddingRight",
+		"formPaddingBottom",
+		"formPaddingLeft"
+	],
+	"backgrounds": [
+		"form"
+	]
+}

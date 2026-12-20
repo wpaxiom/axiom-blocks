@@ -1,0 +1,79 @@
+/**
+ * Image Gallery: editor-only styles.
+ */
+
+.editor-styles-wrapper .ab-ig__item {
+	cursor: pointer;
+}
+
+.editor-styles-wrapper .ab-ig__item.is-picked .ab-ig__link,
+.editor-styles-wrapper .ab-ig--caption-over .ab-ig__item.is-picked,
+.editor-styles-wrapper .ab-ig--caption-hover .ab-ig__item.is-picked {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 2px;
+}
+
+.editor-styles-wrapper .ab-ig--caption-hover .ab-ig__caption {
+	opacity: 1;
+	transform: none;
+}
+
+/* Sidebar photo strip. */
+.ab-ig-strip {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 6px;
+	margin: 0 0 12px;
+
+	button {
+		position: relative;
+		aspect-ratio: 1;
+		margin: 0;
+		padding: 0;
+		overflow: hidden;
+		border: 2px solid transparent;
+		border-radius: 6px;
+		background: #f4f4f5;
+		cursor: pointer;
+
+		&.is-picked {
+			border-color: #7c3aed;
+		}
+
+		&:focus-visible {
+			outline: 2px solid #7c3aed;
+			outline-offset: 1px;
+		}
+	}
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+}
+
+.ab-ig-filter-picks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 16px;
+
+	button {
+		margin: 0;
+		padding: 4px 10px;
+		border: 1px solid #d4d4d8;
+		border-radius: 999px;
+		background: #fff;
+		color: #1e1e1e;
+		font-size: 12px;
+		cursor: pointer;
+
+		&[aria-pressed="true"] {
+			border-color: #7c3aed;
+			background: #f5f3ff;
+			color: #5b21b6;
+		}
+	}
+}

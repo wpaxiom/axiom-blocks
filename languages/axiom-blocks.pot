@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Axiom Blocks - Page Builder Toolkit 1.1.1\n"
+"Project-Id-Version: Axiom Blocks - Page Builder Toolkit 1.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/axiom-blocks\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T10:40:19+00:00\n"
+"POT-Creation-Date: 2026-12-12T17:54:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: axiom-blocks\n"
@@ -49,7 +49,7 @@ msgstr ""
 #: inc/Admin/Dashboard.php:49
 #: inc/Admin/SystemInfo.php:46
 #: inc/Forms/Entries.php:858
-#: inc/Plugin.php:176
+#: inc/Plugin.php:180
 #: src/admin/components/Header.js:17
 msgid "Axiom Blocks"
 msgstr ""
@@ -676,7 +676,9 @@ msgid "Blocks enabled"
 msgstr ""
 
 #. translators: 1: enabled blocks, 2: all blocks.
+#. translators: 1: photo number, 2: number of photos.
 #: inc/Admin/SystemInfo.php:56
+#: src/blocks/image-gallery/render.php:234
 #, php-format
 msgid "%1$d of %2$d"
 msgstr ""
@@ -706,26 +708,26 @@ msgstr ""
 msgid "Last form email failed"
 msgstr ""
 
-#: inc/API/Routes.php:336
+#: inc/API/Routes.php:373
 msgid "This is a test email from Axiom Blocks. If you can read it, your contact forms can deliver email."
 msgstr ""
 
 #. translators: %s: site title.
-#: inc/API/Routes.php:341
+#: inc/API/Routes.php:378
 #, php-format
 msgid "Test email from %s"
 msgstr ""
 
-#: inc/API/Routes.php:380
+#: inc/API/Routes.php:417
 msgid "That grid is no longer available. Reload the page and try again."
 msgstr ""
 
-#: inc/API/Routes.php:505
+#: inc/API/Routes.php:580
 msgid "That doesn’t look like a valid <svg>. Paste the full SVG markup."
 msgstr ""
 
 #. translators: %d: number of blocks using the icon.
-#: inc/API/Routes.php:528
+#: inc/API/Routes.php:603
 #, php-format
 msgid "Can’t delete: %d block is using this icon. Remove it from that block first."
 msgid_plural "Can’t delete: %d blocks are using this icon. Remove it from those blocks first."
@@ -945,6 +947,9 @@ msgstr ""
 #: inc/Forms/Entries.php:795
 #: src/blocks/contact-form/index.js:245
 #: src/blocks/contact-form/index.js:434
+#: src/blocks/form-styler/index.js:79
+#: src/blocks/form-styler/index.js:174
+#: src/blocks/form-styler/index.js:209
 msgid "Form"
 msgstr ""
 
@@ -1153,6 +1158,69 @@ msgstr ""
 msgid "Learn more"
 msgstr ""
 
+#: src/blocks/image-gallery/render.php:69
+msgid "Filter photos"
+msgstr ""
+
+#: src/blocks/image-gallery/render.php:75
+#: src/blocks/post-filter/post-filter-taxonomy/render.php:56
+#: src/admin/components/Dashboard.js:284
+#: src/blocks/image-gallery/index.js:468
+#: src/blocks/image-gallery/index.js:482
+#: src/blocks/image-gallery/index.js:854
+#: src/blocks/post-filter/post-filter-taxonomy/index.js:162
+msgid "All"
+msgstr ""
+
+#: src/blocks/image-gallery/render.php:90
+#: src/blocks/image-gallery/index.js:536
+#: src/blocks/image-gallery/index.js:876
+msgid "Search photos"
+msgstr ""
+
+#: src/blocks/image-gallery/render.php:229
+#: src/blocks/team/team-member/render.php:148
+#: src/components/iconLibrary.js:1113
+msgid "Close"
+msgstr ""
+
+#: src/blocks/image-gallery/render.php:230
+msgid "Previous photo"
+msgstr ""
+
+#: src/blocks/image-gallery/render.php:231
+msgid "Next photo"
+msgstr ""
+
+#: src/blocks/image-gallery/render.php:232
+msgid "Photo viewer"
+msgstr ""
+
+#. translators: %d: number of photos shown.
+#: src/blocks/image-gallery/render.php:236
+#, php-format
+msgid "%d photos shown"
+msgstr ""
+
+#: src/blocks/image-gallery/render.php:237
+msgid "1 photo shown"
+msgstr ""
+
+#: src/blocks/image-gallery/render.php:266
+msgid "No photos found."
+msgstr ""
+
+#: src/blocks/image-gallery/render.php:267
+#: src/blocks/post-grid/post-pagination/render.php:165
+#: src/blocks/image-gallery/index.js:134
+#: src/blocks/image-gallery/index.js:704
+#: src/blocks/image-gallery/index.js:735
+#: src/blocks/image-gallery/index.js:927
+#: src/blocks/post-grid/post-pagination/index.js:18
+#: src/blocks/post-grid/post-pagination/index.js:178
+msgid "Load more"
+msgstr ""
+
 #: src/blocks/notice/render.php:140
 msgid "Dismiss this notice"
 msgstr ""
@@ -1212,12 +1280,6 @@ msgstr ""
 msgid "Most comments"
 msgstr ""
 
-#: src/blocks/post-filter/post-filter-taxonomy/render.php:56
-#: src/admin/components/Dashboard.js:284
-#: src/blocks/post-filter/post-filter-taxonomy/index.js:162
-msgid "All"
-msgstr ""
-
 #. translators: %s is the number of matching posts.
 #: src/blocks/post-filter/render.php:194
 #, php-format
@@ -1264,12 +1326,6 @@ msgstr ""
 
 #: src/blocks/post-grid/post-pagination/render.php:158
 msgid "Post grid pagination"
-msgstr ""
-
-#: src/blocks/post-grid/post-pagination/render.php:165
-#: src/blocks/post-grid/post-pagination/index.js:18
-#: src/blocks/post-grid/post-pagination/index.js:178
-msgid "Load more"
 msgstr ""
 
 #: src/blocks/post-grid/post-read-more/render.php:35
@@ -1341,11 +1397,6 @@ msgstr ""
 #: src/blocks/tabs/index.js:416
 #: src/blocks/tabs/index.js:862
 msgid "Tab"
-msgstr ""
-
-#: src/blocks/team/team-member/render.php:148
-#: src/components/iconLibrary.js:1113
-msgid "Close"
 msgstr ""
 
 #. translators: %s: rating value out of 5.
@@ -1509,6 +1560,8 @@ msgstr ""
 #: src/blocks/css-grid/index.js:184
 #: src/blocks/cta/index.js:294
 #: src/blocks/icon-list/index.js:323
+#: src/blocks/image-gallery/index.js:588
+#: src/blocks/image-gallery/index.js:593
 #: src/blocks/info-box/index.js:279
 #: src/blocks/post-grid/index.js:487
 #: src/blocks/post-grid/index.js:491
@@ -1518,6 +1571,8 @@ msgstr ""
 #: src/blocks/team/index.js:243
 #: src/blocks/testimonials/index.js:595
 #: src/blocks/testimonials/index.js:599
+#: src/blocks/timeline/index.js:216
+#: src/blocks/timeline/index.js:217
 #: src/blocks/trust-badges/index.js:645
 #: src/blocks/trust-badges/index.js:649
 msgid "Layout"
@@ -1775,11 +1830,14 @@ msgstr ""
 
 #: src/admin/components/EmailTab.js:475
 #: src/blocks/before-after-slider/index.js:213
+#: src/blocks/image-gallery/index.js:358
+#: src/blocks/image-gallery/index.js:438
 #: src/blocks/post-grid/post-image/index.js:130
 #: src/blocks/tabs/index.js:752
 #: src/blocks/team/team-member/index.js:86
 #: src/blocks/team/team-member/index.js:220
 #: src/blocks/testimonials/testimonial/index.js:246
+#: src/blocks/timeline/timeline-item/index.js:122
 #: src/components/ABControls.js:334
 #: src/components/BackgroundControl.js:488
 msgid "Remove"
@@ -2326,6 +2384,7 @@ msgstr ""
 #: src/blocks/notice/index.js:95
 #: src/blocks/table-of-contents/index.js:224
 #: src/blocks/team/index.js:190
+#: src/blocks/timeline/index.js:111
 #: src/components/SizeControl.js:29
 #: src/components/SizePanel.js:26
 msgid "Max width"
@@ -2353,6 +2412,9 @@ msgstr ""
 #: src/blocks/social-share/index.js:304
 #: src/blocks/social-share/NetworksControl.js:110
 #: src/blocks/team/index.js:152
+#: src/blocks/timeline/index.js:133
+#: src/blocks/timeline/index.js:287
+#: src/blocks/timeline/timeline-item/index.js:31
 #: src/blocks/trust-badges/index.js:178
 #: src/components/IconControl.js:24
 msgid "Icon"
@@ -2380,6 +2442,7 @@ msgstr ""
 #: src/blocks/testimonials/index.js:240
 #: src/blocks/testimonials/index.js:250
 #: src/blocks/testimonials/index.js:260
+#: src/blocks/timeline/index.js:159
 #: src/blocks/trust-badges/index.js:181
 #: src/components/BackgroundControl.js:33
 #: src/components/BackgroundControl.js:68
@@ -2396,6 +2459,7 @@ msgstr ""
 #: src/blocks/post-grid/post-meta/index.js:66
 #: src/blocks/pricing-table/index.js:300
 #: src/blocks/team/index.js:159
+#: src/blocks/timeline/index.js:149
 msgid "Icon size"
 msgstr ""
 
@@ -2487,6 +2551,7 @@ msgstr ""
 #: src/blocks/counter-group/index.js:644
 #: src/blocks/icon-list/index.js:342
 #: src/blocks/icon-list/index.js:357
+#: src/blocks/image-gallery/index.js:507
 #: src/blocks/info-box/index.js:336
 #: src/blocks/post-grid/index.js:100
 #: src/blocks/post-grid/post-pagination/index.js:22
@@ -2516,6 +2581,7 @@ msgstr ""
 #: src/blocks/countdown-timer/index.js:451
 #: src/blocks/icon-list/index.js:346
 #: src/blocks/icon-list/index.js:365
+#: src/blocks/image-gallery/index.js:515
 #: src/blocks/info-box/index.js:344
 #: src/blocks/post-grid/index.js:102
 #: src/blocks/post-grid/post-pagination/index.js:24
@@ -2549,6 +2615,7 @@ msgstr ""
 #: src/blocks/advanced-button/index.js:330
 #: src/blocks/contact-form/contact-form-submit/index.js:39
 #: src/blocks/copy-to-clipboard/index.js:71
+#: src/blocks/form-styler/index.js:131
 #: src/blocks/post-filter/post-filter-reset/index.js:27
 #: src/blocks/post-filter/post-filter-search/index.js:72
 #: src/blocks/post-grid/post-read-more/index.js:44
@@ -2580,6 +2647,7 @@ msgstr ""
 #: src/blocks/social-share/index.js:116
 #: src/blocks/star-rating/index.js:64
 #: src/blocks/testimonials/index.js:213
+#: src/blocks/timeline/index.js:142
 #: src/components/BackgroundControl.js:498
 #: src/components/SizePanel.js:85
 #: src/components/TargetSection.js:514
@@ -2592,6 +2660,10 @@ msgstr ""
 #: src/blocks/button-group/index.js:163
 #: src/blocks/css-grid/index.js:405
 #: src/blocks/cta/index.js:168
+#: src/blocks/form-styler/index.js:90
+#: src/blocks/form-styler/index.js:112
+#: src/blocks/image-gallery/index.js:124
+#: src/blocks/image-gallery/index.js:623
 #: src/blocks/post-filter/index.js:223
 #: src/blocks/post-grid/post-card/index.js:64
 #: src/blocks/post-grid/post-meta/index.js:74
@@ -2605,6 +2677,8 @@ msgstr ""
 #: src/blocks/team/index.js:168
 #: src/blocks/team/index.js:265
 #: src/blocks/testimonials/index.js:649
+#: src/blocks/timeline/index.js:116
+#: src/blocks/timeline/index.js:229
 #: src/blocks/trust-badges/index.js:164
 #: src/blocks/trust-badges/index.js:728
 msgid "Gap"
@@ -2620,6 +2694,7 @@ msgstr ""
 #: src/blocks/cta/index.js:399
 #: src/blocks/icon-list/index.js:147
 #: src/blocks/icon/index.js:273
+#: src/blocks/image-gallery/index.js:277
 #: src/blocks/testimonials/testimonial/index.js:327
 #: src/components/iconLibrary.js:1503
 msgid "Link"
@@ -2815,6 +2890,7 @@ msgid "Radius"
 msgstr ""
 
 #: src/blocks/advanced-heading/index.js:146
+#: src/blocks/form-styler/index.js:120
 #: src/blocks/notice/index.js:100
 #: src/blocks/pricing-table/index.js:191
 msgid "Accent"
@@ -2828,8 +2904,11 @@ msgstr ""
 #: src/blocks/css-grid/grid-item/index.js:159
 #: src/blocks/css-grid/index.js:360
 #: src/blocks/cta/index.js:188
+#: src/blocks/form-styler/index.js:135
 #: src/blocks/icon-list/index.js:353
 #: src/blocks/icon/index.js:56
+#: src/blocks/image-gallery/index.js:103
+#: src/blocks/image-gallery/index.js:499
 #: src/blocks/info-box/index.js:328
 #: src/blocks/post-grid/post-pagination/index.js:165
 #: src/blocks/post-grid/post-read-more/index.js:139
@@ -2848,6 +2927,7 @@ msgstr ""
 #: src/blocks/post-filter/FieldPanel.js:87
 #: src/blocks/team/index.js:101
 #: src/blocks/team/index.js:209
+#: src/blocks/timeline/index.js:110
 #: src/components/BorderControl.js:161
 #: src/components/BorderControl.js:176
 #: src/components/SizePanel.js:25
@@ -2857,6 +2937,7 @@ msgstr ""
 #: src/blocks/advanced-heading/index.js:169
 #: src/blocks/icon-list/index.js:168
 #: src/blocks/team/index.js:203
+#: src/blocks/timeline/index.js:173
 msgid "Thickness"
 msgstr ""
 
@@ -2938,6 +3019,7 @@ msgstr ""
 #: src/blocks/counter-group/index.js:643
 #: src/blocks/post-grid/index.js:107
 #: src/blocks/testimonials/index.js:710
+#: src/blocks/timeline/index.js:272
 #: src/components/ABPosition.js:26
 #: src/components/BackgroundControl.js:43
 #: src/components/BackgroundControl.js:547
@@ -2952,6 +3034,7 @@ msgstr ""
 #: src/blocks/countdown-timer/index.js:444
 #: src/blocks/cta/index.js:390
 #: src/blocks/icon-list/index.js:361
+#: src/blocks/image-gallery/index.js:511
 #: src/blocks/info-box/index.js:340
 #: src/blocks/post-filter/index.js:99
 #: src/blocks/post-grid/index.js:101
@@ -2961,6 +3044,7 @@ msgstr ""
 #: src/blocks/social-share/index.js:126
 #: src/blocks/star-rating/index.js:276
 #: src/blocks/tabs/index.js:1132
+#: src/blocks/timeline/index.js:273
 #: src/blocks/trust-badges/index.js:621
 #: src/blocks/trust-badges/index.js:709
 #: src/components/AlignControl.js:73
@@ -2973,6 +3057,7 @@ msgstr ""
 #: src/blocks/contact-form/index.js:633
 #: src/blocks/content-slider/slide/index.js:23
 #: src/blocks/post-grid/index.js:109
+#: src/blocks/timeline/index.js:274
 #: src/components/ABPosition.js:28
 #: src/components/BackgroundControl.js:44
 msgid "Bottom"
@@ -2985,6 +3070,7 @@ msgstr ""
 #: src/blocks/countdown-timer/index.js:415
 #: src/blocks/icon-list/index.js:331
 #: src/blocks/tabs/index.js:1102
+#: src/blocks/timeline/index.js:221
 msgid "Horizontal"
 msgstr ""
 
@@ -3015,6 +3101,7 @@ msgstr ""
 #: src/blocks/contact-form/index.js:574
 #: src/blocks/counter-group/index.js:516
 #: src/blocks/css-grid/index.js:209
+#: src/blocks/image-gallery/index.js:613
 #: src/blocks/post-grid/index.js:503
 #: src/blocks/pricing-table/index.js:720
 #: src/blocks/team/index.js:250
@@ -3031,6 +3118,7 @@ msgstr ""
 #: src/blocks/advanced-section/index.js:592
 #: src/blocks/cta/index.js:315
 #: src/blocks/team/index.js:294
+#: src/blocks/timeline/index.js:244
 msgid "Stack below"
 msgstr ""
 
@@ -3055,6 +3143,7 @@ msgstr ""
 #: src/blocks/contact-form/index.js:647
 #: src/blocks/countdown-timer/index.js:105
 #: src/blocks/countdown-timer/index.js:365
+#: src/blocks/form-styler/index.js:87
 #: src/blocks/star-rating/index.js:77
 #: src/blocks/star-rating/index.js:212
 msgid "Labels"
@@ -3066,6 +3155,8 @@ msgid "Handle"
 msgstr ""
 
 #: src/blocks/before-after-slider/index.js:102
+#: src/blocks/timeline/index.js:156
+#: src/blocks/timeline/index.js:308
 msgid "Line"
 msgstr ""
 
@@ -3124,6 +3215,7 @@ msgid "Drag"
 msgstr ""
 
 #: src/blocks/before-after-slider/index.js:349
+#: src/blocks/image-gallery/index.js:752
 msgid "Hover"
 msgstr ""
 
@@ -3429,6 +3521,7 @@ msgstr ""
 #: src/blocks/contact-form/contact-form-text/index.js:17
 #: src/blocks/contact-form/index.js:64
 #: src/blocks/contact-form/index.js:108
+#: src/blocks/image-gallery/index.js:412
 #: src/blocks/team/index.js:126
 #: src/blocks/team/team-member/index.js:334
 #: src/blocks/testimonials/index.js:278
@@ -3475,6 +3568,8 @@ msgstr ""
 
 #: src/blocks/contact-form/contact-form-text/index.js:50
 #: src/blocks/counter-group/index.js:180
+#: src/blocks/timeline/index.js:132
+#: src/blocks/timeline/index.js:288
 msgid "Number"
 msgstr ""
 
@@ -3601,6 +3696,7 @@ msgid "Style override"
 msgstr ""
 
 #: src/blocks/contact-form/FieldEdit.js:73
+#: src/blocks/timeline/timeline-item/index.js:37
 #: src/components/BorderControl.js:84
 #: src/components/BorderControl.js:141
 #: src/components/TargetSection.js:399
@@ -3776,6 +3872,8 @@ msgstr ""
 #: src/blocks/contact-form/FieldEdit.js:382
 #: src/blocks/contact-form/index.js:302
 #: src/blocks/copy-to-clipboard/index.js:261
+#: src/blocks/form-styler/index.js:100
+#: src/blocks/image-gallery/index.js:534
 #: src/blocks/post-filter/post-filter-search/index.js:53
 #: src/blocks/post-filter/post-filter-search/index.js:130
 msgid "Placeholder"
@@ -3783,6 +3881,7 @@ msgstr ""
 
 #: src/blocks/contact-form/FieldEdit.js:392
 #: src/blocks/contact-form/index.js:394
+#: src/blocks/form-styler/index.js:126
 msgid "Help text"
 msgstr ""
 
@@ -3942,6 +4041,8 @@ msgid "Form alignment"
 msgstr ""
 
 #: src/blocks/contact-form/index.js:268
+#: src/blocks/form-styler/index.js:93
+#: src/blocks/form-styler/index.js:267
 #: src/blocks/post-grid/post-meta/index.js:185
 msgid "Fields"
 msgstr ""
@@ -4040,6 +4141,7 @@ msgid "Group"
 msgstr ""
 
 #: src/blocks/contact-form/index.js:414
+#: src/blocks/form-styler/index.js:148
 #: src/blocks/free-shipping-progress/index.js:109
 #: src/blocks/free-shipping-progress/index.js:306
 msgid "Messages"
@@ -4214,6 +4316,7 @@ msgid "An asterisk"
 msgstr ""
 
 #: src/blocks/contact-form/index.js:712
+#: src/blocks/image-gallery/index.js:663
 msgid "Nothing"
 msgstr ""
 
@@ -4320,6 +4423,7 @@ msgstr ""
 #: src/blocks/content-slider/slide/index.js:34
 #: src/blocks/content-slider/slide/index.js:84
 #: src/blocks/content-slider/slide/index.js:119
+#: src/blocks/image-gallery/index.js:764
 #: src/blocks/team/index.js:333
 msgid "Slide"
 msgstr ""
@@ -4561,6 +4665,7 @@ msgstr ""
 
 #: src/blocks/copy-to-clipboard/index.js:311
 #: src/blocks/social-share/index.js:348
+#: src/blocks/timeline/index.js:311
 #: src/components/BorderControl.js:153
 #: src/components/TargetSection.js:652
 msgid "Style"
@@ -4760,6 +4865,8 @@ msgstr ""
 #: src/blocks/post-grid/post-card/index.js:37
 #: src/blocks/team/index.js:57
 #: src/blocks/testimonials/index.js:167
+#: src/blocks/timeline/index.js:86
+#: src/blocks/timeline/timeline-item/index.js:35
 #: src/blocks/trust-badges/index.js:130
 msgid "Card"
 msgstr ""
@@ -4898,6 +5005,7 @@ msgid "Place nested blocks inside an Axiom CSS Grid."
 msgstr ""
 
 #: src/blocks/css-grid/index.js:55
+#: src/blocks/image-gallery/index.js:595
 #: src/blocks/post-grid/index.js:88
 #: src/blocks/post-grid/index.js:141
 #: src/blocks/testimonials/index.js:603
@@ -5044,6 +5152,7 @@ msgstr ""
 #: src/blocks/cta/index.js:319
 #: src/blocks/device-visibility/index.js:156
 #: src/blocks/team/index.js:296
+#: src/blocks/timeline/index.js:246
 #: src/components/ABDeviceVisibility.js:48
 #: src/components/DeviceSwitcher.js:51
 msgid "Tablet"
@@ -5052,6 +5161,7 @@ msgstr ""
 #: src/blocks/cta/index.js:323
 #: src/blocks/device-visibility/index.js:158
 #: src/blocks/team/index.js:297
+#: src/blocks/timeline/index.js:247
 #: src/components/ABDeviceVisibility.js:59
 #: src/components/DeviceSwitcher.js:52
 msgid "Mobile"
@@ -5059,6 +5169,7 @@ msgstr ""
 
 #: src/blocks/cta/index.js:327
 #: src/blocks/team/index.js:298
+#: src/blocks/timeline/index.js:248
 msgid "Never"
 msgstr ""
 
@@ -5184,6 +5295,126 @@ msgstr ""
 #: src/components/ABDeviceVisibility.js:36
 #: src/components/DeviceSwitcher.js:50
 msgid "Desktop"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:118
+msgid "Choices"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:150
+msgid "Field error"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:151
+msgid "Success text"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:154
+msgid "Success background"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:156
+msgid "Failure text"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:157
+msgid "Failure background"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:177
+msgid "Loading forms…"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:182
+msgid "Install and activate Contact Form 7, WPForms or Fluent Forms to style one of their forms here."
+msgstr ""
+
+#: src/blocks/form-styler/index.js:191
+msgid "Form plugin"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:196
+#: src/blocks/form-styler/index.js:215
+#: src/blocks/social-share/NetworksControl.js:132
+msgid "Choose…"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:216
+msgid "No published forms"
+msgstr ""
+
+#. translators: %d: form ID.
+#: src/blocks/form-styler/index.js:227
+#, js-format
+msgid "Form %d"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:241
+msgid "Show title and description"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:259
+msgid "Edit this form"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:271
+msgid "Hide labels"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:272
+msgid "Screen readers still read them."
+msgstr ""
+
+#: src/blocks/form-styler/index.js:280
+msgid "Hide placeholders"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:287
+#: src/blocks/post-filter/FieldPanel.js:74
+msgid "Field width"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:290
+#: src/blocks/form-styler/index.js:299
+#: src/blocks/post-filter/FieldPanel.js:17
+#: src/components/BackgroundControl.js:55
+#: src/components/TypographyPanel.js:612
+msgid "Auto"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:291
+#: src/blocks/form-styler/index.js:300
+#: src/blocks/post-filter/FieldPanel.js:18
+#: src/blocks/post-grid/post-image/index.js:22
+msgid "Full"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:296
+msgid "Button width"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:334
+msgid "Form Styler styles forms made with Contact Form 7, WPForms or Fluent Forms. Install and activate one of them first."
+msgstr ""
+
+#: src/blocks/form-styler/index.js:339
+msgid "Choose a form plugin and a form in the sidebar."
+msgstr ""
+
+#: src/blocks/form-styler/index.js:344
+msgid "This form could not be found. It may have been deleted, or its plugin turned off."
+msgstr ""
+
+#: src/blocks/form-styler/index.js:354
+msgid "Loading the form…"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:398
+msgid "Form Styler"
+msgstr ""
+
+#: src/blocks/form-styler/index.js:399
+msgid "Style a form from Contact Form 7, WPForms or Fluent Forms with the Axiom design controls."
 msgstr ""
 
 #: src/blocks/free-shipping-progress/index.js:73
@@ -5351,6 +5582,348 @@ msgstr ""
 msgid "Pick an icon from the library, then style its size, color, shape, and link."
 msgstr ""
 
+#: src/blocks/image-gallery/index.js:82
+#: src/blocks/team/index.js:89
+#: src/blocks/team/index.js:315
+#: src/blocks/team/team-member/index.js:49
+msgid "Photo"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:89
+#: src/blocks/team/index.js:117
+msgid "Photo overlay"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:100
+#: src/blocks/image-gallery/index.js:243
+#: src/blocks/team/index.js:140
+#: src/blocks/team/index.js:349
+#: src/blocks/team/team-member/index.js:348
+msgid "Caption"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:121
+msgid "Filter button"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:130
+#: src/blocks/image-gallery/index.js:527
+msgid "Search field"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:138
+msgid "Lightbox"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:142
+msgid "Icons"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:148
+#: src/blocks/team/index.js:183
+msgid "Backdrop"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:188
+msgid "Photos"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:204
+msgid "Add or edit photos"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:205
+msgid "Select photos"
+msgstr ""
+
+#. translators: %d: photo number.
+#: src/blocks/image-gallery/index.js:221
+#, js-format
+msgid "Photo %d"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:234
+#: src/blocks/team/team-member/index.js:96
+#: src/blocks/testimonials/testimonial/index.js:268
+msgid "Alt text"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:237
+msgid "Describes the photo for screen readers."
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:249
+#: src/blocks/image-gallery/index.js:393
+msgid "Filters"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:268
+msgid "Add filters in the Filters panel, then tag each photo here."
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:282
+msgid "Without a link, this photo does nothing when clicked."
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:292
+#: src/blocks/team/team-member/index.js:106
+#: src/components/BackgroundControl.js:506
+msgid "Focal point"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:307
+msgid "Width in cells"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:317
+msgid "Height in cells"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:338
+msgid "Earlier"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:346
+msgid "Later"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:397
+msgid "Show filters"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:407
+msgid "New filter"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:423
+#: src/blocks/team/team-member/index.js:201
+msgid "Up"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:431
+#: src/blocks/team/team-member/index.js:209
+msgid "Down"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:453
+msgid "Add filter"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:458
+msgid "\"All\" button"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:466
+msgid "\"All\" text"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:475
+msgid "Start on"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:528
+msgid "Searches captions and alt text."
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:596
+msgid "Masonry"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:597
+msgid "Justified rows"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:600
+msgid "Photos run down each column, so the keyboard order also runs down each column."
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:627
+msgid "Row height"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:632
+msgid "Ratio"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:639
+#: src/blocks/post-grid/post-image/index.js:26
+#: src/blocks/team/index.js:323
+msgid "Original"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:642
+msgid "Image size"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:649
+msgid "The file loaded in the gallery. Browsers still pick a smaller one when it fits."
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:657
+msgid "Click"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:660
+msgid "On click"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:661
+msgid "Open in lightbox"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:662
+msgid "Follow link"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:669
+msgid "Show caption"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:673
+msgid "Show counter"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:677
+msgid "Show thumbnails"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:683
+msgid "Captions"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:688
+msgid "Show captions"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:690
+#: src/blocks/image-gallery/index.js:756
+#: src/blocks/post-filter/index.js:164
+#: src/blocks/post-grid/index.js:253
+#: src/blocks/post-grid/index.js:277
+#: src/blocks/post-grid/post-pagination/index.js:16
+#: src/blocks/social-share/index.js:380
+#: src/blocks/table-of-contents/index.js:557
+#: src/blocks/team/index.js:326
+#: src/blocks/testimonials/testimonial/index.js:288
+#: src/blocks/timeline/index.js:289
+#: src/components/ABEditPopover.js:26
+#: src/components/ABEntrance.js:17
+#: src/components/ABPosition.js:83
+#: src/components/BorderControl.js:112
+#: src/components/BorderControl.js:126
+#: src/components/IconControl.js:31
+#: src/components/IconPicker.js:165
+#: src/components/IconPicker.js:166
+#: src/components/IconPicker.js:173
+#: src/components/IconPicker.js:206
+#: src/components/IconPicker.js:207
+#: src/components/IconPicker.js:214
+#: src/components/ShadowControl.js:32
+#: src/components/ShadowControl.js:49
+#: src/components/ShadowControl.js:100
+#: src/components/ShadowControl.js:154
+msgid "None"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:691
+msgid "Below the photo"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:692
+msgid "Over the photo"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:693
+msgid "On hover"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:696
+msgid "Touch screens always show them."
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:708
+msgid "Photos at first"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:714
+msgid "0 shows every photo."
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:720
+msgid "Show more"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:724
+msgid "With a button"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:728
+msgid "While scrolling"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:733
+#: src/blocks/post-filter/post-filter-reset/index.js:80
+#: src/blocks/post-filter/post-filter-search/index.js:137
+msgid "Button text"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:741
+msgid "After three batches the button appears, so the footer stays reachable."
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:755
+msgid "Photo effect"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:757
+#: src/blocks/team/index.js:327
+#: src/components/ABEntrance.js:23
+msgid "Zoom in"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:758
+#: src/blocks/team/index.js:328
+msgid "Zoom out"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:759
+#: src/blocks/team/index.js:329
+msgid "Gray to color"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:760
+msgid "Sepia to color"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:761
+#: src/blocks/team/index.js:330
+#: src/components/ShadowControl.js:188
+msgid "Blur"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:762
+#: src/blocks/team/index.js:331
+msgid "Rotate"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:763
+#: src/blocks/team/index.js:332
+msgid "Shine"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:819
+#: src/blocks/image-gallery/index.js:963
+msgid "Image Gallery"
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:820
+msgid "Upload photos or pick them from the media library."
+msgstr ""
+
+#: src/blocks/image-gallery/index.js:964
+msgid "A photo gallery with filter buttons, search, grid, masonry or justified rows, load more and a lightbox."
+msgstr ""
+
 #: src/blocks/info-box/index.js:37
 msgid "Feature title"
 msgstr ""
@@ -5447,17 +6020,6 @@ msgstr ""
 msgid "Highlight an info, success, warning, or error message with an icon and optional dismiss button."
 msgstr ""
 
-#: src/blocks/post-filter/FieldPanel.js:17
-#: src/components/BackgroundControl.js:55
-#: src/components/TypographyPanel.js:612
-msgid "Auto"
-msgstr ""
-
-#: src/blocks/post-filter/FieldPanel.js:18
-#: src/blocks/post-grid/post-image/index.js:22
-msgid "Full"
-msgstr ""
-
 #: src/blocks/post-filter/FieldPanel.js:19
 msgid "Half"
 msgstr ""
@@ -5472,10 +6034,6 @@ msgstr ""
 
 #: src/blocks/post-filter/FieldPanel.js:62
 msgid "Label gap"
-msgstr ""
-
-#: src/blocks/post-filter/FieldPanel.js:74
-msgid "Field width"
 msgstr ""
 
 #: src/blocks/post-filter/index.js:82
@@ -5522,33 +6080,6 @@ msgstr ""
 msgid "The taxonomy the Taxonomy Filter exposes. Set it to the same taxonomy the target Post Grid uses."
 msgstr ""
 
-#: src/blocks/post-filter/index.js:164
-#: src/blocks/post-grid/index.js:253
-#: src/blocks/post-grid/index.js:277
-#: src/blocks/post-grid/post-pagination/index.js:16
-#: src/blocks/social-share/index.js:380
-#: src/blocks/table-of-contents/index.js:557
-#: src/blocks/team/index.js:326
-#: src/blocks/testimonials/testimonial/index.js:288
-#: src/components/ABEditPopover.js:26
-#: src/components/ABEntrance.js:17
-#: src/components/ABPosition.js:83
-#: src/components/BorderControl.js:112
-#: src/components/BorderControl.js:126
-#: src/components/IconControl.js:31
-#: src/components/IconPicker.js:165
-#: src/components/IconPicker.js:166
-#: src/components/IconPicker.js:173
-#: src/components/IconPicker.js:206
-#: src/components/IconPicker.js:207
-#: src/components/IconPicker.js:214
-#: src/components/ShadowControl.js:32
-#: src/components/ShadowControl.js:49
-#: src/components/ShadowControl.js:100
-#: src/components/ShadowControl.js:154
-msgid "None"
-msgstr ""
-
 #: src/blocks/post-filter/index.js:171
 msgid "A short label read out by screen readers for the form."
 msgstr ""
@@ -5584,11 +6115,6 @@ msgstr ""
 #: src/blocks/post-filter/post-filter-reset/index.js:74
 #: src/blocks/post-filter/post-filter-reset/index.js:108
 msgid "Reset Filter"
-msgstr ""
-
-#: src/blocks/post-filter/post-filter-reset/index.js:80
-#: src/blocks/post-filter/post-filter-search/index.js:137
-msgid "Button text"
 msgstr ""
 
 #: src/blocks/post-filter/post-filter-reset/index.js:109
@@ -5646,6 +6172,9 @@ msgstr ""
 
 #: src/blocks/post-grid/index.js:79
 #: src/blocks/post-grid/post-meta/index.js:41
+#: src/blocks/timeline/index.js:182
+#: src/blocks/timeline/index.js:259
+#: src/blocks/timeline/timeline-item/index.js:188
 msgid "Date"
 msgstr ""
 
@@ -5851,11 +6380,6 @@ msgstr ""
 #: src/blocks/post-grid/post-image/index.js:21
 #: src/components/ShadowControl.js:39
 msgid "Large"
-msgstr ""
-
-#: src/blocks/post-grid/post-image/index.js:26
-#: src/blocks/team/index.js:323
-msgid "Original"
 msgstr ""
 
 #: src/blocks/post-grid/post-image/index.js:36
@@ -6339,6 +6863,7 @@ msgid "Check / cross"
 msgstr ""
 
 #: src/blocks/pricing-table/index.js:842
+#: src/blocks/timeline/index.js:286
 msgid "Dot"
 msgstr ""
 
@@ -6457,6 +6982,7 @@ msgstr ""
 
 #: src/blocks/reading-progress-bar/index.js:48
 #: src/blocks/shape-divider/index.js:40
+#: src/blocks/timeline/index.js:165
 msgid "Fill"
 msgstr ""
 
@@ -6635,6 +7161,7 @@ msgid "Display"
 msgstr ""
 
 #: src/blocks/social-share/index.js:301
+#: src/blocks/timeline/index.js:285
 msgid "Show"
 msgstr ""
 
@@ -6785,10 +7312,6 @@ msgstr ""
 msgid "Add network"
 msgstr ""
 
-#: src/blocks/social-share/NetworksControl.js:132
-msgid "Choose…"
-msgstr ""
-
 #: src/blocks/star-rating/index.js:48
 #: src/blocks/testimonials/index.js:237
 #: src/blocks/testimonials/testimonial/index.js:145
@@ -6859,6 +7382,10 @@ msgid "Display a 5-star rating with optional value and review count."
 msgstr ""
 
 #: src/blocks/table-of-contents/index.js:188
+#: src/blocks/timeline/index.js:123
+#: src/blocks/timeline/index.js:282
+#: src/blocks/timeline/timeline-item/index.js:30
+#: src/blocks/timeline/timeline-item/index.js:65
 msgid "Marker"
 msgstr ""
 
@@ -7149,18 +7676,8 @@ msgstr ""
 msgid "Customer Support"
 msgstr ""
 
-#: src/blocks/team/index.js:89
-#: src/blocks/team/index.js:315
-#: src/blocks/team/team-member/index.js:49
-msgid "Photo"
-msgstr ""
-
 #: src/blocks/team/index.js:111
 msgid "Initials"
-msgstr ""
-
-#: src/blocks/team/index.js:117
-msgid "Photo overlay"
 msgstr ""
 
 #: src/blocks/team/index.js:132
@@ -7171,22 +7688,12 @@ msgstr ""
 msgid "Role"
 msgstr ""
 
-#: src/blocks/team/index.js:140
-#: src/blocks/team/index.js:349
-#: src/blocks/team/team-member/index.js:348
-msgid "Caption"
-msgstr ""
-
 #: src/blocks/team/index.js:145
 msgid "Bio"
 msgstr ""
 
 #: src/blocks/team/index.js:180
 msgid "Popup"
-msgstr ""
-
-#: src/blocks/team/index.js:183
-msgid "Backdrop"
 msgstr ""
 
 #: src/blocks/team/index.js:277
@@ -7223,32 +7730,6 @@ msgstr ""
 
 #: src/blocks/team/index.js:318
 msgid "Shape ratio"
-msgstr ""
-
-#: src/blocks/team/index.js:327
-#: src/components/ABEntrance.js:23
-msgid "Zoom in"
-msgstr ""
-
-#: src/blocks/team/index.js:328
-msgid "Zoom out"
-msgstr ""
-
-#: src/blocks/team/index.js:329
-msgid "Gray to color"
-msgstr ""
-
-#: src/blocks/team/index.js:330
-#: src/components/ShadowControl.js:188
-msgid "Blur"
-msgstr ""
-
-#: src/blocks/team/index.js:331
-msgid "Rotate"
-msgstr ""
-
-#: src/blocks/team/index.js:332
-msgid "Shine"
 msgstr ""
 
 #: src/blocks/team/index.js:340
@@ -7299,18 +7780,8 @@ msgstr ""
 msgid "A grid of people with a photo, name, role, short bio and links."
 msgstr ""
 
-#: src/blocks/team/team-member/index.js:96
-#: src/blocks/testimonials/testimonial/index.js:268
-msgid "Alt text"
-msgstr ""
-
 #: src/blocks/team/team-member/index.js:99
 msgid "Leave empty to use the name."
-msgstr ""
-
-#: src/blocks/team/team-member/index.js:106
-#: src/components/BackgroundControl.js:506
-msgid "Focal point"
 msgstr ""
 
 #: src/blocks/team/team-member/index.js:116
@@ -7335,14 +7806,6 @@ msgstr ""
 
 #: src/blocks/team/team-member/index.js:177
 msgid "Start with mailto: for an email address or tel: for a phone number."
-msgstr ""
-
-#: src/blocks/team/team-member/index.js:201
-msgid "Up"
-msgstr ""
-
-#: src/blocks/team/team-member/index.js:209
-msgid "Down"
 msgstr ""
 
 #: src/blocks/team/team-member/index.js:231
@@ -7544,6 +8007,139 @@ msgstr ""
 msgid "A single testimonial inside the Testimonials block."
 msgstr ""
 
+#: src/blocks/timeline/index.js:48
+msgid "The first version"
+msgstr ""
+
+#: src/blocks/timeline/index.js:49
+msgid "Describe what happened at this point."
+msgstr ""
+
+#: src/blocks/timeline/index.js:53
+msgid "A turning point"
+msgstr ""
+
+#: src/blocks/timeline/index.js:54
+msgid "Each event holds any blocks: text, images or buttons."
+msgstr ""
+
+#: src/blocks/timeline/index.js:60
+#: src/components/ABDateControl.js:254
+msgid "Today"
+msgstr ""
+
+#: src/blocks/timeline/index.js:61
+msgid "Where we are now"
+msgstr ""
+
+#: src/blocks/timeline/index.js:62
+msgid "Add, remove and reorder events like any other block."
+msgstr ""
+
+#: src/blocks/timeline/index.js:218
+msgid "Alternate"
+msgstr ""
+
+#: src/blocks/timeline/index.js:219
+msgid "Line at start"
+msgstr ""
+
+#: src/blocks/timeline/index.js:220
+msgid "Line at end"
+msgstr ""
+
+#: src/blocks/timeline/index.js:250
+msgid "Below this size the events stack along a line at the start. Tablet is 780 px and narrower, which includes most phones."
+msgstr ""
+
+#: src/blocks/timeline/index.js:261
+msgid "In the card"
+msgstr ""
+
+#: src/blocks/timeline/index.js:264
+msgid "Opposite side"
+msgstr ""
+
+#: src/blocks/timeline/index.js:270
+msgid "Marker position"
+msgstr ""
+
+#: src/blocks/timeline/index.js:279
+msgid "Card arrow"
+msgstr ""
+
+#: src/blocks/timeline/index.js:300
+msgid "Each event can override the marker with its own icon or image."
+msgstr ""
+
+#: src/blocks/timeline/index.js:312
+#: src/components/BorderControl.js:78
+msgid "Solid"
+msgstr ""
+
+#: src/blocks/timeline/index.js:313
+#: src/components/BorderControl.js:79
+msgid "Dashed"
+msgstr ""
+
+#: src/blocks/timeline/index.js:314
+#: src/components/BorderControl.js:80
+msgid "Dotted"
+msgstr ""
+
+#: src/blocks/timeline/index.js:319
+msgid "Fill while scrolling"
+msgstr ""
+
+#: src/blocks/timeline/index.js:320
+msgid "The line fills as visitors scroll, and each marker switches to its Reached colors. Browsers without scroll animations, and visitors who prefer less motion, see the plain line."
+msgstr ""
+
+#: src/blocks/timeline/index.js:396
+msgid "Timeline"
+msgstr ""
+
+#: src/blocks/timeline/index.js:397
+msgid "Dated events along a line, vertical or horizontal. Each event holds any blocks."
+msgstr ""
+
+#: src/blocks/timeline/timeline-item/index.js:68
+msgid "Markers are hidden on this timeline."
+msgstr ""
+
+#: src/blocks/timeline/timeline-item/index.js:76
+msgid "Own icon"
+msgstr ""
+
+#: src/blocks/timeline/timeline-item/index.js:80
+msgid "Same as timeline"
+msgstr ""
+
+#: src/blocks/timeline/timeline-item/index.js:102
+#: src/components/BackgroundControl.js:471
+msgid "Replace image"
+msgstr ""
+
+#: src/blocks/timeline/timeline-item/index.js:106
+msgid "Use an image"
+msgstr ""
+
+#: src/blocks/timeline/timeline-item/index.js:130
+msgid "An image wins over an icon. Size and shape come from the timeline."
+msgstr ""
+
+#: src/blocks/timeline/timeline-item/index.js:143
+msgid "Select Timeline"
+msgstr ""
+
+#: src/blocks/timeline/timeline-item/index.js:224
+msgid "Timeline Event"
+msgstr ""
+
+#: src/blocks/timeline/timeline-item/index.js:225
+msgid "One dated event in a Timeline. Holds any blocks."
+msgstr ""
+
 #: src/blocks/trust-badges/index.js:409
 msgid "Badges"
 msgstr ""
@@ -7675,10 +8271,6 @@ msgstr ""
 
 #: src/components/ABDateControl.js:217
 msgid "Next month"
-msgstr ""
-
-#: src/components/ABDateControl.js:254
-msgid "Today"
 msgstr ""
 
 #: src/components/ABDateControl.js:261
@@ -7872,10 +8464,6 @@ msgstr ""
 msgid "+ Add stop"
 msgstr ""
 
-#: src/components/BackgroundControl.js:471
-msgid "Replace image"
-msgstr ""
-
 #: src/components/BackgroundControl.js:571
 msgid "Or use a preset"
 msgstr ""
@@ -7927,18 +8515,6 @@ msgstr ""
 
 #: src/components/BackgroundControl.js:736
 msgid "Blend mode"
-msgstr ""
-
-#: src/components/BorderControl.js:78
-msgid "Solid"
-msgstr ""
-
-#: src/components/BorderControl.js:79
-msgid "Dashed"
-msgstr ""
-
-#: src/components/BorderControl.js:80
-msgid "Dotted"
 msgstr ""
 
 #: src/components/DeviceSwitcher.js:64
@@ -8932,6 +9508,7 @@ msgid "A contact form that saves every message and emails it through your site m
 msgstr ""
 
 #: src/blocks/contact-form/block.json
+#: src/blocks/form-styler/block.json
 msgctxt "block keyword"
 msgid "form"
 msgstr ""
@@ -9284,6 +9861,7 @@ msgid "slideshow"
 msgstr ""
 
 #: src/blocks/content-slider/block.json
+#: src/blocks/image-gallery/block.json
 msgctxt "block keyword"
 msgid "gallery"
 msgstr ""
@@ -9512,6 +10090,41 @@ msgctxt "block keyword"
 msgid "tablet"
 msgstr ""
 
+#: src/blocks/form-styler/block.json
+msgctxt "block title"
+msgid "Form Styler"
+msgstr ""
+
+#: src/blocks/form-styler/block.json
+msgctxt "block description"
+msgid "Style a form from Contact Form 7, WPForms or Fluent Forms with the Axiom design controls."
+msgstr ""
+
+#: src/blocks/form-styler/block.json
+msgctxt "block keyword"
+msgid "contact form 7"
+msgstr ""
+
+#: src/blocks/form-styler/block.json
+msgctxt "block keyword"
+msgid "wpforms"
+msgstr ""
+
+#: src/blocks/form-styler/block.json
+msgctxt "block keyword"
+msgid "fluent forms"
+msgstr ""
+
+#: src/blocks/form-styler/block.json
+msgctxt "block keyword"
+msgid "style"
+msgstr ""
+
+#: src/blocks/form-styler/block.json
+msgctxt "block keyword"
+msgid "cf7"
+msgstr ""
+
 #: src/blocks/free-shipping-progress/block.json
 msgctxt "block title"
 msgid "Free Shipping Progress"
@@ -9599,6 +10212,51 @@ msgctxt "block keyword"
 msgid "symbol"
 msgstr ""
 
+#: src/blocks/image-gallery/block.json
+msgctxt "block title"
+msgid "Image Gallery"
+msgstr ""
+
+#: src/blocks/image-gallery/block.json
+msgctxt "block description"
+msgid "A photo gallery with filter buttons, search, grid, masonry or justified rows, load more and a lightbox."
+msgstr ""
+
+#: src/blocks/image-gallery/block.json
+msgctxt "block keyword"
+msgid "photos"
+msgstr ""
+
+#: src/blocks/image-gallery/block.json
+msgctxt "block keyword"
+msgid "images"
+msgstr ""
+
+#: src/blocks/image-gallery/block.json
+msgctxt "block keyword"
+msgid "portfolio"
+msgstr ""
+
+#: src/blocks/image-gallery/block.json
+#: src/blocks/post-filter/block.json
+#: src/blocks/post-filter/post-filter-reset/block.json
+#: src/blocks/post-filter/post-filter-search/block.json
+#: src/blocks/post-filter/post-filter-sort/block.json
+#: src/blocks/post-filter/post-filter-taxonomy/block.json
+msgctxt "block keyword"
+msgid "filter"
+msgstr ""
+
+#: src/blocks/image-gallery/block.json
+msgctxt "block keyword"
+msgid "masonry"
+msgstr ""
+
+#: src/blocks/image-gallery/block.json
+msgctxt "block keyword"
+msgid "lightbox"
+msgstr ""
+
 #: src/blocks/info-box/block.json
 msgctxt "block title"
 msgid "Info Box"
@@ -9668,15 +10326,6 @@ msgstr ""
 #: src/blocks/post-filter/block.json
 msgctxt "block description"
 msgid "A filter bar that narrows a Post Grid by search, taxonomy, and sort. Sends only validated tokens and always gets results server-side."
-msgstr ""
-
-#: src/blocks/post-filter/block.json
-#: src/blocks/post-filter/post-filter-reset/block.json
-#: src/blocks/post-filter/post-filter-search/block.json
-#: src/blocks/post-filter/post-filter-sort/block.json
-#: src/blocks/post-filter/post-filter-taxonomy/block.json
-msgctxt "block keyword"
-msgid "filter"
 msgstr ""
 
 #: src/blocks/post-filter/block.json
@@ -10221,6 +10870,56 @@ msgstr ""
 #: src/blocks/testimonials/testimonial/block.json
 msgctxt "block description"
 msgid "A single testimonial inside the Testimonials block."
+msgstr ""
+
+#: src/blocks/timeline/block.json
+msgctxt "block title"
+msgid "Timeline"
+msgstr ""
+
+#: src/blocks/timeline/block.json
+msgctxt "block description"
+msgid "Dated events along a line, vertical or horizontal. Each event holds any blocks."
+msgstr ""
+
+#: src/blocks/timeline/block.json
+msgctxt "block keyword"
+msgid "timeline"
+msgstr ""
+
+#: src/blocks/timeline/block.json
+msgctxt "block keyword"
+msgid "history"
+msgstr ""
+
+#: src/blocks/timeline/block.json
+msgctxt "block keyword"
+msgid "milestones"
+msgstr ""
+
+#: src/blocks/timeline/block.json
+msgctxt "block keyword"
+msgid "roadmap"
+msgstr ""
+
+#: src/blocks/timeline/block.json
+msgctxt "block keyword"
+msgid "process"
+msgstr ""
+
+#: src/blocks/timeline/block.json
+msgctxt "block keyword"
+msgid "steps"
+msgstr ""
+
+#: src/blocks/timeline/timeline-item/block.json
+msgctxt "block title"
+msgid "Timeline Event"
+msgstr ""
+
+#: src/blocks/timeline/timeline-item/block.json
+msgctxt "block description"
+msgid "One dated event in a Timeline. Holds any blocks."
 msgstr ""
 
 #: src/blocks/trust-badges/block.json

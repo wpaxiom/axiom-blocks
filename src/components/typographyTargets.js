@@ -61,6 +61,16 @@ export const TYPOGRAPHY_TARGETS = {
 	],
 	'axiom-blocks/contact-form-submit': [ '' ],
 	'axiom-blocks/social-share': [ 'lead', 'btn' ],
+	'axiom-blocks/form-styler': [
+		'label',
+		'field',
+		'choice',
+		'help',
+		'button',
+		'message',
+	],
+	'axiom-blocks/image-gallery': [ 'caption', 'filter', 'search', 'more' ],
+	'axiom-blocks/timeline': [ 'marker', 'date' ],
 	'axiom-blocks/team': [
 		'initials',
 		'name',

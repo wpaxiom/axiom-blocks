@@ -1,0 +1,20 @@
+/**
+ * Timeline: editor-only styles.
+ */
+
+.editor-styles-wrapper .ab-tl > .block-list-appender {
+	position: static;
+	grid-column: 1 / -1;
+	margin-top: 16px;
+}
+
+.editor-styles-wrapper .ab-tl--horizontal > .block-list-appender {
+	flex: 0 0 auto;
+	align-self: center;
+	margin: 0 0 0 16px;
+}
+
+.editor-styles-wrapper .ab-tl__date[contenteditable] {
+	min-width: 4ch;
+	cursor: text;
+}

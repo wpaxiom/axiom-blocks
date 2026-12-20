@@ -54,7 +54,15 @@ export const link = ( page, place ) => {
 export const video = ( id, place ) => tag( `https://youtu.be/${ id }`, place );
 
 // Blocks whose docs page is not published yet; they link to the docs home.
-const NO_DOCS = [ 'contact-form', 'social-share', 'cta', 'team' ];
+const NO_DOCS = [
+	'contact-form',
+	'social-share',
+	'cta',
+	'team',
+	'timeline',
+	'image-gallery',
+	'form-styler',
+];
 
 /**
  * The docs page for one block.

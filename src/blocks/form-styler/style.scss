@@ -1,0 +1,89 @@
+/**
+ * Form Styler: shared styles (editor + frontend).
+ *
+ * The parts inside the form are styled by per-instance CSS that render.php
+ * (FormStyler::css) and the editor (css.js) generate from rules.json, holding
+ * only the values that are set. This file covers the wrapper and the switches.
+ */
+@import "../parts";
+
+@mixin ab-fs-visually-hidden {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+.ab-fs {
+	position: relative;
+	box-sizing: border-box;
+	background: var(--ab-fs-form-bg, transparent);
+	background-attachment: var(--ab-fs-form-attach, scroll);
+	box-shadow: var(--ab-fs-form-shadow, none);
+
+	@include ab-edge("--ab-fs-form", 0, transparent);
+	@include ab-radius("--ab-fs-form", 0);
+	@include ab-pad("--ab-fs-form", 0);
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: var(--ab-fs-form-overlay-bg, transparent);
+		opacity: var(--ab-fs-form-overlay-opacity, 0);
+		mix-blend-mode: var(--ab-fs-form-overlay-blend, normal);
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	> * {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+/* Hide labels: kept for screen readers. Contact Form 7 wraps the field in
+   its label, so only the label's own text is shrunk away. */
+.ab-fs.ab-fs--hide-labels {
+
+	.wpforms-field-label:not(.wpforms-field-label-inline),
+	.ff-el-input--label {
+
+		@include ab-fs-visually-hidden;
+	}
+
+	.wpcf7-form label {
+		font-size: 0;
+
+		br {
+			display: none;
+		}
+
+		> * {
+			font-size: 1rem;
+		}
+	}
+}
+
+.ab-fs.ab-fs--hide-placeholders :is(input, textarea)::placeholder {
+	opacity: 0;
+}
+
+.ab-fs.ab-fs--field-full form :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="hidden"], [type="file"]), select, textarea) {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+}
+
+.ab-fs.ab-fs--field-full form .wpforms-field :is(.wpforms-field-row, input, select, textarea) {
+	max-width: 100%;
+}
+
+.ab-fs.ab-fs--button-full :is(.wpcf7-submit, .wpforms-submit, .ff-btn-submit) {
+	width: 100%;
+}

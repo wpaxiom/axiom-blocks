@@ -1,0 +1,19 @@
+/**
+ * Form Styler: editor-only styles.
+ */
+
+.editor-styles-wrapper .ab-fs__preview {
+	pointer-events: none;
+}
+
+.editor-styles-wrapper .ab-fs__notice {
+	margin: 0;
+	padding: 24px;
+	border: 1px dashed #c4b5fd;
+	border-radius: 8px;
+	background: #faf5ff;
+	color: #4c1d95;
+	font-size: 14px;
+	line-height: 1.5;
+	text-align: center;
+}

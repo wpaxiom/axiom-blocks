@@ -1,0 +1,71 @@
+{
+	"targets": {
+		"cf7": {
+			"scope": ".wpcf7",
+			"group": ".wpcf7-form > p",
+			"label": ".wpcf7-form label",
+			"labelGap": ".wpcf7-form label .wpcf7-form-control-wrap",
+			"field": ".wpcf7-form .wpcf7-form-control:is(input:not([type=checkbox], [type=radio], [type=submit], [type=hidden], [type=file]), select, textarea)",
+			"choice": ".wpcf7-form .wpcf7-list-item-label",
+			"choiceInput": ".wpcf7-form .wpcf7-list-item input",
+			"choiceAccent": ".wpcf7-form .wpcf7-list-item input",
+			"help": ".wpcf7-form .ab-fs-none",
+			"button": ".wpcf7-form .wpcf7-submit",
+			"fieldError": ".wpcf7-form .wpcf7-not-valid-tip",
+			"success": ".wpcf7-form.sent .wpcf7-response-output",
+			"fail": ".wpcf7-form:is(.invalid, .unaccepted, .spam, .failed, .aborted, .payment-required) .wpcf7-response-output",
+			"box": ".wpcf7-form .wpcf7-response-output"
+		},
+		"wpforms": {
+			"scope": ".wpforms-container",
+			"group": ".wpforms-form .wpforms-field",
+			"label": ".wpforms-form .wpforms-field-label",
+			"labelGap": ".wpforms-form .wpforms-field-label",
+			"field": ".wpforms-form .wpforms-field :is(input:not([type=checkbox], [type=radio], [type=submit], [type=hidden], [type=file], [type=range]), select, textarea)",
+			"choice": ".wpforms-form .wpforms-field-label-inline",
+			"choiceInput": ".wpforms-form .wpforms-field :is(input[type=checkbox], input[type=radio])",
+			"choiceAccent": ".wpforms-form :is(.wpforms-field-checkbox, .wpforms-field-radio, .wpforms-field-gdpr-checkbox)",
+			"help": ".wpforms-form :is(.wpforms-field-description, .wpforms-field-sublabel)",
+			"button": ".wpforms-form button[type=submit].wpforms-submit",
+			"fieldError": ".wpforms-form :is(label.wpforms-error, em.wpforms-error)",
+			"success": ".wpforms-confirmation-container-full",
+			"fail": ".wpforms-form .wpforms-error-container",
+			"box": ":is(.wpforms-confirmation-container-full, .wpforms-form .wpforms-error-container)"
+		},
+		"fluent": {
+			"scope": ".fluentform",
+			"group": "form .ff-el-group",
+			"label": "form .ff-el-input--label label",
+			"labelGap": "form .ff-el-input--label",
+			"field": "form .ff-el-form-control",
+			"choice": "form .ff-el-form-check-label",
+			"choiceInput": "form .ff-el-form-check-input",
+			"choiceAccent": "form .ff-el-form-check-input",
+			"help": "form .ff-el-help-message",
+			"button": "form .ff-btn.ff-btn-submit",
+			"fieldError": "form .ff-el-is-error .error",
+			"success": ".ff-message-success",
+			"fail": ".ff-errors-in-stack",
+			"box": ":is(.ff-message-success, .ff-errors-in-stack)"
+		}
+	},
+	"rules": [
+		{ "target": "label", "color": { "labelColor": "color" }, "typography": "label" },
+		{ "target": "labelGap", "decls": { "labelGap": [ "display: block", "margin-bottom: {v}" ] }, "cf7": { "labelGap": [ "display: block", "margin-top: {v}" ] } },
+		{ "target": "field", "color": { "fieldColor": "color", "fieldBg": "background" }, "typography": "field", "edge": "field", "radius": "field", "pad": "field", "decls": { "fieldShadow": [ "box-shadow: {v}" ] } },
+		{ "target": "field", "pseudo": ":focus", "color": { "fieldColorFocus": "color", "fieldBgFocus": "background", "fieldBorderColorFocus": "border-color" }, "decls": { "fieldShadowFocus": [ "box-shadow: {v}" ], "fieldBorderColorFocus": [ "outline-color: {v}" ] } },
+		{ "target": "field", "pseudo": "::placeholder", "color": { "fieldPlaceholder": "color" } },
+		{ "target": "group", "responsive": [ "fieldGap" ], "decls": { "fieldGap": [ "margin-bottom: {v}" ] }, "wpforms": { "fieldGap": [ "padding-top: 0", "padding-bottom: {v}" ] } },
+		{ "target": "choiceInput", "decls": { "choiceAccent": [ "accent-color: {v}" ] } },
+		{ "target": "choiceAccent", "wpforms": { "choiceAccent": [ "--wpforms-button-background-color: {v}" ] } },
+		{ "target": "choice", "color": { "choiceColor": "color" }, "typography": "choice" },
+		{ "target": "help", "color": { "helpColor": "color" }, "typography": "help" },
+		{ "target": "button", "color": { "buttonColor": "color", "buttonBg": "background" }, "typography": "button", "edge": "button", "radius": "button", "pad": "button", "decls": { "buttonShadow": [ "box-shadow: {v}" ] } },
+		{ "target": "button", "responsive": [ "buttonAlign" ], "align": "buttonAlign" },
+		{ "target": "button", "pseudo": ":hover", "color": { "buttonColorHover": "color", "buttonBgHover": "background", "buttonBorderColorHover": "border-color" }, "decls": { "buttonShadowHover": [ "box-shadow: {v}" ] } },
+		{ "target": "fieldError", "color": { "errorColor": "color" } },
+		{ "target": "success", "color": { "successColor": "color", "successBg": "background" } },
+		{ "target": "fail", "color": { "failColor": "color", "failBg": "background" } },
+		{ "target": "box", "typography": "message", "radius": "message", "pad": "message" }
+	]
+}

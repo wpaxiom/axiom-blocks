@@ -92,7 +92,10 @@ class Assets {
 			|| has_block( 'axiom-blocks/contact-form' )
 			|| has_block( 'axiom-blocks/social-share' )
 			|| has_block( 'axiom-blocks/cta' )
-			|| has_block( 'axiom-blocks/team' );
+			|| has_block( 'axiom-blocks/team' )
+			|| has_block( 'axiom-blocks/timeline' )
+			|| has_block( 'axiom-blocks/image-gallery' )
+			|| has_block( 'axiom-blocks/form-styler' );
 	}
 
 	/**

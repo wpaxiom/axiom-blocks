@@ -186,6 +186,27 @@ const BLOCKS = [
 		],
 	},
 	{
+		id: 'form-styler',
+		files: [ 'block.json', 'render.php', 'vars.json', 'rules.json' ],
+	},
+	{
+		id: 'image-gallery',
+		files: [
+			'block.json',
+			'render.php',
+			'vars.json',
+			'assets/image-gallery.js',
+		],
+	},
+	{
+		id: 'timeline',
+		files: [ 'block.json', 'render.php', 'vars.json' ],
+		extras: [
+			[ 'timeline-item/block.json', 'timeline-item/block.json' ],
+			[ 'timeline-item/render.php', 'timeline-item/render.php' ],
+		],
+	},
+	{
 		id: 'cta',
 		files: [ 'block.json', 'render.php' ],
 		extras: [

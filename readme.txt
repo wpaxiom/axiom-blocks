@@ -3,9 +3,9 @@ Contributors: wpaxiom
 Donate link: https://www.wpaxiom.com/donate
 Tags: gutenberg blocks, post grid, post filter, css grid, table of contents
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,8 @@ Connect an AI agent to your site, such as Claude Code, Codex, ChatGPT or Antigra
 * **Team Members** - A grid of people with a photo or initials, role, short bio and links. A longer bio can open in a popup.
 * **Call to Action** - A message and buttons in one box, centered or side by side, that can stack on smaller screens. The whole box can be a link.
 * **Social Share** - Share buttons for social networks, with copy link, the device share sheet and an optional floating bar.
+* **Timeline** - Dated events along a vertical or horizontal line, each holding any blocks. Markers can be dots, icons or numbers, and on vertical layouts the line can fill as the page scrolls.
+* **Image Gallery** - Photos in a grid, masonry or justified rows, with filter buttons, search, Load more, hover captions and a lightbox. With JavaScript off, every photo still shows and links to its full-size image.
 * **Star Rating** - 5-star display block for reviews and testimonials.
 * **Before/After Slider** - Drag-to-compare slider for two images.
 * **Pricing Table** - Clean pricing plans with feature lists and call-to-action buttons.
@@ -78,6 +80,7 @@ Connect an AI agent to your site, such as Claude Code, Codex, ChatGPT or Antigra
 = Form Blocks =
 
 * **Contact Form** - A contact form you build from field blocks (text, email, phone, message, select, radio and checkbox choices, consent, date, hidden) with full control over layout and style: columns or custom column widths per device, labels above, beside, floating or hidden, icons inside fields, choices as buttons, and every part styled with hover, focus and error states. Every message is saved as an entry before the email goes out, so a failed email never loses one. Sends through your site's own mail (any SMTP plugin works) or through Resend. Works with JavaScript disabled, and has no nonce, so cached pages keep working.
+* **Form Styler** - Style a form made with Contact Form 7, WPForms or Fluent Forms: the form box, labels, fields with a focus state, the button with a hover state, and error messages. The form plugin still handles the fields, validation and sending.
 
 = WooCommerce Blocks =
 
@@ -211,6 +214,11 @@ Developers can redirect the feedback to their own server - or disable it entirel
 
 == Changelog ==
 
+= 1.1.2 =
+* New block: Timeline - dated events along a vertical or horizontal line, where each event holds any blocks. Markers can be dots, icons or numbers, each event can have its own icon, image and colors, and on vertical layouts the line can fill as the page scrolls and mark each event it passes.
+* New block: Image Gallery - photos in a grid, masonry or justified rows, with filter buttons, search, Load more, hover captions and a lightbox with thumbnails. With JavaScript off, every photo still shows and links to its full-size image.
+* New block: Form Styler - restyles a form made with Contact Form 7, WPForms or Fluent Forms. Pick the plugin and the form, then style the form box, labels, fields (with a focus state), the button (with a hover state) and error messages, with per-device values where they apply. The form plugin still handles the fields, validation and sending.
+
 = 1.1.1 =
 * New block: Call to Action - a message and buttons in one box, centered or side by side. Choose when it stacks, which side the buttons are on and which part comes first. The whole box can be a link while its buttons keep their own links.
 * New block: Team Members - a grid of people with photos, roles, short bios and links, styled in one place. Put the photo on top, at the side or behind the text. Cards without a photo show initials, link icons are picked from the address, and a longer bio opens in a popup.
@@ -326,6 +334,9 @@ Developers can redirect the feedback to their own server - or disable it entirel
 * Full Site Editing (FSE) support.
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+Adds the Timeline, Image Gallery and Form Styler blocks. Form Styler restyles forms from Contact Form 7, WPForms and Fluent Forms.
 
 = 1.1.1 =
 Adds the Call to Action and Team Members blocks and page building from AI clients over MCP. Styles that showed only in the editor, such as section colors, button corners and Post Image heights, may now appear on the site. Contact Forms and Notices now fit their section.

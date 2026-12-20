@@ -200,17 +200,6 @@ export const BLOCK_ICONS = {
 			<circle cx="9" cy="9" r="2" />
 		</>
 	),
-	timeline: (
-		<>
-			<line x1="12" y1="3" x2="12" y2="21" />
-			<circle cx="12" cy="6" r="2" fill="currentColor" stroke="none" />
-			<circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
-			<circle cx="12" cy="18" r="2" fill="currentColor" stroke="none" />
-			<line x1="14" y1="6" x2="19" y2="6" strokeWidth="1.3" />
-			<line x1="5" y1="12" x2="10" y2="12" strokeWidth="1.3" />
-			<line x1="14" y1="18" x2="19" y2="18" strokeWidth="1.3" />
-		</>
-	),
 	'animated-counter': (
 		<>
 			<rect x="3" y="7" width="18" height="10" rx="2" />
@@ -848,6 +837,39 @@ export const BLOCK_ICONS = {
 		<>
 			<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
 			<circle cx="12" cy="7" r="4" />
+		</>
+	),
+	'form-styler': (
+		<>
+			<rect x="3" y="4" width="18" height="5" rx="1.5" />
+			<rect x="3" y="11" width="18" height="5" rx="1.5" />
+			<path d="M3 20h8" />
+			<path d="m17 18 2 2 3-3" />
+		</>
+	),
+	'image-gallery': (
+		<>
+			<rect x="3" y="3" width="8" height="8" rx="1.5" />
+			<rect x="13" y="3" width="8" height="5" rx="1.5" />
+			<rect x="13" y="10" width="8" height="11" rx="1.5" />
+			<rect x="3" y="13" width="8" height="8" rx="1.5" />
+		</>
+	),
+	timeline: (
+		<>
+			<path d="M12 3v18" />
+			<circle cx="12" cy="7" r="2" />
+			<circle cx="12" cy="17" r="2" />
+			<path d="M14 7h6" />
+			<path d="M4 17h6" />
+		</>
+	),
+	'timeline-item': (
+		<>
+			<circle cx="6" cy="12" r="2.5" />
+			<path d="M6 3v6.5" />
+			<path d="M6 14.5V21" />
+			<rect x="11" y="8" width="10" height="8" rx="2" />
 		</>
 	),
 	cta: (

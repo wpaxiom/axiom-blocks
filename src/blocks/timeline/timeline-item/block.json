@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "axiom-blocks/timeline-item",
+	"version": "1.0.0",
+	"title": "Timeline Event",
+	"category": "axiom-blocks",
+	"description": "One dated event in a Timeline. Holds any blocks.",
+	"textdomain": "axiom-blocks",
+	"icon": "marker",
+	"parent": ["axiom-blocks/timeline"],
+	"usesContext": ["axiom-blocks/tlLayout", "axiom-blocks/tlDatePosition", "axiom-blocks/tlMarkerType", "axiom-blocks/tlMarkerIcon"],
+	"attributes": {
+		"date": {"type": "string", "default": ""},
+		"markerIcon": {"type": "string", "default": ""},
+		"markerImageId": {"type": "number", "default": 0},
+		"markerImageUrl": {"type": "string", "default": ""},
+		"markerColor": {"type": "string", "default": ""},
+		"markerBg": {"type": "string", "default": ""},
+		"cardBg": {"type": "string", "default": ""},
+		"cardBorderColor": {"type": "string", "default": ""}
+	},
+	"supports": {"html": false, "reusable": false},
+	"editorScript": "file:./index.js"
+}

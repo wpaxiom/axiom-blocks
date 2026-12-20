@@ -75,6 +75,10 @@ import { Cta } from './blocks/cta';
 import { Team } from './blocks/team';
 import { TeamMember } from './blocks/team/team-member';
 import { CtaContent } from './blocks/cta/cta-content';
+import { Timeline } from './blocks/timeline';
+import { TimelineItem } from './blocks/timeline/timeline-item';
+import { ImageGallery } from './blocks/image-gallery';
+import { FormStyler } from './blocks/form-styler';
 
 // Import styles
 import './style.scss';
@@ -243,6 +247,10 @@ const blocks = [
 	CtaContent,
 	Team,
 	TeamMember,
+	Timeline,
+	TimelineItem,
+	ImageGallery,
+	FormStyler,
 ];
 
 /**

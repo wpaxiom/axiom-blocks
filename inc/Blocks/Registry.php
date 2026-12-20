@@ -80,6 +80,9 @@ class Registry {
 		self::register_social_share();
 		self::register_cta();
 		self::register_team();
+		self::register_timeline();
+		self::register_image_gallery();
+		self::register_form_styler();
 
 		// Handle frontend rendering of disabled blocks.
 		add_filter( 'render_block', array( self::class, 'render_disabled_block_frontend' ), 10, 2 );
@@ -647,6 +650,69 @@ class Registry {
 	}
 
 	/**
+	 * Register the Form Styler block.
+	 *
+	 * @return void
+	 */
+	private static function register_form_styler(): void {
+		register_block_type(
+			AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/form-styler',
+			array(
+				// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- required file reads callback scope.
+				'render_callback' => static function ( $attributes, $content, $block ) {
+					return require AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/form-styler/render.php';
+				},
+			)
+		);
+	}
+
+	/**
+	 * Register the Image Gallery block.
+	 *
+	 * @return void
+	 */
+	private static function register_image_gallery(): void {
+		register_block_type(
+			AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/image-gallery',
+			array(
+				// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- required file reads callback scope.
+				'render_callback' => static function ( $attributes, $content, $block ) {
+					return require AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/image-gallery/render.php';
+				},
+			)
+		);
+	}
+
+	/**
+	 * Register the Timeline block and its event child. The parent's dashboard
+	 * toggle gates both. The event renders its inner blocks itself, because its
+	 * saved markup repeats the date as a deactivation fallback.
+	 *
+	 * @return void
+	 */
+	private static function register_timeline(): void {
+		register_block_type(
+			AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/timeline',
+			array(
+				// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- required file reads callback scope.
+				'render_callback' => static function ( $attributes, $content, $block ) {
+					return require AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/timeline/render.php';
+				},
+			)
+		);
+		register_block_type(
+			AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/timeline/timeline-item',
+			array(
+				'skip_inner_blocks' => true,
+				// phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter -- required file reads callback scope.
+				'render_callback'   => static function ( $attributes, $content, $block ) {
+					return require AXIOM_BLOCKS_PLUGIN_DIR . 'build/blocks/timeline/timeline-item/render.php';
+				},
+			)
+		);
+	}
+
+	/**
 	 * Render nothing for disabled blocks on frontend.
 	 *
 	 * @param string $block_content Block content.
@@ -666,6 +732,9 @@ class Registry {
 		$block_id = str_replace( 'axiom-blocks/', '', $block['blockName'] );
 		if ( 'grid-item' === $block_id ) {
 			$block_id = 'css-grid';
+		}
+		if ( 'timeline-item' === $block_id ) {
+			$block_id = 'timeline';
 		}
 		$enabled = Blocks::get_enabled();
 

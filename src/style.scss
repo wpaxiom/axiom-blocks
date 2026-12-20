@@ -36,6 +36,9 @@
 @import "blocks/social-share/style";
 @import "blocks/cta/style";
 @import "blocks/team/style";
+@import "blocks/timeline/style";
+@import "blocks/image-gallery/style";
+@import "blocks/form-styler/style";
 
 // Universal hide-on-device (ABDeviceVisibility). The classes are added at render
 // by inc/Blocks/DeviceVisibility.php; all-false ⇒ no class ⇒ no effect.

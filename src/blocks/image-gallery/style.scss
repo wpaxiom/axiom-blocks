@@ -1,0 +1,506 @@
+/**
+ * Image Gallery: shared styles (editor + frontend).
+ *
+ * Columns: --ab-ig-cols is the desktop value (inline). --ab-ig-cols-r is only
+ * set by a tablet or mobile value (ResponsiveProps), so without one the gallery
+ * falls back to two columns on tablet and one on phones.
+ */
+@import "../parts";
+
+.ab-ig {
+	--_cols: var(--ab-ig-cols, 3);
+	--_gap: var(--ab-ig-gap, 16px);
+	--_rh: var(--ab-ig-row-height, 240px);
+	--_ar: var(--ab-ig-ar, 1);
+
+	box-sizing: border-box;
+
+	@media (max-width: 780px) {
+		--_cols: var(--ab-ig-cols-r, min(2, var(--ab-ig-cols, 3)));
+	}
+
+	@media (max-width: 360px) {
+		--_cols: var(--ab-ig-cols-r, 1);
+	}
+}
+
+.ab-ig__bar[hidden],
+.ab-ig__item[hidden],
+.ab-ig__empty[hidden],
+.ab-ig__more[hidden] {
+	display: none !important;
+}
+
+/* ── Filter bar ─────────────────────────────────────────────────────────── */
+.ab-ig__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 var(--_gap);
+}
+
+.ab-ig__filters {
+	display: flex;
+	flex: 1 1 auto;
+	flex-wrap: wrap;
+	justify-content: var(--ab-ig-filter-align, flex-start);
+	gap: var(--ab-ig-filter-gap, 8px);
+}
+
+.ab-ig__filter {
+	appearance: none;
+	box-sizing: border-box;
+	margin: 0;
+	color: var(--ab-ig-filter-color, inherit);
+	background: var(--ab-ig-filter-bg, #f4f4f5);
+	cursor: pointer;
+	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+
+	@include ab-edge("--ab-ig-filter", 0, transparent);
+	@include ab-radius("--ab-ig-filter", 999px);
+	@include ab-pad("--ab-ig-filter", 8px, 16px);
+	@include ab-type("--ab-ig-filter", 0.875rem, 500, 1.2);
+
+	&:hover {
+		color: var(--ab-ig-filter-color-hover, var(--ab-ig-filter-color, inherit));
+		background: var(--ab-ig-filter-bg-hover, #e4e4e7);
+		border-color: var(--ab-ig-filter-bd-color-hover, var(--ab-ig-filter-bd-color, transparent));
+	}
+
+	&[aria-pressed="true"] {
+		color: var(--ab-ig-filter-color-active, #fff);
+		background: var(--ab-ig-filter-bg-active, #7c3aed);
+		border-color: var(--ab-ig-filter-bd-color-active, var(--ab-ig-filter-bd-color, transparent));
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
+}
+
+.ab-ig__search {
+	flex: 0 1 260px;
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
+	margin: 0 0 0 auto;
+	color: var(--ab-ig-search-color, inherit);
+	background: var(--ab-ig-search-bg, #fff);
+
+	@include ab-edge("--ab-ig-search", 1px, #d4d4d8);
+	@include ab-radius("--ab-ig-search", 999px);
+	@include ab-pad("--ab-ig-search", 8px, 16px);
+	@include ab-type("--ab-ig-search", 0.875rem, 400, 1.4);
+}
+
+/* ── Photos ─────────────────────────────────────────────────────────────── */
+.ab-ig__grid {
+	margin: 0;
+	padding: 0;
+}
+
+.ab-ig__item {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	min-width: 0;
+	margin: 0;
+}
+
+@mixin ab-ig-frame {
+	box-shadow: var(--ab-ig-photo-shadow, none);
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+	@include ab-edge("--ab-ig-photo", 0, transparent);
+	@include ab-radius("--ab-ig-photo", 8px);
+}
+
+@mixin ab-ig-frame-hover {
+	border-color: var(--ab-ig-photo-bd-color-hover, var(--ab-ig-photo-bd-color, transparent));
+	box-shadow: var(--ab-ig-photo-shadow-hover, var(--ab-ig-photo-shadow, none));
+}
+
+.ab-ig__link {
+	position: relative;
+	display: block;
+	flex: 1 1 auto;
+	overflow: hidden;
+	box-sizing: border-box;
+	min-height: 0;
+	color: inherit;
+	text-decoration: none;
+
+	@include ab-ig-frame;
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: var(--ab-ig-overlay-bg, transparent);
+		transition: background 0.3s ease;
+		pointer-events: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
+}
+
+.ab-ig__item:hover .ab-ig__link {
+
+	@include ab-ig-frame-hover;
+
+	&::after {
+		background: var(--ab-ig-overlay-hover-bg, var(--ab-ig-overlay-bg, transparent));
+	}
+}
+
+.ab-ig__link img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	margin: 0;
+	border-radius: 0;
+	object-fit: cover;
+}
+
+@include ab-photo-effects(".ab-ig", ".ab-ig__item", ".ab-ig__link");
+
+/* Grid: 1x1 photos keep the ratio; a photo spanning cells keeps it per cell,
+   then stretches to its row. */
+.ab-ig--grid .ab-ig__grid {
+	display: grid;
+	grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+	grid-auto-flow: dense;
+	gap: var(--_gap);
+}
+
+.ab-ig--grid .ab-ig__item {
+	grid-column: span min(var(--c, 1), var(--_cols));
+	grid-row: span var(--r, 1);
+}
+
+.ab-ig--grid .ab-ig__link {
+	aspect-ratio: calc(var(--c, 1) * var(--_ar)) / var(--r, 1);
+}
+
+.ab-ig--grid.ab-ig--ratio-auto .ab-ig__item {
+	grid-row: auto;
+}
+
+.ab-ig--grid.ab-ig--ratio-auto .ab-ig__link,
+.ab-ig--masonry .ab-ig__link {
+	flex: none;
+	aspect-ratio: auto;
+}
+
+.ab-ig--grid.ab-ig--ratio-auto .ab-ig__link img,
+.ab-ig--masonry .ab-ig__link img {
+	height: auto;
+}
+
+/* Masonry: photos run down each column. */
+.ab-ig--masonry .ab-ig__grid {
+	column-count: var(--_cols);
+	column-gap: var(--_gap);
+}
+
+.ab-ig--masonry .ab-ig__item {
+	break-inside: avoid;
+	margin-bottom: var(--_gap);
+}
+
+/* Justified rows: each photo grows by its aspect ratio, so every row fills. */
+.ab-ig--justified .ab-ig__grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--_gap);
+
+	&::after {
+		content: "";
+		flex: 999 1 0;
+	}
+}
+
+.ab-ig--justified .ab-ig__item {
+	flex: var(--w, 1) 1 calc(var(--w, 1) * var(--_rh));
+}
+
+.ab-ig--justified .ab-ig__link {
+	flex: none;
+	height: var(--_rh);
+}
+
+/* ── Captions ───────────────────────────────────────────────────────────── */
+.ab-ig__caption {
+	box-sizing: border-box;
+	margin: 0;
+	color: var(--ab-ig-caption-color, inherit);
+	background: var(--ab-ig-caption-bg, transparent);
+
+	@include ab-type("--ab-ig-caption", 0.875rem, 400, 1.4);
+	@include ab-pad("--ab-ig-caption", 8px, 0);
+
+	text-align: var(--ab-ig-caption-align, start);
+}
+
+.ab-ig--caption-over,
+.ab-ig--caption-hover {
+
+	.ab-ig__item {
+		overflow: hidden;
+
+		@include ab-ig-frame;
+	}
+
+	.ab-ig__item:hover {
+
+		@include ab-ig-frame-hover;
+	}
+
+	.ab-ig__link,
+	.ab-ig__item:hover .ab-ig__link {
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.ab-ig__caption {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 2;
+		color: var(--ab-ig-caption-color, #fff);
+		background: var(--ab-ig-caption-bg, linear-gradient(transparent, #000000a6));
+		pointer-events: none;
+
+		@include ab-pad("--ab-ig-caption", 12px, 16px);
+	}
+}
+
+@media (hover: hover) {
+
+	.ab-ig--caption-hover .ab-ig__caption {
+		opacity: 0;
+		transform: translateY(8px);
+		transition: opacity 0.25s ease, transform 0.25s ease;
+	}
+
+	.ab-ig--caption-hover .ab-ig__item:hover .ab-ig__caption,
+	.ab-ig--caption-hover .ab-ig__item:focus-within .ab-ig__caption {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* ── Empty state, load more ─────────────────────────────────────────────── */
+.ab-ig__empty {
+	margin: 0;
+	padding: 32px 16px;
+	color: #71717a;
+	text-align: center;
+}
+
+.ab-ig__more {
+	appearance: none;
+	display: block;
+	box-sizing: border-box;
+	margin: 32px auto 0;
+	color: var(--ab-ig-more-color, #fff);
+	background: var(--ab-ig-more-bg, #7c3aed);
+	cursor: pointer;
+	transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+
+	@include ab-edge("--ab-ig-more", 0, transparent);
+	@include ab-radius("--ab-ig-more", 999px);
+	@include ab-pad("--ab-ig-more", 12px, 28px);
+	@include ab-type("--ab-ig-more", 0.9375rem, 600, 1.2);
+
+	&:hover {
+		color: var(--ab-ig-more-color-hover, var(--ab-ig-more-color, #fff));
+		background: var(--ab-ig-more-bg-hover, var(--ab-ig-more-bg, #6d28d9));
+		border-color: var(--ab-ig-more-bd-color-hover, var(--ab-ig-more-bd-color, transparent));
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
+}
+
+/* ── Lightbox (built by the view script) ────────────────────────────────── */
+.ab-ig-lb {
+	position: fixed;
+	inset: 0;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	padding: 56px 72px 24px;
+	overflow: hidden;
+	border: 0;
+	color: var(--ab-ig-lightbox-color, #fff);
+	background: var(--ab-ig-lightbox-backdrop, #0b0b0ff5);
+
+	&[open] {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 16px;
+	}
+
+	&::backdrop {
+		background: transparent;
+	}
+
+	&__figure {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+		min-height: 0;
+		margin: 0;
+	}
+
+	&__img {
+		display: block;
+		width: auto;
+		height: auto;
+		max-width: 100%;
+		max-height: calc(100vh - 220px);
+		max-height: calc(100dvh - 220px);
+		margin: 0;
+		object-fit: contain;
+	}
+
+	&__caption {
+		margin: 0;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		text-align: center;
+	}
+
+	&__counter {
+		position: absolute;
+		top: 18px;
+		left: 24px;
+		font-size: 0.875rem;
+		font-variant-numeric: tabular-nums;
+		opacity: 0.8;
+	}
+
+	&__btn {
+		appearance: none;
+		position: absolute;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 999px;
+		color: var(--ab-ig-lightbox-icon, #fff);
+		background: #ffffff1f;
+		cursor: pointer;
+		transition: background-color 0.2s ease;
+
+		&:hover {
+			background: #ffffff38;
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+
+		svg {
+			width: 22px;
+			height: 22px;
+		}
+	}
+
+	&__close {
+		top: 8px;
+		right: 12px;
+	}
+
+	&__prev,
+	&__next {
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	&__prev {
+		left: 12px;
+	}
+
+	&__next {
+		right: 12px;
+	}
+
+	&__thumbs {
+		display: flex;
+		flex: none;
+		gap: 8px;
+		max-width: 100%;
+		margin: 0;
+		padding: 4px;
+		overflow-x: auto;
+		list-style: none;
+
+		button {
+			appearance: none;
+			flex: none;
+			width: 64px;
+			height: 48px;
+			margin: 0;
+			padding: 0;
+			overflow: hidden;
+			border: 2px solid transparent;
+			border-radius: 6px;
+			background: none;
+			cursor: pointer;
+			opacity: 0.6;
+
+			&[aria-current="true"] {
+				border-color: currentcolor;
+				opacity: 1;
+			}
+		}
+
+		img {
+			display: block;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+	}
+
+	@media (max-width: 600px) {
+		padding: 56px 12px 16px;
+
+		&__prev,
+		&__next {
+			top: auto;
+			bottom: 12px;
+			transform: none;
+		}
+	}
+}
+
+html.ab-ig-lb-open {
+	overflow: hidden;
+}

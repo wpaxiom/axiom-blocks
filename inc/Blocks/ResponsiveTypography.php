@@ -170,6 +170,24 @@ class ResponsiveTypography {
 		'axiom-blocks/contact-form-submit'    => array(
 			'' => '.ab-cf-button',
 		),
+		'axiom-blocks/form-styler'            => array(
+			'label'   => ':is(.wpcf7-form label, .wpforms-field-label, .ff-el-input--label label)',
+			'field'   => ':is(.wpcf7-form-control:not(.wpcf7-submit, .wpcf7-checkbox, .wpcf7-radio, .wpcf7-acceptance), .wpforms-field input:not([type=checkbox], [type=radio], [type=submit]), .wpforms-field select, .wpforms-field textarea, .ff-el-form-control)',
+			'choice'  => ':is(.wpcf7-list-item-label, .wpforms-field-label-inline, .ff-el-form-check-label)',
+			'help'    => ':is(.wpforms-field-description, .wpforms-field-sublabel, .ff-el-help-message)',
+			'button'  => ':is(.wpcf7-submit, .wpforms-submit, .ff-btn-submit)',
+			'message' => ':is(.wpcf7-response-output, .wpforms-confirmation-container-full, .wpforms-error-container, .ff-message-success, .ff-errors-in-stack)',
+		),
+		'axiom-blocks/image-gallery'          => array(
+			'caption' => '.ab-ig__caption',
+			'filter'  => '.ab-ig__filter',
+			'search'  => '.ab-ig__search',
+			'more'    => '.ab-ig__more',
+		),
+		'axiom-blocks/timeline'               => array(
+			'marker' => '.ab-tl__marker',
+			'date'   => '.ab-tl__date',
+		),
 		'axiom-blocks/team'                   => array(
 			'initials' => '.ab-team__initials',
 			'name'     => '.ab-team__name',

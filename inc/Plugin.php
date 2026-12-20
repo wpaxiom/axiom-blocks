@@ -26,6 +26,7 @@ use AxiomBlocks\Blocks\DeviceVisibility;
 use AxiomBlocks\Blocks\Interactions;
 use AxiomBlocks\Blocks\Position;
 use AxiomBlocks\Blocks\Entrance;
+use AxiomBlocks\Blocks\FormStyler;
 use AxiomBlocks\Blocks\ChildOrder;
 use AxiomBlocks\Blocks\Registry;
 use AxiomBlocks\Blocks\ResponsiveProps;
@@ -62,7 +63,7 @@ final class Plugin {
 	 *
 	 * @var string
 	 */
-	const VERSION = '1.1.1';
+	const VERSION = '1.1.2';
 
 	/**
 	 * Get instance
@@ -130,6 +131,9 @@ final class Plugin {
 
 		// Universal per-child flex/grid order (L6 reorder).
 		ChildOrder::init();
+
+		// Form Styler: form plugins' own stylesheets in the editor.
+		FormStyler::init();
 
 		// Contact Form: the no-JS submit entry point, saved entries (post type,
 		// privacy hooks, daily cron).
